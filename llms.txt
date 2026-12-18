@@ -27,5 +27,6 @@
 - ONENU Commerce: https://onenu.co.kr/
 
 ## Optional
+- [헬라그룹 인사이트 (주간 칼럼)](https://helagroup.co.kr/insight/)
 - [회사 홈페이지](https://helagroup.co.kr/)
 - [개인정보처리방침](https://helagroup.co.kr/privacy/)
