@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세 리포트 질문지 · 헬라그룹</title>
+<meta name="description" content="헬라그룹 무료 회원 상세 리포트 질문지. 5분이면 작성할 수 있고, 대표 컨설턴트가 검토한 상세 리포트 PDF를 2~3일 안에 이메일로 보내 드립니다.">
+<link rel="canonical" href="https://helagroup.co.kr/report/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="헬라그룹 쉼과동행">
+<meta property="og:title" content="상세 리포트 질문지 · 헬라그룹">
+<meta property="og:description" content="5분 질문지를 보내 주시면 대표 컨설턴트가 검토한 상세 리포트 PDF를 2~3일 안에 이메일로 보내 드립니다.">
+<meta property="og:url" content="https://helagroup.co.kr/report/">
+<meta property="og:image" content="https://helagroup.co.kr/og.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#33241A">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF5EE;--ink:#3B2A1E;--soft:#6E5644;--brown:#5B4433;--deep:#33241A;--amber:#E39B3F;--gold:#A8763F;--line:#E6D7C3;--card:#FFFDF9;--t1:#FBEBD9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.25;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:50;background:var(--deep);color:#F3E9DC;font-size:14px}
+.bar .in{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.bar a{color:#F3E9DC;text-decoration:none}.bar .home{font-weight:700;margin-right:auto}.bar .home span{color:var(--amber);font-weight:500}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.hero{background:var(--deep);color:#F3E9DC;padding:44px 0 40px}
+.hero .lbl{color:var(--amber);font-size:13px;letter-spacing:.12em;font-weight:700}
+.hero h1{font-size:clamp(26px,5vw,38px);margin:8px 0 12px;color:#FFF7EC}
+.hero p{margin:0;color:#E6D6C2;max-width:640px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:26px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{background:rgba(255,255,255,.07);border:1px solid rgba(227,155,63,.35);border-radius:12px;padding:12px 14px;font-size:14px;color:#E6D6C2}
+.flow li b{display:block;color:#FFF7EC;font-size:15px}
+.flow li::before{counter-increment:f;content:"0" counter(f);color:var(--amber);font-weight:700;font-size:13px}
+.flow li.on{background:rgba(227,155,63,.18);border-color:var(--amber)}
+main{padding:30px 0 70px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.tabs button{font:inherit;cursor:pointer;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink)}
+.tabs button b{display:block;font-size:16px}.tabs button span{font-size:13px;color:var(--soft)}
+.tabs button[aria-pressed=true]{border-color:var(--gold);background:var(--t1);box-shadow:0 0 0 2px rgba(168,118,63,.18)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 20px 8px;margin:0 0 18px}
+legend{font-family:"Gowun Batang",serif;font-weight:700;font-size:19px;padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 16px}
+label{display:block;margin:0 0 14px;font-size:14px;font-weight:500;color:var(--brown)}
+label .req{color:#C0392B}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #D9C7B0;border-radius:10px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.full{grid-column:1/-1}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk label{display:flex;gap:6px;align-items:center;margin:0;font-weight:400;font-size:14px;background:#fff;border:1px solid #D9C7B0;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.chk input{width:auto;margin:0}
+.note{font-size:13px;color:var(--soft);margin:-6px 0 14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink)}
+.consent input{width:auto;margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;padding:12px 22px;text-decoration:none;border:1.5px solid var(--brown);background:transparent;color:var(--brown)}
+.btn.p{background:var(--amber);border-color:var(--amber);color:var(--deep)}
+.btn.d{background:var(--deep);border-color:var(--deep);color:#F3E9DC}
+.go{text-align:center;margin:8px 0 0}
+#out{display:none;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:22px;margin-top:22px}
+#out h2{font-size:22px;margin-bottom:6px}
+#out pre{white-space:pre-wrap;background:#FFF8EE;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.6 "Noto Sans KR",system-ui,sans-serif;max-height:320px;overflow:auto}
+.steps{display:grid;gap:12px;margin:16px 0}
+.steps div{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.steps .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#F3E9DC;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps .t{flex:1 1 260px}
+.steps .t small{display:block;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:99}
+.err{color:#C0392B;font-size:14px;text-align:center;margin:10px 0 0;min-height:1em}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--soft);text-align:center}
+.pane{display:none}.pane.on{display:block}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+<a class="home" href="../" data-sub>쉼과동행 <span>by HELAGROUP</span></a>
+<a href="../fincheck/" data-sub>재정검진</a><a href="../policyfund/" data-sub>정책자금</a><a href="../sapa/" data-sub>중대재해</a><a href="../iso/" data-sub>ISO인증</a>
+<a href="../#contact" data-sub style="color:#E39B3F;font-weight:700">문의</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+<span class="lbl">MEMBER REPORT</span>
+<h1>상세 리포트 질문지</h1>
+<p>헬라그룹 무료 회원을 위한 질문지입니다. 5분 정도 걸립니다. 보내 주신 내용을 대표 컨설턴트가 직접 검토해 <b>상세 리포트 PDF를 2~3일 안에 이메일로</b> 보내 드립니다.</p>
+<ol class="flow">
+<li><b>무료 회원 가입</b>이름·연락처·이메일</li>
+<li class="on"><b>질문지 작성</b>지금 이 단계입니다</li>
+<li><b>상세 리포트 PDF</b>2~3일 안에 이메일로</li>
+<li><b>첫 상담 30분 무료</b>리포트 보고 다음 걸음</li>
+</ol>
+</div></header>
+
+<main><div class="wrap">
+<h2 style="font-size:22px;margin:0 0 12px">어떤 리포트를 받으시겠어요?</h2>
+<div class="tabs" role="group" aria-label="리포트 선택">
+<button type="button" data-t="fincheck" aria-pressed="false"><b>재정검진 상세 리포트</b><span>개인·가정 · 노후·보장·상속</span></button>
+<button type="button" data-t="policyfund" aria-pressed="false"><b>정책자금 진단 리포트</b><span>소상공인·중소기업</span></button>
+<button type="button" data-t="sapa" aria-pressed="false"><b>중대재해 준비도 리포트</b><span>상시근로자 5인 이상 기업</span></button>
+<button type="button" data-t="iso" aria-pressed="false"><b>ISO 인증 추천 리포트</b><span>업종별 필요 인증·준비 일정</span></button>
+</div>
+
+<form id="f" novalidate>
+<fieldset>
+<legend>기본 정보</legend>
+<div class="grid">
+<label>이름 <span class="req">*</span><input name="이름" required autocomplete="name"></label>
+<label>이메일 (리포트 받으실 주소) <span class="req">*</span><input name="이메일" type="email" required autocomplete="email"></label>
+<label>연락처 <span class="req">*</span><input name="연락처" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label>
+<label class="biz">회사명(법인명) <input name="회사명" autocomplete="organization" placeholder="개인사업자는 상호"></label>
+</div>
+</fieldset>
+
+<div class="pane" data-p="fincheck">
+<fieldset><legend>가족 구성</legend><div class="grid">
+<label>본인 나이<input name="본인 나이" inputmode="numeric" placeholder="예: 52"></label>
+<label>배우자<select name="배우자"><option></option><option>있음</option><option>없음</option></select></label>
+<label>배우자 나이<input name="배우자 나이" inputmode="numeric"></label>
+<label>자녀 (수·나이)<input name="자녀" placeholder="예: 2명, 22세·18세"></label>
+<label class="full">부양 중인 부모님·기타 가족<input name="기타 부양가족" placeholder="없으면 비워 두세요"></label>
+</div></fieldset>
+<fieldset><legend>소득과 지출 (월 기준, 대략이면 충분합니다)</legend><div class="grid">
+<label>가구 월 실수령 소득<input name="월 소득(세후)" placeholder="예: 650만 원"></label>
+<label>월 생활비 지출<input name="월 지출" placeholder="예: 420만 원"></label>
+<label>월 저축·투자<input name="월 저축·투자"></label>
+<label>월 보험료 합계<input name="월 보험료"></label>
+</div></fieldset>
+<fieldset><legend>자산과 부채 (대략)</legend><div class="grid">
+<label>예금·적금·펀드·주식 등 금융자산<input name="금융자산"></label>
+<label>거주 주택 (시가·소유 형태)<input name="거주 주택" placeholder="예: 자가 9억 / 전세 4억"></label>
+<label>그 밖의 부동산<input name="기타 부동산"></label>
+<label>연금 (국민·퇴직·개인)<input name="연금 현황" placeholder="예: 국민연금 예상 월 120만"></label>
+<label>대출·부채 잔액<input name="부채"></label>
+<label>가입 보험 개요<input name="가입 보험" placeholder="예: 종신 1, 실손 2, 암 1"></label>
+</div></fieldset>
+<fieldset><legend>목표와 고민</legend><div class="grid">
+<label>희망 은퇴 나이<input name="희망 은퇴 나이"></label>
+<label>은퇴 후 희망 월 생활비<input name="은퇴 후 월 생활비"></label>
+<label class="full">관심 분야<div class="chk">
+<label><input type="checkbox" name="관심" value="노후 준비">노후 준비</label><label><input type="checkbox" name="관심" value="보장 점검">보장 점검</label><label><input type="checkbox" name="관심" value="상속세·증여">상속세·증여</label><label><input type="checkbox" name="관심" value="자녀 교육·결혼 자금">자녀 교육·결혼 자금</label><label><input type="checkbox" name="관심" value="부채 정리">부채 정리</label><label><input type="checkbox" name="관심" value="내 집 마련">내 집 마련</label></div></label>
+<label class="full">가장 큰 고민<textarea name="고민"></textarea></label>
+</div></fieldset>
+</div>
+
+<div class="pane" data-p="policyfund">
+<fieldset><legend>회사 현황</legend><div class="grid">
+<label>사업자 형태<select name="사업자 형태"><option></option><option>개인사업자</option><option>법인</option><option>예비창업자</option></select></label>
+<label>업종 (주요 제품·서비스)<input name="업종·주요 제품"></label>
+<label>업력 (개업일)<input name="업력(개업일)" placeholder="예: 2019.03"></label>
+<label>상시근로자 수<input name="상시근로자" inputmode="numeric"></label>
+<label>사업장 소재지 (시·군)<input name="소재지"></label>
+<label>최근 3년 매출<input name="최근 3년 매출" placeholder="예: 24년 12억 / 25년 15억 / 26년 18억"></label>
+</div></fieldset>
+<fieldset><legend>자금 계획</legend><div class="grid">
+<label>필요 자금 용도<div class="chk"><label><input type="checkbox" name="자금 용도" value="운전자금">운전자금</label><label><input type="checkbox" name="자금 용도" value="시설자금">시설자금</label><label><input type="checkbox" name="자금 용도" value="창업자금">창업자금</label></div></label>
+<label>필요 금액<input name="필요 금액" placeholder="예: 3억 원"></label>
+<label>필요 시기<input name="필요 시기" placeholder="예: 2027년 3월"></label>
+<label>현재 정책자금·보증 잔액<input name="정책자금·보증 잔액" placeholder="없으면 없음"></label>
+<label class="full">보유 인증·특이사항<div class="chk"><label><input type="checkbox" name="보유 인증" value="벤처">벤처</label><label><input type="checkbox" name="보유 인증" value="이노비즈">이노비즈</label><label><input type="checkbox" name="보유 인증" value="메인비즈">메인비즈</label><label><input type="checkbox" name="보유 인증" value="기업부설연구소">기업부설연구소</label><label><input type="checkbox" name="보유 인증" value="특허">특허</label><label><input type="checkbox" name="보유 인증" value="수출 실적">수출 실적</label></div></label>
+<label class="full">세금 체납·대출 연체·휴업 여부<select name="체납·연체"><option></option><option>해당 없음</option><option>있음 (해결 중)</option><option>있음</option></select></label>
+<label class="full">궁금한 점·고민<textarea name="고민"></textarea></label>
+</div></fieldset>
+</div>
+
+<div class="pane" data-p="sapa">
+<fieldset><legend>사업장 현황</legend><div class="grid">
+<label>업종<input name="업종"></label>
+<label>상시근로자 수<input name="상시근로자" inputmode="numeric"></label>
+<label>사업장 수<input name="사업장 수" placeholder="예: 본사 1, 공장 2"></label>
+<label>하청·협력업체 작업<select name="하청 작업"><option></option><option>있음</option><option>없음</option></select></label>
+<label class="full">안전보건 담당자<select name="안전보건 담당자"><option></option><option>전담 조직·인력 있음</option><option>겸직 담당자 있음</option><option>없음</option></select></label>
+</div></fieldset>
+<fieldset><legend>지금 갖추고 있는 것 (해당하는 것 모두)</legend>
+<div class="chk" style="margin-bottom:16px">
+<label><input type="checkbox" name="갖춘 항목" value="안전보건 경영방침·목표">안전보건 경영방침·목표</label>
+<label><input type="checkbox" name="갖춘 항목" value="위험성평가">위험성평가</label>
+<label><input type="checkbox" name="갖춘 항목" value="안전보건 예산">안전보건 예산</label>
+<label><input type="checkbox" name="갖춘 항목" value="종사자 의견 청취 절차">종사자 의견 청취 절차</label>
+<label><input type="checkbox" name="갖춘 항목" value="비상 대응 매뉴얼">비상 대응 매뉴얼</label>
+<label><input type="checkbox" name="갖춘 항목" value="도급·용역 안전 기준">도급·용역 안전 기준</label>
+<label><input type="checkbox" name="갖춘 항목" value="반기 1회 점검">반기 1회 점검</label>
+<label><input type="checkbox" name="갖춘 항목" value="교육 기록">교육 기록</label>
+</div>
+<div class="grid">
+<label class="full">최근 3년 산업재해·사고<input name="최근 사고" placeholder="없으면 없음"></label>
+<label class="full">원하는 지원<div class="chk"><label><input type="checkbox" name="원하는 지원" value="업종별 매뉴얼">업종별 매뉴얼</label><label><input type="checkbox" name="원하는 지원" value="경영책임자 교육">경영책임자 교육</label><label><input type="checkbox" name="원하는 지원" value="임직원 교육">임직원 교육</label><label><input type="checkbox" name="원하는 지원" value="반기 점검 컨설팅">반기 점검 컨설팅</label></div></label>
+<label class="full">궁금한 점·고민<textarea name="고민"></textarea></label>
+</div></fieldset>
+</div>
+
+<div class="pane" data-p="iso">
+<fieldset><legend>회사 현황</legend><div class="grid">
+<label>업종<input name="업종"></label>
+<label>주요 제품·서비스<input name="주요 제품·서비스"></label>
+<label>상시근로자 수<input name="상시근로자" inputmode="numeric"></label>
+<label>사업장 수<input name="사업장 수"></label>
+<label class="full">관심 인증<div class="chk">
+<label><input type="checkbox" name="관심 인증" value="ISO 9001">9001 품질</label><label><input type="checkbox" name="관심 인증" value="ISO 14001">14001 환경</label><label><input type="checkbox" name="관심 인증" value="ISO 45001">45001 안전보건</label><label><input type="checkbox" name="관심 인증" value="ISO 27001">27001 정보보호</label><label><input type="checkbox" name="관심 인증" value="ISO 37001">37001 부패방지</label><label><input type="checkbox" name="관심 인증" value="ISO 42001">42001 AI경영</label><label><input type="checkbox" name="관심 인증" value="추천 희망">잘 모름·추천 희망</label></div></label>
+<label>신규·전환·갱신<select name="인증 구분"><option></option><option>신규 취득</option><option>개정판 전환</option><option>갱신</option><option>통합 인증</option></select></label>
+<label>이미 보유한 인증<input name="보유 인증" placeholder="없으면 없음"></label>
+<label>거래처·입찰 요구 여부<select name="거래처 요구"><option></option><option>요구 있음</option><option>앞으로 필요</option><option>자체 필요</option></select></label>
+<label>희망 취득 시기<input name="희망 취득 시기" placeholder="예: 2027년 6월"></label>
+<label class="full">궁금한 점·고민<textarea name="고민"></textarea></label>
+</div></fieldset>
+</div>
+
+<fieldset>
+<legend>동의</legend>
+<label class="consent"><input type="checkbox" name="동의" required> <span><b>개인정보 수집·이용에 동의합니다. <span class="req">*</span></b><br><small style="color:var(--soft)">수집 항목: 위에 적어 주신 정보 / 목적: 상세 리포트 작성·발송과 상담 연락 / 보유 기간: 회원 탈퇴 요청 시까지(요청 즉시 파기)</small></span></label>
+</fieldset>
+<p class="err" id="err"></p>
+<div class="go"><button class="btn d" type="submit">질문지 완성하기</button></div>
+</form>
+
+<section id="out" aria-live="polite">
+<h2>질문지가 완성됐습니다</h2>
+<p style="margin:0;color:var(--soft)">아래 두 가지 방법 중 편한 쪽으로 보내 주세요.</p>
+<div class="steps">
+<div><span class="n">A</span><div class="t"><b>온라인으로 제출 (추천)</b><small>① 답변 복사 → ② 온라인 신청서에서 <b>신청 유형 「상세 리포트 질문지 제출」</b>을 고르고, <b>「현재 상황·문의 내용」</b> 칸에 붙여넣기 → 제출</small></div>
+<button class="btn" type="button" id="copy">① 답변 복사</button><a class="btn p" id="apply" href="https://helagroup.co.kr/apply/" target="_blank" rel="noopener">② 온라인 신청서 열기</a></div>
+<div><span class="n">B</span><div class="t"><b>이메일로 보내기</b><small>메일 앱이 열리면 그대로 보내기만 누르세요.</small></div>
+<a class="btn" id="mail" href="#">이메일로 보내기</a></div>
+</div>
+<pre id="txt"></pre>
+<p style="font-size:14px;color:var(--soft);margin:12px 0 0">접수되면 2~3일 안에 상세 리포트 PDF를 보내 드리고, 리포트 안에서 <b>첫 상담 30분 무료 예약</b>을 하실 수 있습니다.</p>
+</section>
+</div></main>
+<footer>주식회사 헬라그룹 · 대표이사 나윤서 · 사업자등록번호 305-86-41803 · 서울특별시 중구 청계천로 100, 9층 955호 · 010-7118-9975 · helagroupcio@gmail.com</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+const NAMES={fincheck:'재정검진 상세 리포트',policyfund:'정책자금 진단 리포트',sapa:'중대재해 준비도 리포트',iso:'ISO 인증 추천 리포트'};
+let cur='';
+const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.pane')];
+function pick(t){if(!NAMES[t])return;cur=t;tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));panes.forEach(p=>p.classList.toggle('on',p.dataset.p===t));
+ document.querySelectorAll('.biz').forEach(e=>e.style.display=t==='fincheck'?'none':'');
+ if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);}
+tabs.forEach(b=>b.onclick=()=>pick(b.dataset.t));
+pick((location.hash||'').slice(1)||new URLSearchParams(location.search).get('t')||'');
+const f=document.getElementById('f'),err=document.getElementById('err');
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function collect(scope){const out=[],seen={};scope.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.name||el.name==='동의')return;
+ if(el.closest('.pane')&&!el.closest('.pane.on'))return;if(el.closest('.biz')&&el.closest('.biz').style.display==='none')return;
+ if(el.type==='checkbox'){if(!el.checked)return;(seen[el.name]=seen[el.name]||[]).push(el.value);if(seen[el.name].length===1)out.push([el.name,seen[el.name]]);return}
+ const v=el.value.trim();if(v)out.push([el.name,v]);});return out.map(([k,v])=>'- '+k+': '+(Array.isArray(v)?v.join(', '):v)).join('\n');}
+f.onsubmit=e=>{e.preventDefault();err.textContent='';
+ if(!cur){err.textContent='위에서 받으실 리포트를 먼저 골라 주세요.';window.scrollTo({top:document.querySelector('.tabs').offsetTop-80,behavior:'smooth'});return}
+ for(const n of ['이름','이메일','연락처']){const el=f.elements[n];if(!el.value.trim()){err.textContent=n+'을(를) 적어 주세요.';el.focus();return}}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements['이메일'].value.trim())){err.textContent='이메일 주소를 확인해 주세요.';f.elements['이메일'].focus();return}
+ if(!f.elements['동의'].checked){err.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
+ const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+ const txt='[헬라그룹 상세 리포트 질문지] '+NAMES[cur]+'\n작성일: '+ds+'\n\n'+collect(f)+'\n- 개인정보 수집·이용 동의: 예';
+ document.getElementById('txt').textContent=txt;
+ const sub='[상세 리포트 질문지] '+NAMES[cur]+' - '+f.elements['이름'].value.trim();
+ let body=txt;if(body.length>1800)body=body.slice(0,1800)+'\n…(이하 생략)';
+ document.getElementById('mail').href='mailto:helagroupcio@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+ const o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('copy').onclick=async()=>{const t=document.getElementById('txt').textContent;
+ try{await navigator.clipboard.writeText(t);toast('답변을 복사했습니다. 신청서에 붙여넣어 주세요.')}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');toast('답변을 복사했습니다.')}};
+if(!/helagroup\.co\.kr$/.test(location.hostname))document.querySelectorAll('a[data-sub]').forEach(a=>{const h=a.getAttribute('href');a.href=h.replace(/\/(#.*)?$/,'/index.html$1')});
+})();
+</script>
+</body>
+</html>
