@@ -818,7 +818,7 @@ function openAsk(){
  $('dt').textContent='진단 결과 받기·상담 신청';
  $('dbody').innerHTML=`<p>진단서를 복사한 뒤 <b>온라인 신청서</b>의 '현재 상황·문의 내용' 칸에 붙여 넣어 제출하면 헬라그룹 접수함에 자동으로 접수됩니다. 기업 교육·컨설팅 사업부가 확인 후 연락드려 정책자금 신청 준비를 함께 진행합니다.</p>
  <pre id="rep">${esc(t)}</pre>
- <div class="fl"><button type="button" class="btn p" id="dc" style="background:var(--deep);color:#F3E9DC;border-color:var(--deep)">1. 진단서 복사</button><a class="btn p" href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener">2. 온라인 신청서 작성 (자동 접수)</a><a class="btn" href="mailto:helagroupcio@gmail.com?subject=${sub}&body=${encodeURIComponent(t)}">이메일 앱으로 보내기</a></div>
+ <div class="fl"><button type="button" class="btn p" id="dc" style="background:var(--deep);color:#F3E9DC;border-color:var(--deep)">1. 진단서 복사</button><a class="btn p" href="https://helagroup.co.kr/apply/" target="_blank" rel="noopener">2. 온라인 신청서 작성 (자동 접수)</a><a class="btn" href="mailto:helagroupcio@gmail.com?subject=${sub}&body=${encodeURIComponent(t)}">이메일 앱으로 보내기</a></div>
  <p class="note">이메일: helagroupcio@gmail.com · 전화: 010-7118-9975 · 메일 앱이 열리지 않으면 복사한 내용을 위 주소로 보내 주세요.</p>`;
  $('dc').onclick=()=>copy(t);
  $('dlg').showModal();
