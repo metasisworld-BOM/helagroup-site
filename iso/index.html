@@ -319,7 +319,7 @@ footer b{color:#F3E9DC}
 <div class="fw">
 <aside class="side">
 <div class="box"><h3>신청 후 진행</h3><ol><li>신청서 접수 확인 연락</li><li>무료 사전 상담 (전화·방문·화상)</li><li>간이 진단과 맞춤 제안서·견적</li><li>계약 후 컨설팅·교육 시작</li></ol></div>
-<div class="box"><h3>바로 연락하기</h3><p style="margin-top:6px">전화 <a href="tel:01071189975">010-7118-9975</a><br>이메일 <a href="mailto:helagroupcio@gmail.com">helagroupcio@gmail.com</a></p><p class="note" style="margin-top:8px">링크가 열리지 않으면 번호와 주소를 직접 입력해 주세요.</p></div>
+<div class="box"><h3>바로 연락하기</h3><p style="margin-top:6px">전화 <a href="tel:01071189975">010-7118-9975</a><br>이메일 <a href="mailto:info@helagroup.co.kr">info@helagroup.co.kr</a></p><p class="note" style="margin-top:8px">링크가 열리지 않으면 번호와 주소를 직접 입력해 주세요.</p></div>
 <div class="box"><p class="note">함께 보면 좋은 도구: <a href="../policyfund/" data-sub>정책자금 진단</a> · ISO 인증은 정책자금과 지원사업 평가에서 도움이 되는 경우가 많습니다.</p></div>
 </aside>
 <div>
@@ -398,7 +398,7 @@ footer b{color:#F3E9DC}
 <p class="note" style="margin:6px 0 12px">아직 전송된 것은 아닙니다. 아래 버튼으로 이메일을 보내거나, 신청서를 복사해 메일·문자로 보내 주세요.</p>
 <pre id="out"></pre>
 <div class="fb" style="margin-top:12px"><a class="btn p" id="mail" href="#">이메일 앱으로 보내기</a><button type="button" class="d" id="cp">신청서 복사</button><a class="btn" href="tel:01071189975">전화 010-7118-9975</a></div>
-<p class="note" style="margin-top:10px">받는 주소: helagroupcio@gmail.com · 메일 앱이 열리지 않으면 복사한 신청서를 이 주소로 보내 주세요. 이메일이 번거로우시면 <a href="https://helagroup.co.kr/apply/" target="_blank" rel="noopener">온라인 신청서</a>에 신청서를 붙여 넣어 제출하셔도 자동 접수됩니다.</p>
+<p class="note" style="margin-top:10px">받는 주소: info@helagroup.co.kr · 메일 앱이 열리지 않으면 복사한 신청서를 이 주소로 보내 주세요. 이메일이 번거로우시면 <a href="https://helagroup.co.kr/apply/" target="_blank" rel="noopener">온라인 신청서</a>에 신청서를 붙여 넣어 제출하셔도 자동 접수됩니다.</p>
 </div>
 </div>
 </div>
@@ -414,7 +414,7 @@ footer b{color:#F3E9DC}
 
 <footer>
 <div class="w">
-<div><b>주식회사 헬라그룹 · 쉼과동행</b><br>기업 교육·컨설팅 사업부 · 서울특별시 중구 청계천로 100, 9층 955호<br>전화 010-7118-9975 · helagroupcio@gmail.com</div>
+<div><b>주식회사 헬라그룹 · 쉼과동행</b><br>기업 교육·컨설팅 사업부 · 서울특별시 중구 청계천로 100, 9층 955호<br>전화 010-7118-9975 · info@helagroup.co.kr</div>
 <div>헬라그룹은 컨설팅 기관이며 인증서는 인정기관(KAB 등)이 인정한 인증기관이 심사 후 발급합니다.<br>안내된 비용은 참고 범위이며 계약 시 협의로 정합니다.</div>
 </div>
 </footer>
@@ -599,7 +599,7 @@ $('f').onsubmit=e=>{
  L.push('■ 추가 내용',`문의: ${val('msg')||'-'}`,`함께 관심 분야: ${chk('also').join(', ')||'-'}`,'',`개인정보 수집·이용 동의: 동의`,`작성일: ${new Date().toLocaleDateString('ko-KR')}`);
  const t=L.join('\n');
  $('out').textContent=t;
- $('mail').href=`mailto:helagroupcio@gmail.com?subject=${encodeURIComponent(`[${TL[tab]}] ${val('co')}`)}&body=${encodeURIComponent(t)}`;
+ $('mail').href=`mailto:info@helagroup.co.kr?subject=${encodeURIComponent(`[${TL[tab]}] ${val('co')}`)}&body=${encodeURIComponent(t)}`;
  $('cp').onclick=()=>copy(t);
  $('done').hidden=false;$('done').scrollIntoView({block:'start'});
 };
