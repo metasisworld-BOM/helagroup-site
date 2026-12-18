@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://helagroup.co.kr/sitemap.xml
+Sitemap: https://helagroup.co.kr/sitemap-insight.xml

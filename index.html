@@ -303,6 +303,7 @@ form{grid-template-columns:minmax(0,1fr)}
 .mbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:14px;margin-top:28px}
 .mbg div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;border-top:4px solid var(--amber)}
 .mbg b{display:block;font-size:17px;margin-bottom:6px}.mbg span{font-size:14px;color:var(--soft);line-height:1.6}
+.po-body h3{font-size:20px;margin:28px 0 8px}.po-body p.li{margin:4px 0 4px 4px;padding-left:18px;position:relative}.po-body p.li::before{content:'';position:absolute;left:2px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .mfl{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;counter-reset:mf}
 .mfl li{position:relative;background:var(--t1);border-radius:14px;padding:16px 16px 14px 16px;font-size:14px;color:var(--soft)}
 .mfl li::before{counter-increment:mf;content:"STEP " counter(mf);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold);margin-bottom:4px}
@@ -349,7 +350,7 @@ form{grid-template-columns:minmax(0,1fr)}
 <a href="#policyfund">정책자금</a>
 <a href="#sapa">중대재해</a>
 <a href="#iso">ISO인증</a>
-<a href="#board">인사이트</a>
+<a href="insight/" data-sub>인사이트</a>
 <a href="https://cafe.naver.com/restword" target="_blank" rel="noopener">네이버 카페</a>
 <a href="#brand">브랜드</a>
 <a href="#ceo">대표인사</a>
@@ -409,7 +410,7 @@ form{grid-template-columns:minmax(0,1fr)}
 <div class="head"><div><span class="lbl">HELAGROUP Insight</span><h2>헬라그룹 인사이트</h2></div>
 <p>기업 교육·컨설팅, ISO 인증, 금융컨설팅 현장의 지식을 정리해 전합니다.</p></div>
 <div class="dgrid4" id="daily-grid"></div>
-<a class="btn p more" href="#board" style="margin-top:24px">인사이트 전체 보기</a>
+<a class="btn p more" href="insight/" data-sub style="margin-top:24px">인사이트 전체 보기</a>
 </div>
 </section>
 
@@ -878,9 +879,10 @@ function detail(p){
 const V={home:$('home'),catalog:$('catalog'),detail:$('detail'),board:$('board'),post:$('post'),word:$('word')};
 const CAT=[['biz','기업 교육·컨설팅 인사이트','안전·AI 안전·중대재해·리더십, 현장에서 바로 쓰는 경영 인사이트'],['iso','ISO 인증 가이드','인증 준비부터 사후관리까지, 꼭 알아야 할 ISO 실무'],['fq','금융동행 FQ 레터','개인과 기업의 금융 지혜, 금융컨설팅 이야기']];
 const WCAT=[['rest','오늘의 쉼표','하루 5분, 마음에 쉼표를 찍는 글'],['word','하루 1분 말씀편지','1분이면 읽는 오늘의 말씀과 묵상']];
+const PH=p=>/helagroup\.co\.kr$/.test(location.hostname)?'/insight/'+encodeURIComponent(p.id)+'/':'#post-'+encodeURIComponent(p.id);
 const catOf=n=>CAT.concat(WCAT).find(c=>c[1]===n)||null;
 const isW=c=>!!c&&WCAT.includes(c),BP=()=>POSTS.filter(p=>!isW(catOf(p.cat))),WP=()=>POSTS.filter(p=>isW(catOf(p.cat)));
-const plist=list=>list.length?`<ul class="plist">${list.map(p=>`<li><a href="#post-${E(p.id)}" class="${imgs(p).length?'hasimg':''}"><time>${fmtD(p.date)}</time><span><small>${E(p.cat)}</small><b>${E(p.title)}</b><p>${E(sum(p))}</p></span>${th(p)}</a></li>`).join('')}</ul>`:'<p class="empty">아직 올라온 글이 없습니다. 곧 첫 글로 찾아뵙겠습니다.</p>';
+const plist=list=>list.length?`<ul class="plist">${list.map(p=>`<li><a href="${PH(p)}" class="${imgs(p).length?'hasimg':''}"><time>${fmtD(p.date)}</time><span><small>${E(p.cat)}</small><b>${E(p.title)}</b><p>${E(sum(p))}</p></span>${th(p)}</a></li>`).join('')}</ul>`:'<p class="empty">아직 올라온 글이 없습니다. 곧 첫 글로 찾아뵙겠습니다.</p>';
 let POSTS=[];
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${m[1]}.${m[2]}.${m[3]}`:''};
 const sum=p=>p.summary||((p.body||[])[0]||'').slice(0,90);
@@ -889,7 +891,7 @@ const th=p=>{const i=imgs(p)[0];return i?`<img class="th" src="${E(i)}" alt="" l
 function daily(){
  const cs=[...CAT].sort((a,b)=>(POSTS.some(x=>catOf(x.cat)===b)?1:0)-(POSTS.some(x=>catOf(x.cat)===a)?1:0));
  $('daily-grid').innerHTML=cs.map((c,i)=>{const p=POSTS.find(x=>catOf(x.cat)[0]===c[0]);
-  return p?`<a class="dcard${i===0?' lead-card':''}" href="#post-${E(p.id)}">${th(p)}<span class="k">${c[1]}</span><b>${E(p.title)}</b><p>${E(sum(p))}</p><time>${fmtD(p.date)}</time></a>`
+  return p?`<a class="dcard${i===0?' lead-card':''}" href="${PH(p)}">${th(p)}<span class="k">${c[1]}</span><b>${E(p.title)}</b><p>${E(sum(p))}</p><time>${fmtD(p.date)}</time></a>`
   :`<a class="dcard${i===0?' lead-card':''}" href="#board-${c[0]}"><span class="k">${c[1]}</span><b>${c[2]}</b><p>첫 글을 준비하고 있습니다.</p></a>`}).join('');
 }
 function board(k){
@@ -904,14 +906,14 @@ function wordb(k){
 }
 function post(p){
  const c=catOf(p.cat),sib=POSTS.filter(x=>catOf(x.cat)[0]===c[0]),i=sib.indexOf(p),nw=sib[i-1],od=sib[i+1];
- $('po-head').innerHTML=`<p class="crumb"><a href="#top">홈</a> · ${isW(c)?'<a href="#word">말씀과쉼연구소</a>':'<a href="#board">인사이트</a>'} · <a href="#${isW(c)?'word':'board'}-${c[0]}">${c[1]}</a></p><p class="dh-cat">${c[1]} · ${fmtD(p.date)}</p><h1>${E(p.title)}</h1>${p.verse?`<p class="verse">${E(p.verse)}</p>`:''}`;
- $('po-body').innerHTML=`${imgs(p).length?`<div class="pimgs">${imgs(p).map((u,i)=>`<button type="button" data-img="${E(u)}" aria-label="이미지 ${i+1} 크게 보기"><img src="${E(u)}" alt="${E(p.title)} 이미지 ${i+1}"></button>`).join('')}</div>`:''}<div class="po-body">${(p.body||[]).map(x=>`<p>${E(x)}</p>`).join('')}</div>
+ $('po-head').innerHTML=`<p class="crumb"><a href="#top">홈</a> · ${isW(c)?'<a href="#word">말씀과쉼연구소</a>':'<a href="insight/" data-sub>인사이트</a>'} · <a href="#${isW(c)?'word':'board'}-${c[0]}">${c[1]}</a></p><p class="dh-cat">${c[1]} · ${fmtD(p.date)}</p><h1>${E(p.title)}</h1>${p.verse?`<p class="verse">${E(p.verse)}</p>`:''}`;
+ $('po-body').innerHTML=`${imgs(p).length?`<div class="pimgs">${imgs(p).map((u,i)=>`<button type="button" data-img="${E(u)}" aria-label="이미지 ${i+1} 크게 보기"><img src="${E(u)}" alt="${E(p.title)} 이미지 ${i+1}"></button>`).join('')}</div>`:''}<div class="po-body">${(p.body||[]).map(x=>x.startsWith('■ ')?`<h3>${E(x.slice(2))}</h3>`:x.startsWith('· ')?`<p class="li">${E(x.slice(2))}</p>`:`<p>${E(x)}</p>`).join('')}</div>
  <div class="share"><button class="btn p" type="button" id="sh-link">링크 복사</button><button class="btn g" type="button" id="sh-text">글 복사</button><a class="btn g" href="#${isW(c)?'word':'board'}-${c[0]}">목록으로</a></div><p class="share-msg" id="sh-msg" role="status"></p>
- <nav class="pn" aria-label="이전·다음 글">${od?`<a href="#post-${E(od.id)}">‹ ${E(od.title)}</a>`:'<span></span>'}${nw?`<a href="#post-${E(nw.id)}">${E(nw.title)} ›</a>`:''}</nav>`;
- const url=(/helagroup\.co\.kr$/.test(location.hostname)?'https://helagroup.co.kr/':'https://claude.ai/artifact/JdQDpS7yyWwsjVE2uu7iYJ')+'#post-'+p.id;
+ <nav class="pn" aria-label="이전·다음 글">${od?`<a href="${PH(od)}">‹ ${E(od.title)}</a>`:'<span></span>'}${nw?`<a href="${PH(nw)}">${E(nw.title)} ›</a>`:''}</nav>`;
+ const url='https://helagroup.co.kr/insight/'+encodeURIComponent(p.id)+'/';
  const cp=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('sh-msg').textContent=ok}catch(_){$('sh-msg').textContent='복사가 막혀 있어요. 아래 주소를 직접 복사해 주세요: '+url}};
  $('sh-link').onclick=()=>cp(url,'링크를 복사했어요. 카카오톡이나 문자에 붙여 넣어 나눠 보세요.');
- $('sh-text').onclick=()=>cp(`[${c[1]}] ${p.title}\n${p.verse?p.verse+'\n':''}\n${(p.body||[]).join('\n\n')}\n\n${isW(c)?'말씀과쉼연구소 · 쉼과동행':'HELAGROUP 헬라그룹'}\n${url}`,'글 전체를 복사했어요.');
+ $('sh-text').onclick=()=>cp(`[${c[1]}] ${p.title}\n${p.verse?p.verse+'\n':''}\n${(p.body||[]).map(x=>x.replace(/^■ /,'\n')).join('\n\n')}\n\n${isW(c)?'말씀과쉼연구소 · 쉼과동행':'HELAGROUP 헬라그룹'}\n${url}`,'글 전체를 복사했어요.');
  $('po-body').querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{$('lb-img').src=b.dataset.img;$('lb').hidden=false;$('lb-x').focus()});
  document.title=p.title+' · 쉼과동행';
 }
