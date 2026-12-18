@@ -326,6 +326,7 @@ form{grid-template-columns:minmax(0,1fr)}
 <a href="#policyfund">정책자금</a>
 <a href="#sapa">중대재해</a>
 <a href="#iso">ISO인증</a>
+<a href="#board">인사이트</a>
 <a href="#brand">브랜드</a>
 <a href="#ceo">대표인사</a>
 <a href="#contact">문의</a>
@@ -378,11 +379,12 @@ form{grid-template-columns:minmax(0,1fr)}
 </div>
 </section>
 
-<section class="band daily" id="daily" hidden>
+<section class="band daily" id="daily">
 <div class="wrap">
-<div class="head"><div><span class="lbl">Daily Rest &amp; Journey</span><h2>매일의 쉼과 동행</h2></div>
-<p>리더십과 자기계발, 일터의 안전과 AI, 생활 금융 지혜, 헬라그룹 소식을 전합니다. 새 글은 네이버 카페에 매일 올라옵니다.</p></div>
+<div class="head"><div><span class="lbl">HELAGROUP Insight</span><h2>헬라그룹 인사이트</h2></div>
+<p>기업 교육·컨설팅, ISO 인증, 금융컨설팅 현장의 지식을 정리해 전합니다.</p></div>
 <div class="dgrid4" id="daily-grid"></div>
+<a class="btn p more" href="#board" style="margin-top:24px">인사이트 전체 보기</a>
 </div>
 </section>
 
@@ -731,10 +733,10 @@ form{grid-template-columns:minmax(0,1fr)}
 
 <div id="board" hidden>
 <section class="pg-head band"><div class="wrap">
-<p class="crumb"><a href="#top">홈</a> · 게시판</p>
-<span class="lbl">Archive</span>
-<h1>헬라그룹 게시판</h1>
-<p class="pg-sub">리더십·자기계발, 안전·AI 한 줄 레터, 금융동행 FQ모닝레터, 쉼과동행 NEWS의 지난 글입니다. 새 글은 네이버 카페에 매일 올라옵니다.</p>
+<p class="crumb"><a href="#top">홈</a> · 인사이트</p>
+<span class="lbl">HELAGROUP Insight</span>
+<h1>헬라그룹 인사이트</h1>
+<p class="pg-sub">기업 교육·컨설팅 인사이트, ISO 인증 가이드, 금융동행 FQ 레터를 모았습니다.</p>
 <div class="tabs" id="b-tabs"></div>
 </div></section>
 <section class="band"><div class="wrap" id="b-list"></div></section>
@@ -819,10 +821,10 @@ function detail(p){
  document.title=p.title+' · 헬라그룹';
 }
 const V={home:$('home'),catalog:$('catalog'),detail:$('detail'),board:$('board'),post:$('post'),word:$('word')};
-const CAT=[['lead','리더십·자기계발','성장하는 리더를 위한 생각과 동기부여'],['safe','안전·AI 한 줄 레터','일터의 안전과 AI를 하루 한 줄로'],['fq','금융동행 FQ모닝레터','아침에 읽는 생활 금융 지혜'],['news','쉼과동행 NEWS','헬라그룹의 교육·세미나·소식']];
+const CAT=[['biz','기업 교육·컨설팅 인사이트','안전·AI 안전·중대재해·리더십, 현장에서 바로 쓰는 경영 인사이트'],['iso','ISO 인증 가이드','인증 준비부터 사후관리까지, 꼭 알아야 할 ISO 실무'],['fq','금융동행 FQ 레터','개인과 기업의 금융 지혜, 금융컨설팅 이야기']];
 const WCAT=[['rest','오늘의 쉼표','하루 5분, 마음에 쉼표를 찍는 글'],['word','하루 1분 말씀편지','1분이면 읽는 오늘의 말씀과 묵상']];
-const catOf=n=>CAT.concat(WCAT).find(c=>c[1]===n)||CAT[3];
-const isW=c=>WCAT.includes(c),BP=()=>POSTS.filter(p=>!isW(catOf(p.cat))),WP=()=>POSTS.filter(p=>isW(catOf(p.cat)));
+const catOf=n=>CAT.concat(WCAT).find(c=>c[1]===n)||null;
+const isW=c=>!!c&&WCAT.includes(c),BP=()=>POSTS.filter(p=>!isW(catOf(p.cat))),WP=()=>POSTS.filter(p=>isW(catOf(p.cat)));
 const plist=list=>list.length?`<ul class="plist">${list.map(p=>`<li><a href="#post-${E(p.id)}" class="${imgs(p).length?'hasimg':''}"><time>${fmtD(p.date)}</time><span><small>${E(p.cat)}</small><b>${E(p.title)}</b><p>${E(sum(p))}</p></span>${th(p)}</a></li>`).join('')}</ul>`:'<p class="empty">아직 올라온 글이 없습니다. 곧 첫 글로 찾아뵙겠습니다.</p>';
 let POSTS=[];
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${m[1]}.${m[2]}.${m[3]}`:''};
@@ -847,7 +849,7 @@ function wordb(k){
 }
 function post(p){
  const c=catOf(p.cat),sib=POSTS.filter(x=>catOf(x.cat)[0]===c[0]),i=sib.indexOf(p),nw=sib[i-1],od=sib[i+1];
- $('po-head').innerHTML=`<p class="crumb"><a href="#top">홈</a> · ${isW(c)?'<a href="#word">말씀과쉼연구소</a>':'<a href="#board">게시판</a>'} · <a href="#${isW(c)?'word':'board'}-${c[0]}">${c[1]}</a></p><p class="dh-cat">${c[1]} · ${fmtD(p.date)}</p><h1>${E(p.title)}</h1>${p.verse?`<p class="verse">${E(p.verse)}</p>`:''}`;
+ $('po-head').innerHTML=`<p class="crumb"><a href="#top">홈</a> · ${isW(c)?'<a href="#word">말씀과쉼연구소</a>':'<a href="#board">인사이트</a>'} · <a href="#${isW(c)?'word':'board'}-${c[0]}">${c[1]}</a></p><p class="dh-cat">${c[1]} · ${fmtD(p.date)}</p><h1>${E(p.title)}</h1>${p.verse?`<p class="verse">${E(p.verse)}</p>`:''}`;
  $('po-body').innerHTML=`${imgs(p).length?`<div class="pimgs">${imgs(p).map((u,i)=>`<button type="button" data-img="${E(u)}" aria-label="이미지 ${i+1} 크게 보기"><img src="${E(u)}" alt="${E(p.title)} 이미지 ${i+1}"></button>`).join('')}</div>`:''}<div class="po-body">${(p.body||[]).map(x=>`<p>${E(x)}</p>`).join('')}</div>
  <div class="share"><button class="btn p" type="button" id="sh-link">링크 복사</button><button class="btn g" type="button" id="sh-text">글 복사</button><a class="btn g" href="#${isW(c)?'word':'board'}-${c[0]}">목록으로</a></div><p class="share-msg" id="sh-msg" role="status"></p>
  <nav class="pn" aria-label="이전·다음 글">${od?`<a href="#post-${E(od.id)}">‹ ${E(od.title)}</a>`:'<span></span>'}${nw?`<a href="#post-${E(nw.id)}">${E(nw.title)} ›</a>`:''}</nav>`;
@@ -864,8 +866,8 @@ function route(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==='programs'||h.startsWith('programs-')){show('catalog');document.title='교육·컨설팅 프로그램 · 헬라그룹';
   const t=h.startsWith('programs-')&&$('grp-'+h.slice(9));if(t)t.scrollIntoView();else window.scrollTo(0,0);return}
- if(/^(board|word|post-)/.test(h)){location.replace('#top');return}
- if(h==='board'||h.startsWith('board-')){show('board');board(h.slice(6));document.title='게시판 · 헬라그룹';window.scrollTo(0,0);return}
+ if(/^word/.test(h)){location.replace('#top');return}
+ if(h==='board'||h.startsWith('board-')){show('board');board(h.slice(6));document.title='인사이트 · 헬라그룹';window.scrollTo(0,0);return}
  if(h==='word'||h.startsWith('word-')){show('word');wordb(h.slice(5));document.title='말씀과쉼연구소 · 쉼과동행';window.scrollTo(0,0);return}
  if(h.startsWith('post-')){const p=POSTS.find(x=>x.id===h.slice(5));if(p){show('post');post(p);window.scrollTo(0,0);return}if(!loaded){show('board');board('');return}}
  if(h.startsWith('p-')){const p=byId(h.slice(2));if(p&&!p.alias){show('detail');detail(p);window.scrollTo(0,0);return}}
@@ -879,7 +881,7 @@ const lbClose=()=>{$('lb').hidden=true;$('lb-img').removeAttribute('src')};
 $('lb-x').onclick=lbClose;$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)lbClose()});
 daily();route();
-fetch('posts.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))POSTS=d.filter(p=>p&&p.id&&p.title).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}).catch(()=>{}).finally(()=>{loaded=true;daily();if(/^#(board|word|post-)/.test(location.hash))route();});
+fetch('posts.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))POSTS=d.filter(p=>p&&p.id&&p.title&&CAT.some(c=>c[1]===p.cat)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}).catch(()=>{}).finally(()=>{loaded=true;daily();if(/^#(board|word|post-)/.test(location.hash))route();});
 }
 
 {
