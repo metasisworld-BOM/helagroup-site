@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://helagroup.co.kr/</loc></url>
-<url><loc>https://helagroup.co.kr/fincheck/</loc></url>
-<url><loc>https://helagroup.co.kr/policyfund/</loc></url>
-<url><loc>https://helagroup.co.kr/sapa/</loc></url>
-<url><loc>https://helagroup.co.kr/iso/</loc></url>
+<url><loc>https://helagroup.co.kr/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://helagroup.co.kr/fincheck/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://helagroup.co.kr/policyfund/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://helagroup.co.kr/sapa/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://helagroup.co.kr/iso/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://helagroup.co.kr/report/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
