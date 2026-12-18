@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 인증 컨설팅·교육 신청</title>
+<meta name="claude:search" content="ISO 인증을 받으려는 기업이 업종과 직원 수를 고르면 받을 수 있는 ISO 인증 종류(품질 9001, 환경 14001, 안전보건 45001, 정보보호 27001, 식품안전 22000, 의료기기 13485, AI 42001 등)와 대략적인 컨설팅 비용을 보여 주고, 인증 컨설팅·교육·맞춤 교육을 바로 신청하는 페이지입니다. 인증의 이점, 인증 절차, 비용 구성, 자주 묻는 질문을 함께 안내합니다. 갈색과 크림, 호박색의 쉼과동행 브랜드 색으로 된 기업 컨설팅 신청 사이트입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF5EE,#1A130E);--ink:light-dark(#3B2A1E,#F3E9DC);--mut:light-dark(#7A6352,#BFA994);
+--card:light-dark(#FFFDF9,#241A13);--line:light-dark(#E6D7C3,#3E2F24);--deep:#33241A;--amber:#E39B3F;
+--gold:light-dark(#A8763F,#E0B57A);--tan:#C9A27C;--soft:light-dark(#F5EADB,#2B2018);
+--ok:light-dark(#2F7A4F,#7FD3A0);--okf:light-dark(#E3F2E8,#1D3326);--warnf:light-dark(#FBEFD9,#3A2B14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.p,button.p{background:var(--amber);border-color:var(--amber);color:#2B1D12;font-weight:700}
+.btn.d,button.d{background:var(--deep);border-color:var(--deep);color:#F3E9DC;font-weight:700}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#F3E9DC}
+.nav .w{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:36px;height:36px;color:#E9D8C2}
+.brand b{font-family:"Gowun Batang",serif;font-size:19px}.brand small{display:block;font-size:12px;color:#E0B57A;line-height:1.1}
+.nav nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav a{flex:none;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;color:#E6D5C2}
+.nav nav a:hover{background:#4A3628}
+.nav nav a.cta{background:var(--amber);color:#2B1D12;font-weight:700}
+/* hero */
+.hero{background:var(--deep);color:#F3E9DC;padding:30px 0 56px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.lbl{display:block;color:#E0B57A;font-size:14px;margin-bottom:10px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08}
+.hero .lead{margin-top:18px;color:#D9C6B2;font-size:17px;max-width:520px}
+.hk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.hk div{border-top:2px solid #5C4636;padding-top:10px}
+.hk b{display:block;font-family:"Gowun Batang",serif;font-size:28px;color:#F3C27E}
+.hk span{font-size:13px;color:#CDB8A2}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hbtn .btn:not(.p){background:transparent;color:#F3E9DC;border-color:#6B5442}
+/* matcher */
+.mt{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 20px 50px #0004}
+.mt h2{font-size:24px}.mt .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;border-radius:999px;background:var(--bg)}
+.chips button[aria-pressed=true]{background:var(--deep);color:#F3E9DC;border-color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.row label{display:grid;gap:4px;font-size:13px;color:var(--mut);flex:1 1 160px}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.recs{display:grid;gap:8px;margin-top:16px}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.rec input{width:22px;height:22px;min-height:0;accent-color:var(--amber)}
+.rec b{font-size:15px}.rec small{display:block;color:var(--mut);font-size:13px;line-height:1.45}
+.lv{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lv.k{background:var(--amber);color:#2B1D12}.lv.r{background:var(--okf);color:var(--ok)}.lv.o{background:var(--soft);color:var(--mut)}
+.est{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:14px}
+.est .n{font-family:"Gowun Batang",serif;font-size:30px;color:var(--gold);line-height:1.1}
+.est .n small{font-size:15px}
+.est p{font-size:13px;color:var(--mut);flex:1 1 220px}
+.note{font-size:13px;color:var(--mut)}
+/* bands */
+.band{padding:64px 0}.band.alt{background:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;align-items:end;margin-bottom:30px}
+.head p{color:var(--mut);font-size:17px}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ben div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ben svg{width:40px;height:40px;color:var(--gold)}
+.ben h3{margin:10px 0 6px;font-size:19px}.ben p{color:var(--mut);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500;background:var(--soft)}
+td b{display:block}td small{color:var(--mut)}
+td.fee{white-space:nowrap;font-weight:700;color:var(--gold)}
+tr:last-child td{border-bottom:0}
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fil button{min-height:38px;border-radius:999px;font-size:14px}
+.fil button[aria-pressed=true]{background:var(--deep);color:#F3E9DC;border-color:var(--deep)}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ind>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ind h3{font-size:18px;margin-bottom:8px}
+.ind p{font-size:14px;color:var(--mut);margin-top:8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#F3E9DC;font-weight:700;font-size:14px;margin-bottom:8px}
+.steps b{display:block}.steps span{display:block;font-size:12px;color:var(--gold);font-weight:700;margin:2px 0 6px}
+.steps p{font-size:14px;color:var(--mut)}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cost>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cost ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.edu article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.edu .code{font-size:13px;color:var(--gold);font-weight:700}
+.edu p{font-size:15px;color:var(--mut)}
+.edu ul{margin:0;padding-left:18px;font-size:14px}
+.edu .btn{margin-top:auto;align-self:start}
+.req{margin-top:18px;background:var(--deep);color:#F3E9DC;border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.req p{color:#D9C6B2}.req .tg span{background:#4A3628;border-radius:999px;padding:4px 12px;font-size:14px}
+/* form */
+.fw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;align-items:start}
+.side{position:sticky;top:80px;display:grid;gap:14px}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1px}
+.tabs button{border-radius:12px 12px 0 0;border-bottom:0;background:var(--soft);flex:1 1 150px}
+.tabs button[aria-selected=true]{background:var(--card);font-weight:700;color:var(--gold)}
+form{background:var(--card);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+legend{font-family:"Gowun Batang",serif;font-weight:700;font-size:19px;margin-bottom:10px;padding:0}
+.f{display:grid;gap:4px;align-content:start}.f.w2{grid-column:1/-1}
+.f>label,.f>.lab{font-size:14px;color:var(--mut)}
+.f>label i,.f>.lab i{color:#C2410C;font-style:normal}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px}
+.cks label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px;cursor:pointer}
+.cks input,.agree input{width:20px;height:20px;min-height:0;accent-color:var(--amber);flex:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:10px;padding:12px}
+.err{color:#C2410C;font-size:14px;min-height:20px;margin:10px 0}
+.fb{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.done{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.done pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.6 "Noto Sans KR",sans-serif;max-height:360px;overflow:auto}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.q summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:48px}
+details.q p{padding:0 18px 16px;color:var(--mut)}
+footer{background:var(--deep);color:#D9C6B2;padding:36px 0;font-size:14px}
+footer .w{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#F3E9DC}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#F3E9DC;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:900px){.hero .w,.head,.fw{grid-template-columns:minmax(0,1fr)}.side{position:static}.req{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){fieldset{grid-template-columns:minmax(0,1fr)}.hk b{font-size:22px}.rec{grid-template-columns:auto minmax(0,1fr)}.rec .lv{grid-column:2;justify-self:start}.nav nav{width:100%;margin-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.6em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="hela-bar" style="position:sticky;top:0;z-index:9999;background:#33241A;color:#F3E9DC;font:500 14px/1.4 'Noto Sans KR',system-ui,sans-serif">
+<div style="max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+<a href="../" data-sub style="color:#F3E9DC;text-decoration:none;font-weight:700;margin-right:auto">쉼과동행 <span style="color:#E39B3F;font-weight:500">by HELAGROUP</span></a>
+<a href="../fincheck/" data-sub style="color:#F3E9DC;text-decoration:none">재정검진</a>
+<a href="../policyfund/" data-sub style="color:#F3E9DC;text-decoration:none">정책자금</a>
+<a href="../sapa/" data-sub style="color:#F3E9DC;text-decoration:none">중대재해</a>
+<a href="../iso/" data-sub style="color:#F3E9DC;text-decoration:none">ISO인증</a>
+<a href="../#contact" data-sub style="color:#E39B3F;text-decoration:none;font-weight:700">문의</a>
+</div></div>
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname))document.querySelectorAll('a[data-sub]').forEach(a=>{const h=a.getAttribute('href');a.href=h.replace(/\/(#.*)?$/,'/index.html$1')});</script>
+
+<header class="nav">
+<div class="w">
+<a class="brand" href="#top" aria-label="처음으로">
+<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 158V86a48 48 0 0 1 96 0v72" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M100 66c14 21 25 32 25 47a25 25 0 0 1-50 0c0-15 11-26 25-47z" fill="#E39B3F"/><path d="M100 98c6 9 10 13 10 19a10 10 0 0 1-20 0c0-6 4-10 10-19z" fill="#F7ECDD"/><path d="M22 182q78-14 156 0" fill="none" stroke="#C9A27C" stroke-width="9" stroke-linecap="round"/></svg>
+<span><b>쉼과동행</b><small>by HELAGROUP · ISO 인증 컨설팅</small></span>
+</a>
+<nav aria-label="페이지 메뉴">
+<a href="#why">인증의 이점</a>
+<a href="#industry">업종별 인증</a>
+<a href="#standards">인증 종류·비용</a>
+<a href="#process">절차</a>
+<a href="#edu">교육</a>
+<a href="#faq">자주 묻는 질문</a>
+<a class="cta" href="#apply">신청하기</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="top">
+<div class="w">
+<div>
+<span class="lbl">기업 교육·컨설팅 사업부 · ISO Certification</span>
+<h1>우리 회사에 맞는 ISO 인증,<br>고르는 것부터 함께합니다</h1>
+<p class="lead">무엇을 받아야 할지, 비용은 얼마인지, 직원 교육은 어떻게 할지. 업종과 규모를 고르면 받을 수 있는 인증과 대략적인 컨설팅 비용을 바로 보여 드리고, 진단부터 체계 구축, 내부심사, 인증 심사 대응과 사후관리까지 헬라그룹이 같은 자리에서 동행합니다.</p>
+<div class="hk">
+<div><b>18종</b><span>안내하는 ISO·국제 인증</span></div>
+<div><b>3~6개월</b><span>일반적인 신규 인증 기간</span></div>
+<div><b>3년</b><span>인증 유효기간 (매년 사후심사)</span></div>
+</div>
+<div class="hbtn">
+<a class="btn p" href="#apply">인증 컨설팅 신청</a>
+<a class="btn" href="#edu">교육 신청</a>
+<a class="btn" href="#apply" data-tab="custom">원하는 교육 요청</a>
+</div>
+</div>
+
+<div class="mt" aria-labelledby="mt-h">
+<h2 id="mt-h">30초 인증 찾기</h2>
+<p class="sub">업종을 고르면 받을 수 있는 인증이 나타납니다. 필요한 인증을 체크하면 예상 컨설팅 비용이 계산됩니다.</p>
+<div class="chips" id="m-ind" role="group" aria-label="업종 선택"></div>
+<div class="row">
+<label>상시근로자<select id="m-emp"><option value="s">10인 이하</option><option value="m" selected>11~50인</option><option value="l">51~100인</option><option value="x">101~300인</option><option value="xx">300인 초과</option></select></label>
+<label>사업장 수<select id="m-site"><option value="1">1곳</option><option value="2">2곳</option><option value="3">3곳 이상</option></select></label>
+<label>신청 유형<select id="m-type"><option value="new">신규 인증</option><option value="tr">개정판 전환 (2026판)</option><option value="re">갱신·사후관리</option></select></label>
+</div>
+<div class="recs" id="m-recs" aria-live="polite"></div>
+<div class="est">
+<div><span class="note">예상 컨설팅 비용 (부가세 별도)</span><div class="n" id="m-sum">-</div></div>
+<p id="m-why">인증기관 심사비는 별도이며, 회사 상황에 따라 협의해 정합니다.</p>
+<button type="button" class="d" id="m-go">이 구성으로 신청하기</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="why">
+<div class="w">
+<div class="head">
+<h2>ISO 인증, 왜 받을까요</h2>
+<p>ISO 인증은 벽에 거는 인증서가 아니라 회사가 일하는 방식을 국제 기준으로 정리하는 일입니다. 잘 만들면 영업과 입찰에서 문이 열리고, 안에서는 실수와 사고가 줄어듭니다.</p>
+</div>
+<div class="ben" id="ben"></div>
+</div>
+</section>
+
+<section class="band alt" id="industry">
+<div class="w">
+<div class="head">
+<h2>업종별로 받을 수 있는 인증</h2>
+<p>같은 업종이라도 거래처와 목표에 따라 필요한 인증이 다릅니다. <b>핵심</b>은 거래·입찰에서 자주 요구되는 인증, <b>권장</b>은 함께 갖추면 효과가 큰 인증, <b>선택</b>은 상황에 따라 검토할 인증입니다.</p>
+</div>
+<div class="ind" id="ind"></div>
+</div>
+</section>
+
+<section class="band" id="standards">
+<div class="w">
+<div class="head">
+<h2>인증 종류와 컨설팅 비용 안내</h2>
+<p>아래 금액은 상시근로자 11~50인, 사업장 1곳 신규 인증 기준 헬라그룹 컨설팅 참고 범위입니다. 규모, 사업장 수, 현재 체계 수준에 따라 달라지며 <b>모두 협의 가능합니다</b>. 인증기관 심사비는 별도입니다.</p>
+</div>
+<div class="fil" id="fil" role="group" aria-label="분야 선택"></div>
+<div class="tbl"><table class="stack"><thead><tr><th>인증</th><th>이런 회사에</th><th>컨설팅 기간</th><th>컨설팅 비용 (참고)</th></tr></thead><tbody id="std"></tbody></table></div>
+<p class="note" style="margin-top:10px">기준: ISO 9001:2026(2026년 9월 발행), ISO 14001:2026(2026년 4월 발행), ISO 45001은 2027년 개정판 발행 예정 · 기존 인증 기업은 인증기관이 정한 전환 기간(약 3년) 안에 새 판으로 전환해야 합니다 · 2026년 12월 기준 안내.</p>
+</div>
+</section>
+
+<section class="band alt" id="process">
+<div class="w">
+<div class="head">
+<h2>상담부터 인증서까지, 이렇게 진행합니다</h2>
+<p>처음이라도 괜찮습니다. 회사가 이미 하고 있는 일을 최대한 살려 문서를 줄이고, 실제로 쓰는 체계를 만드는 것이 헬라그룹의 원칙입니다.</p>
+</div>
+<div class="steps" id="steps"></div>
+<div class="cost" style="margin-top:24px">
+<div><h3>비용은 이렇게 구성됩니다</h3><ul>
+<li><b>컨설팅 비용</b> · 헬라그룹: 진단, 문서·체계 구축, 교육, 내부심사, 심사 대응</li>
+<li><b>인증 심사비</b> · 인증기관: 1단계·2단계 심사, 인증서 발급 (심사 일수는 인원과 범위로 정해짐)</li>
+<li><b>사후관리</b> · 매년 사후심사, 3년마다 갱신심사 (헬라그룹 연간 관리 계약 선택 가능)</li>
+</ul></div>
+<div><h3>비용을 정하는 요소</h3><ul>
+<li>상시근로자 수와 사업장 수</li>
+<li>인증 범위(제품·서비스·공정)의 복잡도</li>
+<li>현재 문서·기록 수준과 담당자 유무</li>
+<li>여러 표준을 함께 받는 통합 인증 여부 (공통 구조로 비용 절감)</li>
+</ul></div>
+<div><h3>비용 부담을 줄이는 방법</h3><ul>
+<li>9001·14001·45001 통합 구축과 통합 심사</li>
+<li>지자체·지원기관의 인증 취득 비용 지원사업 확인 (지역·연도별 상이)</li>
+<li>사내 담당자 교육으로 컨설팅 범위 축소</li>
+<li>정책자금 진단과 연계해 인증 로드맵 수립</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="edu">
+<div class="w">
+<div class="head">
+<h2>ISO 교육, 필요한 만큼 신청하세요</h2>
+<p>인증을 준비하는 담당자부터 내부심사원, 경영진까지. 회사로 찾아가는 출강, 집합 교육, 1개사 맞춤 과정으로 운영합니다. 모든 과정은 1일 6시간(10:00~17:00) 기준이며 일정과 시간은 조정할 수 있습니다.</p>
+</div>
+<div class="edu" id="edus"></div>
+<div class="req">
+<div>
+<h3>찾는 교육이 없나요? 원하는 교육을 요청해 주세요</h3>
+<p style="margin:8px 0 12px">헬라그룹에 아직 없는 과정도 회사 상황에 맞게 기획해 드립니다. 주제, 대상, 인원, 희망 시간만 알려 주시면 커리큘럼 초안과 견적을 보내 드립니다.</p>
+<div class="tg"><span>내부심사원 실무</span><span>표준별 요구사항 해설</span><span>2026판 전환 교육</span><span>문서·기록 작성 실습</span><span>현장 관리감독자 교육</span><span>경영진 경영검토 브리핑</span></div>
+</div>
+<a class="btn p" href="#apply" data-tab="custom">원하는 교육 요청하기</a>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="apply">
+<div class="w">
+<div class="head">
+<h2>신청서</h2>
+<p>온라인 신청서로 제출하면 바로 자동 접수됩니다. 아래 양식으로 신청서를 만들어 이메일로 보내 주셔도 됩니다. 접수되면 영업일 기준 1~2일 안에 담당 컨설턴트가 연락드려 무료 사전 상담 일정을 잡습니다.</p>
+</div>
+<div class="fw">
+<aside class="side">
+<div class="box"><h3>신청 후 진행</h3><ol><li>신청서 접수 확인 연락</li><li>무료 사전 상담 (전화·방문·화상)</li><li>간이 진단과 맞춤 제안서·견적</li><li>계약 후 컨설팅·교육 시작</li></ol></div>
+<div class="box"><h3>바로 연락하기</h3><p style="margin-top:6px">전화 <a href="tel:01071189975">010-7118-9975</a><br>이메일 <a href="mailto:helagroupcio@gmail.com">helagroupcio@gmail.com</a></p><p class="note" style="margin-top:8px">링크가 열리지 않으면 번호와 주소를 직접 입력해 주세요.</p></div>
+<div class="box"><p class="note">함께 보면 좋은 도구: <a href="../policyfund/" data-sub>정책자금 진단</a> · ISO 인증은 정책자금과 지원사업 평가에서 도움이 되는 경우가 많습니다.</p></div>
+</aside>
+<div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#33241A;color:#F3E9DC;border-radius:16px;padding:18px 20px;margin-bottom:18px"><div style="flex:1 1 280px"><b style="font-size:18px;color:#F6C27A">온라인 신청서로 바로 접수</b><p style="margin-top:4px;font-size:14.5px;color:#E3D3C1">제출하면 헬라그룹 접수함에 자동으로 등록됩니다. 로그인이나 회원가입이 필요 없습니다. 아래 양식은 이메일로 보내실 때 쓰세요.</p></div><a class="btn p" href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener">온라인 신청서 작성 (자동 접수)</a></div>
+<div class="tabs" role="tablist" aria-label="신청 종류">
+<button type="button" role="tab" id="t-cons" data-t="cons" aria-selected="true">인증 컨설팅 신청</button>
+<button type="button" role="tab" id="t-edu" data-t="edu" aria-selected="false">교육 신청</button>
+<button type="button" role="tab" id="t-custom" data-t="custom" aria-selected="false">원하는 교육 요청</button>
+</div>
+<form id="f" novalidate>
+<fieldset>
+<legend>회사 정보</legend>
+<div class="f"><label for="co">회사명(법인명)</label><input id="co" autocomplete="organization" placeholder="개인사업자·예비창업자는 비워도 됩니다"></div>
+<div class="f"><label for="ceo">대표자명</label><input id="ceo"></div>
+<div class="f"><label for="bizno">사업자등록번호</label><input id="bizno" inputmode="numeric" placeholder="000-00-00000"></div>
+<div class="f"><label for="indsel">업종 <i>*</i></label><select id="indsel" required></select></div>
+<div class="f"><label for="item">주요 제품·서비스</label><input id="item" placeholder="예: 자동차 브레이크 부품 가공"></div>
+<div class="f"><label for="estd">설립연도(업력)</label><input id="estd" inputmode="numeric" placeholder="예: 2015"></div>
+<div class="f"><label for="emp">상시근로자 <i>*</i></label><select id="emp" required><option value="">선택</option><option>10인 이하</option><option>11~50인</option><option>51~100인</option><option>101~300인</option><option>300인 초과</option></select></div>
+<div class="f"><label for="sales">연매출</label><select id="sales"><option value="">선택</option><option>10억 미만</option><option>10억~50억</option><option>50억~120억</option><option>120억~400억</option><option>400억~1,000억</option><option>1,000억 이상</option></select></div>
+<div class="f"><label for="sites">사업장 수·지역</label><input id="sites" placeholder="예: 본사 서울, 공장 경기 화성"></div>
+<div class="f"><label for="cur">현재 보유 인증</label><input id="cur" placeholder="예: ISO 9001:2015, 벤처기업"></div>
+</fieldset>
+
+<fieldset>
+<legend>담당자</legend>
+<div class="f"><label for="nm">담당자 이름 <i>*</i></label><input id="nm" autocomplete="name" required></div>
+<div class="f"><label for="pos">부서·직책</label><input id="pos"></div>
+<div class="f"><label for="tel">연락처 <i>*</i></label><input id="tel" type="tel" autocomplete="tel" required placeholder="010-0000-0000"></div>
+<div class="f"><label for="em">이메일</label><input id="em" type="email" autocomplete="email"></div>
+<div class="f w2"><label for="how">편한 상담 방법</label><select id="how"><option>전화</option><option>방문</option><option>화상</option><option>이메일</option></select></div>
+</fieldset>
+
+<fieldset data-for="cons">
+<legend>인증 컨설팅 내용</legend>
+<div class="f w2"><span class="lab">희망 인증 (여러 개 선택 가능)</span><div class="cks" id="want"></div></div>
+<div class="f"><label for="ctype">신청 유형</label><select id="ctype"><option>신규 인증</option><option>개정판 전환 (2026판)</option><option>통합 인증 (2개 이상)</option><option>사후심사·갱신 대응</option><option>인증기관 변경</option><option>잘 모르겠어요 (진단 희망)</option></select></div>
+<div class="f"><label for="when">희망 인증 취득 시기</label><select id="when"><option>3개월 이내 (급함)</option><option>6개월 이내</option><option>1년 이내</option><option>미정</option></select></div>
+<div class="f w2"><span class="lab">인증이 필요한 이유 (여러 개 선택 가능)</span><div class="cks" id="purp"></div></div>
+<div class="f"><label for="doc">현재 체계 수준</label><select id="doc"><option>처음부터 시작</option><option>일부 문서·규정은 있음</option><option>인증 경험 있음 (재정비 필요)</option><option>잘 모르겠음</option></select></div>
+<div class="f"><label for="bud">예산 범위</label><select id="bud"><option>상담 후 결정</option><option>500만 원 이하</option><option>500만~1,000만 원</option><option>1,000만~2,000만 원</option><option>2,000만 원 이상</option></select></div>
+<div class="f w2"><label class="lab" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="withedu" style="width:20px;height:20px;min-height:0;accent-color:var(--amber)"> 직원 교육(인증 담당자·내부심사원)도 함께 받고 싶습니다</label></div>
+</fieldset>
+
+<fieldset data-for="edu" hidden>
+<legend>교육 신청 내용</legend>
+<div class="f w2"><span class="lab">희망 과정 (여러 개 선택 가능)</span><div class="cks" id="course"></div></div>
+<div class="f"><label for="eform">교육 방식</label><select id="eform"><option>회사로 출강</option><option>집합 교육 참여</option><option>온라인(화상)</option><option>상담 후 결정</option></select></div>
+<div class="f"><label for="ppl">예상 인원</label><input id="ppl" inputmode="numeric" placeholder="예: 15"></div>
+<div class="f"><label for="edate">희망 일정</label><input id="edate" placeholder="예: 2027년 2월 중순, 평일"></div>
+<div class="f"><label for="etgt">교육 대상</label><input id="etgt" placeholder="예: 품질팀 담당자, 팀장"></div>
+</fieldset>
+
+<fieldset data-for="custom" hidden>
+<legend>원하는 교육</legend>
+<div class="f w2"><label for="ctopic">원하는 교육 주제 <i>*</i></label><input id="ctopic" placeholder="예: ISO 45001 내부심사원 실무, 협력업체 품질 관리 교육"></div>
+<div class="f w2"><label for="cgoal">교육으로 얻고 싶은 결과</label><textarea id="cgoal" placeholder="예: 내부심사를 사내에서 직접 할 수 있도록 5명 양성, 사후심사 지적사항 개선"></textarea></div>
+<div class="f"><label for="ctgt">대상과 인원</label><input id="ctgt" placeholder="예: 현장 관리감독자 20명"></div>
+<div class="f"><label for="clen">희망 시간·횟수</label><select id="clen"><option>2시간 특강</option><option>반일 (3~4시간)</option><option>1일 (6시간)</option><option>2일 이상</option><option>정기 과정 (월 1회 등)</option><option>상담 후 결정</option></select></div>
+<div class="f w2"><label for="cform">교육 방식·장소</label><input id="cform" placeholder="예: 경기 화성 공장 교육장 출강"></div>
+</fieldset>
+
+<fieldset>
+<legend>추가로 알려 주실 내용</legend>
+<div class="f w2"><label for="msg">문의 내용</label><textarea id="msg" placeholder="거래처의 요구 조건, 입찰 일정, 받은 지적사항, 궁금한 점 등 무엇이든 적어 주세요."></textarea></div>
+<div class="f w2"><span class="lab">함께 관심 있는 분야</span><div class="cks" id="also"></div></div>
+</fieldset>
+
+<label class="agree"><input type="checkbox" id="agree"><span><b>개인정보 수집·이용 동의 (필수)</b> · 헬라그룹은 상담과 교육 안내를 위해 회사명, 담당자 이름, 연락처, 이메일을 수집하며, 상담 종료 후 1년간 보관한 뒤 파기합니다. 동의하지 않으실 수 있으나 이 경우 신청서 작성이 어렵습니다.</span></label>
+<p class="err" id="err" role="alert"></p>
+<div class="fb"><button type="submit" class="p">신청서 만들기</button><button type="button" id="reset">다시 쓰기</button></div>
+</form>
+
+<div class="done" id="done" hidden aria-live="polite">
+<h3>신청서가 준비되었습니다. 이제 헬라그룹으로 보내 주세요</h3>
+<p class="note" style="margin:6px 0 12px">아직 전송된 것은 아닙니다. 아래 버튼으로 이메일을 보내거나, 신청서를 복사해 메일·문자로 보내 주세요.</p>
+<pre id="out"></pre>
+<div class="fb" style="margin-top:12px"><a class="btn p" id="mail" href="#">이메일 앱으로 보내기</a><button type="button" class="d" id="cp">신청서 복사</button><a class="btn" href="tel:01071189975">전화 010-7118-9975</a></div>
+<p class="note" style="margin-top:10px">받는 주소: helagroupcio@gmail.com · 메일 앱이 열리지 않으면 복사한 신청서를 이 주소로 보내 주세요. 이메일이 번거로우시면 <a href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener">온라인 신청서</a>에 신청서를 붙여 넣어 제출하셔도 자동 접수됩니다.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="w">
+<div class="head"><h2>자주 묻는 질문</h2><p>상담에서 가장 많이 받는 질문을 모았습니다. 더 궁금한 점은 신청서의 문의 내용에 남겨 주세요.</p></div>
+<div id="faqs"></div>
+</div>
+</section>
+
+<footer>
+<div class="w">
+<div><b>주식회사 헬라그룹 · 쉼과동행</b><br>기업 교육·컨설팅 사업부 · 서울특별시 중구 청계천로 100, 9층 955호<br>전화 010-7118-9975 · helagroupcio@gmail.com</div>
+<div>헬라그룹은 컨설팅 기관이며 인증서는 인정기관(KAB 등)이 인정한 인증기관이 심사 후 발급합니다.<br>안내된 비용은 참고 범위이며 계약 시 협의로 정합니다.</div>
+</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n>=10000?(n/10000).toFixed(n%10000?1:0)+'억':n.toLocaleString('ko-KR')+'만';
+
+/* 인증 목록: 비용은 만원, 11~50인 · 1개 사업장 · 신규 기준 */
+const STD=[
+ {k:'9001',c:'ISO 9001:2026',n:'품질경영시스템',g:'q',who:'모든 업종. 공공 입찰, 대기업 납품, 해외 바이어가 가장 많이 요구하는 기본 인증',m:'2~4개월',lo:300,hi:800},
+ {k:'14001',c:'ISO 14001:2026',n:'환경경영시스템',g:'e',who:'제조·건설·물류, 수출 기업, ESG·탄소 관련 요구를 받는 협력사',m:'2~4개월',lo:300,hi:800},
+ {k:'45001',c:'ISO 45001',n:'안전보건경영시스템',g:'s',who:'현장 작업이 있는 모든 기업. 중대재해처벌법 안전보건관리체계 구축과 맞닿아 있음 (2027 개정 예정)',m:'3~4개월',lo:400,hi:900},
+ {k:'int',c:'통합 인증',n:'9001 + 14001 + 45001',g:'q',who:'세 표준을 한 체계로 구축하고 한 번에 심사. 따로 받는 것보다 비용과 업무가 줄어듦',m:'4~6개월',lo:800,hi:1800},
+ {k:'50001',c:'ISO 50001',n:'에너지경영시스템',g:'e',who:'에너지 다소비 사업장, 탄소중립·에너지 효율 목표가 있는 제조기업',m:'4~6개월',lo:800,hi:2000},
+ {k:'27001',c:'ISO/IEC 27001:2022',n:'정보보호경영시스템',g:'i',who:'IT·SW·플랫폼, 고객 데이터를 다루는 기업, 금융·공공 IT 사업 참여 기업',m:'4~6개월',lo:1000,hi:3000},
+ {k:'27701',c:'ISO/IEC 27701',n:'개인정보경영시스템',g:'i',who:'개인정보를 많이 처리하는 서비스·병원·교육·쇼핑몰. 27001과 함께 구축하면 효율적',m:'3~5개월',lo:600,hi:1500},
+ {k:'42001',c:'ISO/IEC 42001',n:'AI 경영시스템',g:'i',who:'AI를 개발·제공하거나 업무에 깊이 쓰는 기업. 인공지능기본법·해외 규제 대응의 근거',m:'4~6개월',lo:1000,hi:3000},
+ {k:'22301',c:'ISO 22301',n:'비즈니스연속성경영',g:'i',who:'재난·장애에도 서비스를 멈추면 안 되는 IT·물류·금융 협력사',m:'4~6개월',lo:800,hi:2000},
+ {k:'20000',c:'ISO/IEC 20000-1',n:'IT서비스경영',g:'i',who:'IT 운영·유지보수·클라우드 서비스 제공 기업',m:'4~6개월',lo:800,hi:2000},
+ {k:'22000',c:'ISO 22000 · FSSC 22000',n:'식품안전경영시스템',g:'f',who:'식품 제조·가공, 급식, 식품 원료·포장재. 대형 유통·수출 거래에서 요구',m:'3~6개월',lo:500,hi:1500},
+ {k:'13485',c:'ISO 13485',n:'의료기기 품질경영',g:'f',who:'의료기기 제조·수입·판매. 국내 의료기기 GMP와 해외 인허가의 기반',m:'4~8개월',lo:1000,hi:3000},
+ {k:'16949',c:'IATF 16949',n:'자동차 품질경영',g:'q',who:'완성차·1차 협력사에 부품을 공급하는 자동차 부품 제조사',m:'6~12개월',lo:2000,hi:5000},
+ {k:'37001',c:'ISO 37001',n:'부패방지경영시스템',g:'c',who:'공공기관·공기업 협력사, 대기업 공급망 윤리 요구를 받는 기업',m:'3~5개월',lo:800,hi:2000},
+ {k:'37301',c:'ISO 37301',n:'규범준수(컴플라이언스)경영',g:'c',who:'법규 위반 위험 관리가 중요한 기업, ESG 거버넌스 평가 대응',m:'3~5개월',lo:800,hi:2000},
+ {k:'21001',c:'ISO 21001',n:'교육기관경영시스템',g:'c',who:'교육·훈련 기관, 기업 교육 회사, 평생교육 시설',m:'3~4개월',lo:400,hi:1000},
+ {k:'39001',c:'ISO 39001',n:'도로교통안전경영',g:'s',who:'운송·택배·배송 차량을 운영하는 기업',m:'3~5개월',lo:500,hi:1200},
+ {k:'41001',c:'ISO 41001',n:'시설경영시스템',g:'s',who:'건물·시설 관리, 청소·경비 등 시설 용역 기업',m:'3~5개월',lo:500,hi:1200}
+];
+const SK=Object.fromEntries(STD.map(s=>[s.k,s]));
+const GR=[['all','전체'],['q','품질'],['e','환경·에너지'],['s','안전'],['i','정보·AI'],['f','식품·의료'],['c','윤리·교육']];
+
+/* 업종별 추천: [인증, 등급 k핵심 r권장 o선택, 이유] */
+const IND=[
+ {k:'mfg',n:'제조업 (일반·기계·부품)',r:[['9001','k','납품·입찰의 기본 조건'],['14001','r','폐기물·화학물질 관리, 수출 거래처 요구'],['45001','r','설비·작업 위험 관리, 중대재해 대응'],['50001','o','전력·연료 사용이 많은 공장']],t:'세 표준을 통합으로 구축하면 비용과 문서가 크게 줄어듭니다.'},
+ {k:'auto',n:'자동차 부품',r:[['16949','k','완성차·1차 협력사 거래 조건'],['9001','k','IATF 16949의 기반'],['14001','r','완성차 공급망 환경 요구'],['45001','r','프레스·가공 현장 안전']],t:'IATF 16949는 고객사 지정 요구사항(CSR)까지 준비해야 하므로 기간을 넉넉히 잡으세요.'},
+ {k:'food',n:'식품 제조·가공·급식',r:[['22000','k','대형 유통·수출 거래 요구'],['9001','o','품질 클레임 관리'],['45001','r','칼·열·기계 작업 안전'],['14001','o','폐수·포장 폐기물 관리']],t:'국내 HACCP는 법정 제도로 별도 운영되며, ISO 22000·FSSC 22000은 국제 거래에서 신뢰를 더합니다.'},
+ {k:'med',n:'의료기기',r:[['13485','k','국내 GMP·해외 인허가의 기반'],['27001','o','의료 데이터를 다루는 SW 의료기기'],['14001','o','수출 거래처 요구'],['45001','o','제조 현장 안전']],t:'의료기기 위험관리(ISO 14971)와 국가별 인허가 일정을 함께 계획해야 합니다.'},
+ {k:'chem',n:'화학·금속·에너지 다소비',r:[['14001','k','환경 법규·배출 관리'],['45001','k','화학물질·고위험 작업 안전'],['50001','r','에너지 비용·탄소 감축'],['9001','r','품질 요구 대응']],t:'환경·안전 법규 준수 평가를 체계에 넣어 두면 점검과 감독 대응이 쉬워집니다.'},
+ {k:'con',n:'건설·전기·설비공사',r:[['9001','k','관급공사 입찰·PQ 가점'],['45001','k','현장 안전, 중대재해 대응'],['14001','r','비산먼지·폐기물 관리'],['37001','o','공공 발주처 윤리 요구']],t:'현장이 여러 곳이면 본사와 현장의 심사 범위를 먼저 정해야 비용이 정확해집니다.'},
+ {k:'it',n:'IT·SW·플랫폼·SaaS',r:[['27001','k','고객사 보안 심사·공공 IT 사업'],['27701','r','개인정보 처리가 많은 서비스'],['9001','r','개발·납품 품질'],['20000','o','운영·유지보수 서비스'],['22301','o','서비스 중단 대비']],t:'국내 ISMS-P와 겹치는 부분이 많아 함께 준비하면 효율적입니다.'},
+ {k:'ai',n:'AI 개발·데이터 서비스',r:[['42001','k','AI 위험관리·규제 대응 근거'],['27001','k','데이터·모델 보안'],['27701','r','학습 데이터의 개인정보'],['9001','o','개발 품질']],t:'인공지능기본법(2026.1.22 시행)과 EU AI Act 대응 근거로 ISO/IEC 42001이 주목받고 있습니다.'},
+ {k:'log',n:'물류·운송·창고',r:[['9001','k','화주사 계약 요건'],['45001','k','지게차·상하차·차량 안전'],['39001','r','배송 차량 교통사고 예방'],['14001','o','친환경 물류 요구'],['22301','o','물류 중단 대비']],t:'차량과 창고가 여러 곳이면 사업장별 위험성평가와 연결해 구축합니다.'},
+ {k:'whl',n:'도소매·유통·무역',r:[['9001','r','공급업체 등록·입찰 요건'],['14001','o','수출입 바이어 ESG 요구'],['37001','o','거래 윤리 관리'],['27701','o','온라인몰 회원 개인정보']],t:'거래처가 요구하는 인증부터 확인하고 하나씩 넓혀 가는 것이 좋습니다.'},
+ {k:'svc',n:'전문서비스·컨설팅·교육',r:[['9001','r','공공 용역 입찰 요건'],['21001','r','교육·훈련 기관 신뢰'],['27001','o','고객 자료 보안'],['37301','o','준법 관리']],t:'공공 용역은 공고마다 요구 인증이 달라 입찰 공고를 함께 검토해 드립니다.'},
+ {k:'fac',n:'시설관리·청소·경비 용역',r:[['9001','k','공공·민간 용역 입찰 요건'],['45001','k','고령 작업자·현장 안전'],['41001','r','시설관리 서비스 품질'],['14001','o','친환경 청소·폐기물']],t:'인력이 여러 현장에 나가 있으므로 현장 관리감독자 교육을 함께 계획합니다.'},
+ {k:'hos',n:'병원·요양·복지시설',r:[['9001','r','서비스 품질 관리'],['45001','r','돌봄 종사자 안전·근골격계'],['27701','r','환자·이용자 개인정보'],['27001','o','의료정보 보안']],t:'의료기관 인증평가와 겹치는 항목을 정리해 이중 업무를 줄입니다.'}
+];
+const LV={k:'핵심',r:'권장',o:'선택'};
+
+const BEN=[
+ ['입찰·납품의 문이 열립니다','공공 입찰과 대기업 협력사 등록에서 ISO 인증을 자격 요건이나 가점으로 보는 경우가 많습니다.','M8 30h32v-6H8zM12 24V12h24v12M18 12V6h12v6'],
+ ['해외 바이어가 믿습니다','국제 표준이라 설명이 필요 없습니다. 수출 상담과 공급망 실사에서 가장 먼저 확인하는 자료입니다.','M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36'],
+ ['실수와 클레임이 줄어듭니다','업무 순서와 책임을 정하고 기록으로 확인하니 불량, 재작업, 고객 불만이 줄어듭니다.','M10 26l9 9 19-21'],
+ ['중대재해 대응의 뼈대가 됩니다','ISO 45001은 위험성평가, 점검, 개선의 체계로 중대재해처벌법이 요구하는 안전보건관리체계와 맞닿아 있습니다.','M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z'],
+ ['ESG·공급망 평가에 대비합니다','환경, 안전, 윤리, 정보보호 인증은 대기업과 금융기관의 ESG·공급망 평가에서 근거 자료가 됩니다.','M24 40V20M24 26c-8 0-12-6-12-14 8 0 12 6 12 14zM24 22c0-8 5-13 13-13 0 8-5 13-13 13'],
+ ['지원사업·정책자금에 도움이 됩니다','각종 지원사업 평가와 기업 신뢰도 판단에서 인증 보유가 긍정적으로 반영되는 경우가 있습니다.','M8 38h32M12 38V22M20 38V16M28 38V24M36 38V10'],
+ ['일이 사람에게 묶이지 않습니다','담당자가 바뀌어도 일하는 방식이 문서로 남아 인수인계와 신입 교육이 쉬워집니다.','M14 8h20v32H14zM19 16h10M19 22h10M19 28h6'],
+ ['스스로 개선하는 회사가 됩니다','내부심사와 경영검토가 매년 돌아가며 문제를 먼저 찾아 고치는 문화가 자리 잡습니다.','M36 18a13 13 0 1 0 1 10M37 10v8h-8']
+];
+
+const STEPS=[
+ ['무료 사전 상담','1주','거래처 요구, 목표 시기, 회사 현황을 듣고 필요한 인증을 함께 정합니다.'],
+ ['갭 진단','1~2주','현재 업무와 문서를 표준 요구사항과 비교해 부족한 부분과 우선순위를 찾습니다.'],
+ ['체계 구축','1~3개월','프로세스, 매뉴얼·절차, 기록 양식을 회사 실정에 맞게 만들고 실제로 운영합니다.'],
+ ['교육과 내부심사','2~4주','담당자·내부심사원을 교육하고 내부심사와 경영검토로 운영 결과를 점검합니다.'],
+ ['인증 심사 대응','2~4주','인증기관을 함께 선정하고 1단계(문서)·2단계(현장) 심사에 동행해 대응합니다.'],
+ ['인증서와 사후관리','3년','인증서 발급 후 매년 사후심사, 3년마다 갱신심사를 준비하도록 돕습니다.']
+];
+
+const EDU=[
+ {c:'ISO-01',t:'ISO 통합경영시스템 입문',d:'품질·환경·안전보건(9001·14001·45001)의 공통 구조와 핵심 요구사항, 2026년 개정 내용을 하루에 정리합니다.',who:'ISO를 새로 맡은 담당자, 팀장, 신규 내부심사 담당자',o:['프로세스 맵 초안','통합 리스크·기회 등록부','인증 준비 로드맵']},
+ {c:'ISO-02',t:'ISO 갭 분석 실무 워크숍',d:'현재 수준과 ISO 요구사항의 차이를 증거로 찾고, 우선순위가 정해진 개선 로드맵으로 만듭니다.',who:'신규 인증·2026판 전환을 준비하는 실무자, 내부심사원',o:['개정판 반영 갭 체크리스트','갭 분석 보고서','개선 로드맵']},
+ {c:'ISO-03',t:'기업경영컨설턴트 양성 과정 (3일)',d:'중소기업 진단, CEO 상담, 진단보고서와 제안서 작성까지 팀 프로젝트로 익히는 3일 집중 과정입니다.',who:'기업 컨설팅을 시작하려는 전문가, ISO 심사·컨설팅 실무자',o:['5대 영역 진단 체크리스트','기업진단보고서','컨설팅 제안서']},
+ {c:'SAFE-02',t:'안전보건관리체계 실무 워크숍',d:'ISO 45001과 중대재해처벌법이 함께 요구하는 위험성평가, 도급 관리, 반기 이행 점검을 실습합니다.',who:'안전보건 담당자, 관리감독자, ISO 45001 준비 기업',o:['위험성평가표','협력업체 평가표','반기 점검 보고서']},
+ {c:'AI-03',t:'AI 안전경영 세미나',d:'인공지능기본법과 해외 규제를 경영자 관점에서 정리하고 ISO/IEC 42001 도입 로드맵을 제시합니다.',who:'CEO·임원, 준법·정보보호 책임자',o:['AI 규제 해당성 자가진단','AI 안전경영 100일 실행계획']}
+];
+
+const PURP=['공공 입찰·조달','대기업·거래처 요구','수출·해외 바이어','정책자금·지원사업','ESG·공급망 평가','중대재해 대응','내부 업무 체계화','기존 인증 유지·전환'];
+const ALSO=['중대재해처벌법 대응','안전보건교육','정책자금 진단','AI 사용정책','임직원 금융교육','기업경영 진단'];
+
+const FAQ=[
+ ['헬라그룹이 인증서를 발급하나요?','아닙니다. 헬라그룹은 인증을 준비하도록 돕는 컨설팅 기관입니다. 인증서는 인정기관(국내는 한국인정지원센터 KAB 등)이 인정한 인증기관이 심사한 뒤 발급합니다. 헬라그룹은 회사 상황에 맞는 인증기관 선정과 심사 대응을 돕습니다. 인정받지 않은 기관의 인증서는 입찰과 거래에서 인정되지 않을 수 있으니 주의하세요.'],
+ ['기간은 얼마나 걸리나요?','소규모 기업의 ISO 9001 신규 인증은 보통 3~4개월, 통합 인증은 4~6개월, IATF 16949나 ISO 13485는 6개월 이상 걸립니다. 인증 심사 전 최소 2~3개월의 운영 기록이 필요하기 때문에 입찰 일정이 있다면 여유 있게 시작하세요.'],
+ ['비용은 정해져 있나요?','안내된 금액은 참고 범위이며, 무료 사전 상담과 간이 진단 후 회사 규모와 범위에 맞춘 견적을 드립니다. 금액과 지급 일정은 협의할 수 있습니다. 인증기관 심사비는 별도로, 인증기관이 심사 일수를 기준으로 견적합니다.'],
+ ['직원이 적은 회사도 받을 수 있나요?','네. 1인 기업이나 10인 이하 기업도 받을 수 있습니다. 규모가 작을수록 문서를 단순하게 만들고 대표와 담당자가 함께 운영할 수 있도록 설계합니다.'],
+ ['이미 인증이 있는데 2026년 개정판으로 바꿔야 하나요?','ISO 9001과 14001은 2026년에 개정판이 발행되어 기존 인증 기업은 인증기관이 정한 전환 기간 안에 새 판으로 전환해야 합니다. 보통 다음 사후심사나 갱신심사 때 함께 전환하며, 갭 분석으로 바뀐 요구사항만 골라 준비하면 됩니다. ISO 45001은 2027년 개정판이 나올 예정입니다.'],
+ ['ISO 45001을 받으면 중대재해처벌법 책임이 면제되나요?','면제되지 않습니다. 다만 ISO 45001의 위험성평가, 목표 관리, 점검·개선 체계는 법이 요구하는 안전보건관리체계를 실제로 운영하고 그 기록을 남기는 데 큰 도움이 됩니다. 인증보다 실제 운영이 중요합니다.'],
+ ['교육만 따로 신청할 수 있나요?','네. 컨설팅 없이 교육만 신청할 수 있고, 목록에 없는 주제도 원하는 교육 요청으로 맞춤 기획해 드립니다. 회사로 찾아가는 출강, 집합 교육, 화상 교육 모두 가능합니다. 교육 수료증은 이수 증명이며 국가자격이나 인증기관 심사원 자격을 부여하지 않습니다.'],
+ ['인증을 받은 뒤에는 무엇을 해야 하나요?','매년 내부심사와 경영검토를 하고 인증기관의 사후심사를 받아야 하며, 3년마다 갱신심사를 받습니다. 헬라그룹은 연간 관리 계약으로 내부심사 대행, 담당자 교육, 심사 대응을 지원합니다.']
+];
+
+/* ---------- 렌더 ---------- */
+const svg=d=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+$('ben').innerHTML=BEN.map(b=>`<div>${svg(b[2])}<h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
+const lvTag=l=>`<span class="lv ${l}">${LV[l]}</span>`;
+$('ind').innerHTML=IND.map(i=>`<div><h3>${i.n}</h3><div class="tg">${i.r.map(r=>`<span class="lv ${r[1]}" title="${esc(r[2])}">${LV[r[1]]} · ${SK[r[0]].c.replace(/:20\d\d/,'')}</span>`).join('')}</div><p>${i.t}</p></div>`).join('');
+$('steps').innerHTML=STEPS.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span><p>${s[2]}</p></div>`).join('');
+$('edus').innerHTML=EDU.map(e=>`<article><span class="code">${e.c}</span><h3>${e.t}</h3><p>${e.d}</p><p class="note"><b>대상</b> ${e.who}</p><ul>${e.o.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#apply" data-tab="edu" data-course="${e.c}">이 과정 신청하기</a></article>`).join('');
+$('faqs').innerHTML=FAQ.map(f=>`<details class="q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+let grp='all';
+const drawStd=()=>{
+ $('fil').innerHTML=GR.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${g[0]===grp}">${g[1]}</button>`).join('');
+ $('std').innerHTML=STD.filter(s=>grp==='all'||s.g===grp).map(s=>`<tr><td><b>${s.c}</b><small>${s.n}</small></td><td>${s.who}</td><td>${s.m}</td><td class="fee">${won(s.lo)}~${won(s.hi)}원</td></tr>`).join('');
+};
+$('fil').onclick=e=>{const b=e.target.closest('button');if(b){grp=b.dataset.g;drawStd()}};
+drawStd();
+
+/* 폼 선택지 */
+const ck=(id,name,items)=>{$(id).innerHTML=items.map(([v,l],i)=>`<label><input type="checkbox" id="${name}-${i}" name="${name}" value="${esc(v)}">${l}</label>`).join('')};
+ck('want','want',STD.map(s=>[s.k,`${s.c.replace(/:20\d\d/,'')} <small class="note">${s.n}</small>`]).concat([['unk','잘 모르겠어요 (추천 희망)']]));
+ck('purp','purp',PURP.map(p=>[p,p]));
+ck('course','course',EDU.map(e=>[e.c,`${e.c} ${e.t}`]));
+ck('also','also',ALSO.map(p=>[p,p]));
+$('indsel').innerHTML='<option value="">선택</option>'+IND.map(i=>`<option value="${i.k}">${i.n}</option>`).join('')+'<option value="etc">기타</option>';
+
+/* ---------- 30초 인증 찾기 ---------- */
+let mInd='mfg';const picked=new Set();
+const EMP={s:.8,m:1,l:1.3,x:1.7,xx:2.2};const TYPE={new:1,tr:.45,re:.35};
+const drawMatch=()=>{
+ $('m-ind').innerHTML=IND.map(i=>`<button type="button" data-k="${i.k}" aria-pressed="${i.k===mInd}">${i.n.replace(/ \(.*\)/,'')}</button>`).join('');
+ const ind=IND.find(i=>i.k===mInd);
+ $('m-recs').innerHTML=ind.r.map(r=>{const s=SK[r[0]];return `<label class="rec"><input type="checkbox" data-s="${s.k}" ${picked.has(s.k)?'checked':''}><span><b>${s.c} ${s.n}</b><small>${r[2]}</small></span>${lvTag(r[1])}</label>`}).join('');
+ calc();
+};
+const calc=()=>{
+ const ind=IND.find(i=>i.k===mInd);const ks=ind.r.map(r=>r[0]).filter(k=>picked.has(k));
+ if(!ks.length){$('m-sum').textContent='인증을 선택하세요';$('m-why').textContent='체크한 인증 기준으로 컨설팅 비용 범위를 계산합니다. 인증기관 심사비는 별도입니다.';return}
+ let lo=0,hi=0;ks.forEach(k=>{lo+=SK[k].lo;hi+=SK[k].hi});
+ const ims=ks.filter(k=>['9001','14001','45001'].includes(k)).length;
+ const disc=ks.length>=2?(ims>=2?.75:.85):1;
+ const site=+$('m-site').value;const f=EMP[$('m-emp').value]*TYPE[$('m-type').value]*disc*(1+(site-1)*.2);
+ const r=n=>Math.max(100,Math.round(n*f/50)*50);
+ $('m-sum').innerHTML=`${won(r(lo))}~${won(r(hi))}<small>원</small>`;
+ const notes=[];if(disc<1)notes.push(`${ks.length}개 통합 구축 할인 반영`);if($('m-emp').value==='xx')notes.push('300인 초과는 방문 진단 후 견적');notes.push('인증기관 심사비 별도 · 협의 가능');
+ $('m-why').textContent=notes.join(' · ');
+};
+$('m-ind').onclick=e=>{const b=e.target.closest('button');if(!b)return;mInd=b.dataset.k;picked.clear();IND.find(i=>i.k===mInd).r.filter(r=>r[1]==='k').forEach(r=>picked.add(r[0]));drawMatch()};
+$('m-recs').onchange=e=>{const c=e.target.closest('input');if(!c)return;c.checked?picked.add(c.dataset.s):picked.delete(c.dataset.s);calc()};
+['m-emp','m-site','m-type'].forEach(id=>$(id).onchange=calc);
+IND[0].r.filter(r=>r[1]==='k').forEach(r=>picked.add(r[0]));drawMatch();
+
+const EMPL={s:'10인 이하',m:'11~50인',l:'51~100인',x:'101~300인',xx:'300인 초과'};
+const TYL={new:'신규 인증',tr:'개정판 전환 (2026판)',re:'사후심사·갱신 대응'};
+$('m-go').onclick=()=>{
+ setTab('cons');$('indsel').value=mInd;$('emp').value=EMPL[$('m-emp').value];$('ctype').value=picked.size>1&&$('m-type').value==='new'?'통합 인증 (2개 이상)':TYL[$('m-type').value];
+ document.querySelectorAll('input[name=want]').forEach(c=>c.checked=picked.has(c.value));
+ const est=$('m-sum').textContent;if(picked.size&&!$('msg').value)$('msg').value=`30초 인증 찾기 예상 비용: ${est} (사업장 ${$('m-site').selectedOptions[0].text})`;
+ location.hash='apply';$('apply').scrollIntoView();setTimeout(()=>$('co').focus({preventScroll:true}),400);toast('선택한 인증을 신청서에 넣었습니다');
+};
+
+/* ---------- 탭 ---------- */
+let tab='cons';
+const setTab=t=>{tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('fieldset[data-for]').forEach(f=>f.hidden=f.dataset.for!==t);$('err').textContent=''};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;setTab(a.dataset.tab);if(a.dataset.course){const c=[...document.querySelectorAll('input[name=course]')].find(x=>x.value===a.dataset.course);if(c)c.checked=true}});
+
+/* ---------- 신청서 ---------- */
+const val=id=>$(id).value.trim();
+const chk=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(c=>c.value);
+const TL={cons:'ISO 인증 컨설팅 신청',edu:'ISO 교육 신청',custom:'맞춤 교육 요청'};
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const need=[['indsel','업종'],['emp','상시근로자'],['nm','담당자 이름'],['tel','연락처']];
+ if(tab==='custom')need.push(['ctopic','원하는 교육 주제']);
+ const miss=need.filter(([id])=>!val(id));
+ if(miss.length){$('err').textContent=`${miss.map(m=>m[1]).join(', ')}을(를) 입력해 주세요.`;$(miss[0][0]).focus();return}
+ if(tab==='edu'&&!chk('course').length){$('err').textContent='희망 과정을 하나 이상 선택해 주세요.';return}
+ if(!$('agree').checked){$('err').textContent='개인정보 수집·이용에 동의해 주세요.';$('agree').focus();return}
+ $('err').textContent='';
+ const indN=$('indsel').selectedOptions[0].text;
+ const L=[`[${TL[tab]}] ${val('co')}`,'',
+ '■ 회사 정보',`회사명: ${val('co')}`,`대표자: ${val('ceo')||'-'}`,`사업자등록번호: ${val('bizno')||'-'}`,`업종: ${indN}`,`주요 제품·서비스: ${val('item')||'-'}`,`설립연도: ${val('estd')||'-'}`,`상시근로자: ${val('emp')}`,`연매출: ${val('sales')||'-'}`,`사업장: ${val('sites')||'-'}`,`보유 인증: ${val('cur')||'-'}`,'',
+ '■ 담당자',`이름: ${val('nm')} ${val('pos')?'('+val('pos')+')':''}`,`연락처: ${val('tel')}`,`이메일: ${val('em')||'-'}`,`상담 방법: ${val('how')}`,''];
+ if(tab==='cons'){const w=chk('want').map(k=>k==='unk'?'추천 희망':SK[k].c);L.push('■ 인증 컨설팅',`희망 인증: ${w.join(', ')||'추천 희망'}`,`신청 유형: ${val('ctype')}`,`희망 시기: ${val('when')}`,`필요한 이유: ${chk('purp').join(', ')||'-'}`,`현재 체계 수준: ${val('doc')}`,`예산: ${val('bud')}`,`직원 교육 동시 희망: ${$('withedu').checked?'예':'아니오'}`,'')}
+ if(tab==='edu'){L.push('■ 교육 신청',`희망 과정: ${chk('course').map(c=>{const x=EDU.find(e=>e.c===c);return `${c} ${x.t}`}).join(', ')}`,`방식: ${val('eform')}`,`인원: ${val('ppl')||'-'}`,`희망 일정: ${val('edate')||'-'}`,`대상: ${val('etgt')||'-'}`,'')}
+ if(tab==='custom'){L.push('■ 원하는 교육',`주제: ${val('ctopic')}`,`기대 결과: ${val('cgoal')||'-'}`,`대상·인원: ${val('ctgt')||'-'}`,`시간·횟수: ${val('clen')}`,`방식·장소: ${val('cform')||'-'}`,'')}
+ L.push('■ 추가 내용',`문의: ${val('msg')||'-'}`,`함께 관심 분야: ${chk('also').join(', ')||'-'}`,'',`개인정보 수집·이용 동의: 동의`,`작성일: ${new Date().toLocaleDateString('ko-KR')}`);
+ const t=L.join('\n');
+ $('out').textContent=t;
+ $('mail').href=`mailto:helagroupcio@gmail.com?subject=${encodeURIComponent(`[${TL[tab]}] ${val('co')}`)}&body=${encodeURIComponent(t)}`;
+ $('cp').onclick=()=>copy(t);
+ $('done').hidden=false;$('done').scrollIntoView({block:'start'});
+};
+$('reset').onclick=()=>{$('f').reset();$('done').hidden=true;$('err').textContent='';toast('신청서를 비웠습니다')};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('신청서를 복사했습니다')}catch(_){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('복사가 막혀 있어 신청서를 선택해 두었습니다. 직접 복사해 주세요.')}}
+
+const route=()=>{const h=location.hash.slice(1);if(['cons','edu','custom'].includes(h)){setTab(h);$('apply').scrollIntoView()}};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

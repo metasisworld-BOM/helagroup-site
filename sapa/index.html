@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중대재해 대응 상담·교육 신청</title>
+<meta name="claude:search" content="상시근로자 5인 이상 기업을 위한 중대재해처벌법 안내와 상담·교육 신청 페이지입니다. 우리 회사가 법 적용 대상인지 바로 확인하고, 경영책임자가 해야 할 일, 업종별 주요 위험과 필요한 매뉴얼, 10문항 준비도 자가진단을 본 뒤 법인명·대표자·업종·업력·연매출·관심분야를 적어 컨설팅·교육·매뉴얼 제작 상담을 신청합니다. 짙은 갈색 머리띠와 크림색 지면, 호박색 강조의 따뜻한 화면입니다. 중처법 대응 컨설팅, 안전보건관리체계 구축 상담 신청서라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  겁주지 않는 안전 동행 컨설턴트: 사장님 언어로 '무엇을, 언제까지, 어떻게' 알려 준다
+   COLOUR 헬라그룹 브랜드: deep brown #33241A, cream #FAF5EE, amber #E39B3F, tan #C9A27C
+   TYPE   Gowun Batang 제목 + Noto Sans KR 본문 (헬라그룹 홈페이지와 동일) */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF5EE,#1A130E);--ink:light-dark(#3B2A1E,#F3E9DC);--mut:light-dark(#7A6352,#BFA994);
+--card:light-dark(#FFFDF9,#241A13);--line:light-dark(#E6D7C3,#3E2F24);--deep:#33241A;--amber:#E39B3F;
+--gold:light-dark(#A8763F,#E0B57A);--soft:light-dark(#F5EADB,#2B2018);
+--ok:light-dark(#2F7A4F,#7FD3A0);--okf:light-dark(#E3F2E8,#1D3326);
+--warn:light-dark(#A86A12,#F2BE6B);--warnf:light-dark(#FBEFD9,#3A2B14);
+--bad:light-dark(#B23A2A,#FF8A73);--badf:light-dark(#FBE3DE,#3D1E19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0}
+.w{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.pri{background:var(--amber);color:#2B1D12;border-color:var(--amber);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--deep);color:#F3E9DC;padding:18px 0 44px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar svg{width:44px;height:44px;color:#E9D8C2;flex:none}
+.bar b{font-family:"Gowun Batang",serif;font-size:20px}.bar small{display:block;font-size:12.5px;color:#E0B57A}
+.bar .home{margin-left:auto;background:transparent;color:#F3E9DC;border-color:#5C4636}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;margin-top:34px}
+.kick{color:#E0B57A;font-size:14px;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12}
+.lead{margin-top:16px;color:#E3D3C1;font-size:17px;max-width:60ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ctas .btn:not(.pri){background:transparent;color:#F3E9DC;border-color:#6B5242}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:1px solid #4E3B2E;padding-top:18px}
+.figs b{display:block;font-family:"Gowun Batang",serif;font-size:clamp(22px,2.6vw,30px);color:#F6C27A;line-height:1.2}
+.figs span{font-size:13px;color:#CDB8A2}
+.chk{background:#F7EEE2;color:#3B2A1E;border-radius:18px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.chk h2{font-size:24px}.chk>p{font-size:14px;color:#7A6352;margin-top:4px}
+.chk label{display:block;font-size:13.5px;color:#7A6352;margin:14px 0 4px}
+.chk select{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid #E1CFB8;border-radius:10px;background:#FFFDF9;color:#3B2A1E;padding:0 10px}
+.res{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px}
+.res b{display:block;font-size:17px;margin-bottom:2px}
+.res.ok{background:#E3F2E8;color:#1F5A38}.res.no{background:#FBEFD9;color:#7A4C0C}
+.res a{font-weight:700}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:14px 12px;text-decoration:none;font-size:15px;color:var(--mut)}
+.nav a:hover{color:var(--ink)}.nav a.go{color:var(--gold);font-weight:700}
+
+section{padding:64px 0}section.alt{background:var(--soft)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:end;margin-bottom:30px}
+.sh .lbl{display:block;font-size:13px;color:var(--gold);margin-bottom:8px}
+.sh p{color:var(--mut)}
+
+/* law */
+.law{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.c h3{margin-bottom:10px}
+.c li{list-style:none;padding:7px 0;border-top:1px dashed var(--line);font-size:15px}
+.c li:first-child{border-top:0}
+.c li b{color:var(--gold)}
+.pen{display:grid;gap:10px;margin-top:4px}
+.pen div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;font-size:15px;border-top:1px dashed var(--line);padding-top:10px}
+.pen div:first-child{border-top:0;padding-top:0}
+.pen span{color:var(--mut);font-size:13.5px}
+.tip{margin-top:16px;background:var(--warnf);color:var(--warn);border-radius:12px;padding:14px 16px;font-size:14.5px}
+
+/* duties */
+.duty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:d}
+.duty li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 60px;position:relative;counter-increment:d}
+.duty li::before{content:counter(d);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#F6C27A;font-family:"Gowun Batang",serif;font-weight:700;display:grid;place-items:center}
+.duty b{display:block;margin-bottom:4px}
+.duty span{font-size:14.5px;color:var(--mut)}
+.duty em{font-style:normal;display:inline-block;margin-top:8px;font-size:12.5px;background:var(--warnf);color:var(--warn);border-radius:999px;padding:2px 10px}
+.half{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--deep);color:#F3E9DC;border-radius:16px;padding:18px 22px}
+.half b{font-family:"Gowun Batang",serif;font-size:22px;color:#F6C27A}
+
+/* industry */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{border-radius:999px}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#F3E9DC;border-color:var(--deep)}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.ind ul li{list-style:none;padding:8px 0 8px 22px;border-top:1px dashed var(--line);position:relative;font-size:15px}
+.ind ul li:first-child{border-top:0}
+.ind .r li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border-radius:2px;background:var(--bad);transform:rotate(45deg)}
+.ind .d li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:3px;border:2px solid var(--gold)}
+.ind .e li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.ind .e a{font-weight:700;color:var(--gold)}
+.inote{margin-top:14px;font-size:14.5px;color:var(--mut)}
+
+/* self check */
+.sc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.q{display:grid;gap:8px}
+.q div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;font-size:15px}
+.yn{display:flex;gap:4px}
+.yn label{cursor:pointer}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn span{display:inline-grid;place-items:center;min-width:64px;min-height:40px;border-radius:9px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.yn input:checked+span{background:var(--deep);color:#F6C27A;border-color:var(--deep);font-weight:700}
+.yn input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.score{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.meter{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+.big{font-family:"Gowun Batang",serif;font-size:44px;line-height:1}
+.gaps{margin-top:12px;font-size:14.5px}
+.gaps li{list-style:none;padding:6px 0;border-top:1px dashed var(--line)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc .c p{font-size:15px;color:var(--mut)}
+.svc .c ul{margin-top:10px}
+.svc .tag{display:inline-block;font-size:12.5px;color:var(--gold);margin-bottom:6px}
+.svc .c a{color:var(--gold);font-weight:700;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.steps div{padding:18px;border-left:1px solid var(--line)}
+.steps div:first-child{border-left:0}
+.steps b{display:block;color:var(--gold);font-size:13px}
+.steps strong{display:block;font-family:"Gowun Batang",serif;font-size:19px;margin:2px 0 4px}
+.steps span{font-size:14px;color:var(--mut)}
+.req{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border:2px dashed var(--amber);border-radius:16px;padding:18px 22px}
+.req svg{width:44px;height:44px}
+.req p{font-size:15px;color:var(--mut)}.req b{color:var(--ink);font-size:17px}
+
+/* form */
+form{display:grid;gap:16px}
+fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 18px 20px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+legend{font-family:"Gowun Batang",serif;font-weight:700;font-size:19px;padding:0 6px}
+.f{display:grid;gap:4px;align-content:start}.f.w2{grid-column:span 2}.f.wf{grid-column:1/-1}
+.f>label,.lab{font-size:13.5px;color:var(--mut)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
+.f textarea{min-height:110px;padding:10px 12px}
+.req-m{color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
+.o{display:flex;gap:8px;align-items:center;font-size:15px;min-height:42px;cursor:pointer}
+.o input{width:20px;height:20px;flex:none;accent-color:#A8763F}
+.hint{font-size:13px;color:var(--mut)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.agree input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#A8763F}
+.err{color:var(--bad);font-size:14.5px;min-height:1em}
+.out{display:none;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:20px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14.5px/1.7 "Noto Sans KR",sans-serif;background:var(--soft);border-radius:10px;padding:14px;margin:12px 0;max-height:420px;overflow:auto}
+.out .row{display:flex;gap:10px;flex-wrap:wrap}
+.auto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;background:var(--deep);color:#F3E9DC;border-radius:18px;padding:22px 24px;margin-bottom:24px}
+.auto h3{color:#F6C27A;font-size:22px}.auto p{color:#E3D3C1;font-size:15px;margin-top:4px}.auto .btn{min-height:52px;font-size:16px}
+.alt-h{font-family:"Gowun Batang",serif;font-size:20px;margin:0 0 4px}
+@media(max-width:640px){.auto{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:start}
+.side{background:var(--deep);color:#F3E9DC;border-radius:18px;padding:24px;position:sticky;top:70px}
+.side h3{color:#F6C27A;font-size:22px;margin-bottom:10px}
+.side li{list-style:none;padding:9px 0;border-top:1px solid #4E3B2E;font-size:15px}
+.side li:first-child{border-top:0}
+.side span{display:block;font-size:12.5px;color:#CDB8A2}
+.side p{font-size:13.5px;color:#CDB8A2;margin-top:12px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--gold)}
+.faq details p{padding:0 18px 16px;font-size:15px;color:var(--mut)}
+footer{background:var(--deep);color:#CDB8A2;font-size:13.5px;padding:30px 0}
+footer b{color:#F3E9DC}
+footer a{color:#F6C27A}
+
+@media(max-width:980px){.hg,.sc,.contact,.sh{grid-template-columns:minmax(0,1fr)}.law,.duty,.svc,.ind{grid-template-columns:repeat(2,minmax(0,1fr))}.ind .e{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(3){border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line)}.score,.side{position:static}fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.law,.duty,.svc,.ind,.faq,fieldset,.opts{grid-template-columns:minmax(0,1fr)}.f.w2{grid-column:auto}.figs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-left:0;border-top:1px solid var(--line)}.steps div:first-child{border-top:0}.req{grid-template-columns:minmax(0,1fr)}.q div{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<div id="hela-bar" style="position:sticky;top:0;z-index:9999;background:#33241A;color:#F3E9DC;font:500 14px/1.4 'Noto Sans KR',system-ui,sans-serif">
+<div style="max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+<a href="../" data-sub style="color:#F3E9DC;text-decoration:none;font-weight:700;margin-right:auto">쉼과동행 <span style="color:#E39B3F;font-weight:500">by HELAGROUP</span></a>
+<a href="../fincheck/" data-sub style="color:#F3E9DC;text-decoration:none">재정검진</a>
+<a href="../policyfund/" data-sub style="color:#F3E9DC;text-decoration:none">정책자금</a>
+<a href="../sapa/" data-sub style="color:#F3E9DC;text-decoration:none">중대재해</a>
+<a href="../iso/" data-sub style="color:#F3E9DC;text-decoration:none">ISO인증</a>
+<a href="../#contact" data-sub style="color:#E39B3F;text-decoration:none;font-weight:700">문의</a>
+</div></div>
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname))document.querySelectorAll('a[data-sub]').forEach(a=>{const h=a.getAttribute('href');a.href=h.replace(/\/(#.*)?$/,'/index.html$1')});</script>
+
+
+<header class="hero" id="top">
+<div class="w">
+<div class="bar">
+<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 158V86a48 48 0 0 1 96 0v72" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M100 66c14 21 25 32 25 47a25 25 0 0 1-50 0c0-15 11-26 25-47z" fill="#E39B3F"/><path d="M100 98c6 9 10 13 10 19a10 10 0 0 1-20 0c0-6 4-10 10-19z" fill="#F7ECDD"/><path d="M22 182q78-14 156 0" fill="none" stroke="#C9A27C" stroke-width="9" stroke-linecap="round"/></svg>
+<div><b>쉼과동행</b><small>by HELAGROUP · 기업 교육·컨설팅 사업부</small></div>
+<a class="btn home" href="../" data-sub>헬라그룹 홈페이지</a>
+</div>
+<div class="hg">
+<div>
+<p class="kick">중대재해처벌법 대응 · 매뉴얼 · 교육 · 컨설팅</p>
+<h1>직원이 5명 이상이라면,<br>우리 회사도 중대재해처벌법 대상입니다</h1>
+<p class="lead">2024년 1월 27일부터 상시근로자 5인 이상 모든 사업장에 적용되고 있습니다. 어렵고 무섭게만 느껴지는 법을 사장님의 언어로 풀어 드리고, 우리 업종에 맞는 매뉴얼과 교육, 반기 점검까지 헬라그룹이 함께 준비합니다.</p>
+<div class="ctas">
+<a class="btn pri" href="#apply">상담·교육 신청하기</a>
+<a class="btn" href="#check">3분 준비도 자가진단</a>
+</div>
+<div class="figs">
+<div><b>1년 이상 징역</b><span>사망사고 시 경영책임자 (또는 10억 원 이하 벌금)</span></div>
+<div><b>50억 원 이하</b><span>사망사고 시 법인 벌금</span></div>
+<div><b>반기 1회</b><span>유해·위험요인, 매뉴얼, 법령 이행 점검</span></div>
+</div>
+</div>
+<div class="chk" aria-labelledby="qt">
+<h2 id="qt">우리 회사, 해당될까요?</h2>
+<p>두 가지만 고르면 바로 알려 드립니다.</p>
+<label for="h-emp">상시근로자 수 (대표 제외, 아르바이트 포함)</label>
+<select id="h-emp">
+<option value="">선택해 주세요</option>
+<option value="0">5인 미만</option>
+<option value="5">5~49인</option>
+<option value="50">50~299인</option>
+<option value="300">300인 이상</option>
+</select>
+<label for="h-ind">업종</label>
+<select id="h-ind"></select>
+<div class="res" id="h-res" hidden></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="페이지 안내">
+<div class="w">
+<a href="#law">법 한눈에</a>
+<a href="#duty">해야 할 일 9가지</a>
+<a href="#industry">업종별 매뉴얼</a>
+<a href="#check">자가진단</a>
+<a href="#service">헬라그룹 지원</a>
+<a href="#faq">자주 묻는 질문</a>
+<a class="go" href="#apply">상담·교육 신청</a>
+</div>
+</nav>
+
+<main>
+<section id="law">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">법 한눈에</span><h2>사고를 벌하는 법이 아니라,<br>준비하지 않은 것을 묻는 법</h2></div>
+<p>중대재해처벌법은 사고가 났을 때 "경영책임자가 평소에 안전보건관리체계를 갖추고 점검했는가"를 묻습니다. 그래서 평소의 문서와 점검 기록이 회사와 대표를 지키는 가장 확실한 방패가 됩니다.</p>
+</div>
+<div class="law">
+<div class="c">
+<h3>누가 대상인가요</h3>
+<ul>
+<li><b>상시근로자 5인 이상</b> 모든 사업장 (2024.1.27~)</li>
+<li>책임자: 대표이사 등 <b>경영책임자</b>와 법인</li>
+<li>보호 대상: 직원뿐 아니라 하청·용역·위탁·특수고용 <b>종사자</b>까지</li>
+<li>5인 미만도 <b>산업안전보건법</b> 의무는 그대로 적용</li>
+</ul>
+</div>
+<div class="c">
+<h3>어떤 사고가 '중대산업재해'인가요</h3>
+<ul>
+<li>사망자 <b>1명 이상</b></li>
+<li>같은 사고로 6개월 이상 치료가 필요한 부상자 <b>2명 이상</b></li>
+<li>같은 유해요인으로 직업성 질병자 1년 안에 <b>3명 이상</b></li>
+<li>공중이용시설·제조물로 인한 <b>중대시민재해</b>도 별도 규정</li>
+</ul>
+</div>
+<div class="c">
+<h3>의무를 다하지 않았다면</h3>
+<div class="pen">
+<div><b>사망</b><span>경영책임자 1년 이상 징역 또는 10억 원 이하 벌금 · 법인 50억 원 이하 벌금</span></div>
+<div><b>부상·질병</b><span>경영책임자 7년 이하 징역 또는 1억 원 이하 벌금 · 법인 10억 원 이하 벌금</span></div>
+<div><b>그 밖에</b><span>손해액 5배 이내 징벌적 손해배상, 5년 안 재범 시 형의 2분의 1 가중, 중대산업재해 발생 시 경영책임자 안전보건교육 20시간</span></div>
+</div>
+</div>
+</div>
+<p class="tip">2027년에는 산업안전보건법도 더 엄격해집니다. 1년에 3명 이상 사망사고가 나면 영업이익의 5% 이내(최소 30억 원 한도) 과징금(2027.4.28 시행), 근로자의 작업중지 요구권 확대(2027.4.28), 법 위반 신고 포상금(2027.1.28)이 새로 시행됩니다.</p>
+</div>
+</section>
+
+<section class="alt" id="duty">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">경영책임자가 해야 할 일</span><h2>시행령이 정한 9가지,<br>우리 말로 풀면 이렇습니다</h2></div>
+<p>중대재해처벌법 시행령 제4조의 안전보건관리체계 구축 의무입니다. 모든 것을 한 번에 할 필요는 없습니다. 우리 회사에 해당하는 것부터 문서로 만들고, 반기마다 점검한 기록을 남기면 됩니다.</p>
+</div>
+<ol class="duty" id="duties"></ol>
+<div class="half"><b>반기 1회</b><span>유해·위험요인 점검, 종사자 의견 청취, 비상 매뉴얼, 도급 기준, 안전보건 관계 법령 이행과 의무교육 실시 여부를 6개월마다 점검하고, 미흡한 점은 인력·예산으로 바로잡은 기록을 남겨야 합니다 (시행령 제4조·제5조).</span></div>
+</div>
+</section>
+
+<section id="industry">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">업종별 위험과 매뉴얼</span><h2>우리 업종에서 꼭 챙길<br>위험과 문서</h2></div>
+<p>업종을 고르면 그 업종에서 사고가 잦은 위험, 우선 갖춰야 할 매뉴얼과 문서, 추천 교육을 보여 드립니다. 헬라그룹은 이 목록을 바탕으로 회사의 실제 작업과 인원에 맞춘 매뉴얼을 함께 만듭니다.</p>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="업종 선택"></div>
+<div class="ind" id="ind"></div>
+<p class="inote">모든 업종 공통: 안전보건 경영방침·목표, 위험성평가 절차와 반기 기록, 종사자 의견 청취 절차, 중대산업재해 대비 매뉴얼(작업중지·대피·구호·재발방지), 도급·용역·위탁 업체 안전 기준, 반기 이행 점검표와 의무 안전보건교육 기록.</p>
+</div>
+</section>
+
+<section class="alt" id="check">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">3분 준비도 자가진단</span><h2>지금 우리 회사는<br>얼마나 준비되어 있을까요</h2></div>
+<p>10개 문항에 '예' 또는 '아니오'로 답하면 준비도와 먼저 보완할 항목을 보여 드립니다. 결과는 아래 상담 신청서에 자동으로 함께 담겨, 상담이 훨씬 빨라집니다.</p>
+</div>
+<div class="sc">
+<div class="q" id="qs"></div>
+<aside class="score" aria-live="polite">
+<p class="lab">우리 회사 준비도</p>
+<p><span class="big" id="sc-n">0</span> <span class="lab">/ 10</span></p>
+<div class="meter"><i id="sc-bar"></i></div>
+<p id="sc-msg">문항에 답해 주세요.</p>
+<ul class="gaps" id="sc-gaps"></ul>
+<a class="btn pri" style="margin-top:14px;width:100%" href="#apply">이 결과로 상담 신청하기</a>
+<p class="hint" style="margin-top:8px">온라인 신청서의 '현재 상황·문의 내용' 칸에 점수와 보완 항목을 적어 주시면 상담이 빨라집니다.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="service">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">헬라그룹이 함께하는 일</span><h2>매뉴얼, 교육, 점검까지<br>한 곳에서</h2></div>
+<p>대표님이 법을 공부하지 않아도 되도록, 해야 할 일을 회사의 언어와 양식으로 바꿔 드립니다. 규모와 업종, 필요한 범위에 따라 비용과 일정은 상담 후 맞춤 견적으로 안내합니다.</p>
+</div>
+<div class="svc" id="svc"></div>
+<div class="steps">
+<div><b>1단계</b><strong>신청</strong><span>아래 신청서 작성 (3분)</span></div>
+<div><b>2단계</b><strong>상담 연락</strong><span>담당 컨설턴트가 전화로 현황 확인</span></div>
+<div><b>3단계</b><strong>현장 진단·제안</strong><span>방문 진단 후 범위·일정·견적 제안</span></div>
+<div><b>4단계</b><strong>구축·교육·점검</strong><span>매뉴얼 완성, 교육, 반기 점검 동행</span></div>
+</div>
+<div class="req">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#E39B3F" stroke-width="3"/><path d="M24 14v20M14 24h20" stroke="#E39B3F" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div><b>찾는 교육이 없으신가요?</b><p>헬라그룹 과정에 없는 주제라도 괜찮습니다. 지게차·크레인 작업, 밀폐공간, 화학물질, 폭염 대응, 외국인 근로자 안전, 고객 폭언 대응처럼 필요한 교육을 적어 주시면 업종과 대상에 맞게 새로 설계하거나 적합한 전문 강사·기관을 연결해 드립니다.</p></div>
+<a class="btn pri" href="#apply" data-type="원하는 교육 요청">원하는 교육 요청하기</a>
+</div>
+</div>
+</section>
+
+<section class="alt" id="apply">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">상담·교육 신청</span><h2>3분이면 신청이 끝납니다</h2></div>
+<p>아는 만큼만 적어 주셔도 됩니다. 별표(<span class="req-m">*</span>)만 꼭 채워 주시면 담당 컨설턴트가 연락드려 나머지를 함께 정리합니다.</p>
+</div>
+<div class="auto"><div><h3>온라인 신청서로 바로 접수하세요</h3><p>신청서를 제출하면 헬라그룹 접수함에 자동으로 등록되고, 담당 컨설턴트가 영업일 기준 2일 안에 연락드립니다. 로그인이나 회원가입이 필요 없습니다.</p></div><a class="btn pri" href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener">온라인 신청서 작성 (자동 접수)</a></div>
+<div class="contact">
+<aside class="side">
+<h3>바로 연락하셔도 됩니다</h3>
+<ul>
+<li><span>전화</span><a href="tel:01071189975">010-7118-9975</a></li>
+<li><span>이메일</span><a href="mailto:helagroupcio@gmail.com">helagroupcio@gmail.com</a></li>
+<li><span>담당</span>헬라그룹 기업 교육·컨설팅 사업부</li>
+<li><span>주소</span>서울특별시 중구 청계천로 100, 9층 955호 (수표동, 시그니쳐타워)</li>
+</ul>
+<p>가장 빠른 방법은 <a href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener" style="color:#F6C27A">온라인 신청서</a>입니다. 제출하면 자동으로 접수됩니다.</p>
+</aside>
+<form id="fm" novalidate>
+<div><p class="alt-h">이메일·문자로 보내고 싶으시면</p><p class="hint">아래에 적고 '신청서 정리하기'를 누르면 이메일 앱으로 보내거나 복사할 수 있습니다. 자가진단 결과도 함께 담깁니다.</p></div>
+<fieldset>
+<legend>무엇을 도와드릴까요</legend>
+<div class="f wf"><span class="lab">신청 유형 <span class="req-m">*</span> (여러 개 선택 가능)</span>
+<div class="opts" id="o-type"></div></div>
+</fieldset>
+<fieldset>
+<legend>회사 정보</legend>
+<div class="f"><label for="a-corp">법인명(상호)</label><input id="a-corp" autocomplete="organization" placeholder="개인사업자·예비창업자는 비워도 됩니다"></div>
+<div class="f"><label for="a-ceo">대표자 <span class="req-m">*</span></label><input id="a-ceo"></div>
+<div class="f"><label for="a-brn">사업자등록번호</label><input id="a-brn" inputmode="numeric" placeholder="000-00-00000"></div>
+<div class="f"><label for="a-ind">업종 <span class="req-m">*</span></label><select id="a-ind"></select></div>
+<div class="f w2"><label for="a-ind2">주요 제품·서비스, 세부 업종</label><input id="a-ind2" placeholder="예: 자동차 부품 프레스 가공, 한식 음식점 3개 매장"></div>
+<div class="f"><label for="a-age">업력 <span class="req-m">*</span></label><select id="a-age"><option value="">선택</option><option>1년 미만</option><option>1~3년</option><option>3~7년</option><option>7~10년</option><option>10년 이상</option></select></div>
+<div class="f"><label for="a-emp">상시근로자 수 <span class="req-m">*</span></label><select id="a-emp"><option value="">선택</option><option>5인 미만</option><option>5~9인</option><option>10~19인</option><option>20~49인</option><option>50~99인</option><option>100~299인</option><option>300인 이상</option></select></div>
+<div class="f"><label for="a-rev">연매출 <span class="req-m">*</span></label><select id="a-rev"><option value="">선택</option><option>10억 원 미만</option><option>10억~50억 원</option><option>50억~120억 원</option><option>120억~400억 원</option><option>400억~1,000억 원</option><option>1,000억 원 이상</option></select></div>
+<div class="f w2"><label for="a-addr">사업장 소재지 (시·군·구)</label><input id="a-addr" placeholder="예: 경기도 화성시, 사업장 2곳"></div>
+<div class="f"><label for="a-sub">하청·용역·위탁 업체</label><select id="a-sub"><option value="">선택</option><option>있음</option><option>없음</option><option>잘 모르겠음</option></select></div>
+</fieldset>
+<fieldset>
+<legend>지금의 안전보건 현황</legend>
+<div class="f wf"><span class="lab">이미 갖춘 것을 모두 골라 주세요</span>
+<div class="opts" id="o-now"></div></div>
+<div class="f"><label for="a-acc">최근 3년 산업재해</label><select id="a-acc"><option value="">선택</option><option>없음</option><option>경미한 사고 있음</option><option>산재 신청 사고 있음</option><option>중대재해 발생 이력 있음</option></select></div>
+<div class="f w2"><label for="a-insp">최근 받은 점검·지적</label><input id="a-insp" placeholder="예: 노동부 감독, 원청 안전평가, ISO 45001 심사 등"></div>
+</fieldset>
+<fieldset>
+<legend>관심 분야와 희망 방식</legend>
+<div class="f wf"><span class="lab">관심 분야 <span class="req-m">*</span></span>
+<div class="opts" id="o-int"></div></div>
+<div class="f"><label for="a-how">교육·상담 방식</label><select id="a-how"><option value="">선택</option><option>사업장 방문</option><option>헬라그룹 집합교육</option><option>온라인(화상)</option><option>상담 후 결정</option></select></div>
+<div class="f"><label for="a-ppl">교육 예상 인원</label><input id="a-ppl" inputmode="numeric" placeholder="예: 25명"></div>
+<div class="f"><label for="a-when">희망 시기</label><select id="a-when"><option value="">선택</option><option>가능한 빨리</option><option>1개월 이내</option><option>3개월 이내</option><option>2027년 상반기</option><option>2027년 하반기</option><option>일정 협의</option></select></div>
+<div class="f wf"><label for="a-want">원하는 교육·문의 내용</label><textarea id="a-want" placeholder="헬라그룹 과정에 없는 교육도 적어 주세요. 예: 외국인 근로자 대상 지게차 안전교육, 원청 안전평가 대비 서류 점검, 사고 발생 후 대응 상담"></textarea></div>
+</fieldset>
+<fieldset>
+<legend>연락받으실 분</legend>
+<div class="f"><label for="a-name">담당자 성함 <span class="req-m">*</span></label><input id="a-name" autocomplete="name"></div>
+<div class="f"><label for="a-pos">직책</label><input id="a-pos" placeholder="예: 대표, 총무팀장"></div>
+<div class="f"><label for="a-tel">연락처 <span class="req-m">*</span></label><input id="a-tel" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+<div class="f w2"><label for="a-mail">이메일</label><input id="a-mail" type="email" autocomplete="email"></div>
+<div class="f"><label for="a-time">통화 편한 시간</label><select id="a-time"><option value="">아무 때나</option><option>오전 (9~12시)</option><option>오후 (13~18시)</option><option>저녁 (18시 이후)</option></select></div>
+</fieldset>
+<label class="agree"><input type="checkbox" id="a-ok"><span><b>개인정보 수집·이용에 동의합니다 <span class="req-m">*</span></b><br>수집 항목: 담당자 성함·직책·연락처·이메일, 회사 정보 · 목적: 상담·교육 안내와 연락 · 보유 기간: 상담 종료 후 1년 (요청 시 즉시 파기). 동의하지 않을 수 있으나 이 경우 상담 신청이 어렵습니다.</span></label>
+<p class="err" id="a-err" role="alert"></p>
+<div><button class="btn pri" type="submit" style="min-width:220px">신청서 정리하기</button></div>
+<div class="out" id="a-out">
+<h3>신청서가 정리되었습니다</h3>
+<p class="hint">아래 내용을 이메일로 보내거나 복사해 문자로 보내 주세요. 보내기 전까지는 헬라그룹에 전달되지 않습니다.</p>
+<pre id="a-text"></pre>
+<div class="row">
+<a class="btn pri" id="a-mailto" href="mailto:helagroupcio@gmail.com">이메일 앱으로 보내기</a>
+<button class="btn" type="button" id="a-copy">내용 복사</button>
+<a class="btn" href="tel:01071189975">전화 상담 010-7118-9975</a>
+</div>
+<p class="hint" style="margin-top:10px">이메일 앱이 열리지 않으면 '내용 복사' 후 helagroupcio@gmail.com 으로 보내 주시거나 010-7118-9975 로 문자를 주세요.</p>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="w">
+<div class="sh">
+<div><span class="lbl">자주 묻는 질문</span><h2>대표님들이 가장 많이 묻는 것</h2></div>
+<p>개별 사안은 사업장마다 다르니, 궁금한 점은 상담으로 확인해 주세요.</p>
+</div>
+<div class="faq" id="faqs"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="w">
+<p><b>주식회사 헬라그룹 · 쉼과동행</b> · 기업 교육·컨설팅 사업부<br>대표이사 나윤서 · 사업자등록번호 305-86-41803 · 서울특별시 중구 청계천로 100, 9층 955호<br>전화 010-7118-9975 · 이메일 helagroupcio@gmail.com · <a href="../" data-sub>헬라그룹 홈페이지</a></p>
+<p style="margin-top:12px">이 페이지는 2026년 12월 기준 법령을 바탕으로 한 일반 안내이며 법률 자문이 아닙니다. 개별 사건의 법적 판단은 변호사·노무사 등 전문가와 상의하세요. 헬라그룹 교육은 기업의 안전경영 역량을 높이는 교육이며, 법령에서 정한 의무 안전보건교육을 대체하지 않습니다.</p>
+</div>
+</footer>
+
+<script>
+{
+const SITE=/helagroup\.co\.kr$/.test(location.hostname)?'../':'../index.html';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DUTY=[
+['안전보건 목표와 경영방침','대표가 직접 정하고 사업장에 게시해 모두가 알게 합니다.'],
+['안전보건 전담 조직','상시근로자 500인 이상(건설업은 시공능력 상위 200위) 기업은 전담 조직을 둡니다.','500인 이상'],
+['유해·위험요인 확인과 개선','위험성평가로 위험을 찾고 줄이는 절차를 만들고 반기마다 점검합니다.','반기 점검'],
+['안전보건 예산','시설·장비·교육 등 필요한 예산을 편성하고, 쓴 대로 집행합니다.'],
+['현장 책임자에게 권한과 예산','안전보건관리책임자·관리감독자가 일할 수 있게 권한과 예산을 주고 반기마다 평가합니다.','반기 평가'],
+['안전 전문인력 배치','법이 정한 안전관리자·보건관리자 등을 두고, 겸직이면 업무 시간을 보장합니다.'],
+['종사자 의견 듣기','직원과 협력업체 종사자가 위험을 말할 통로를 만들고 개선했는지 반기마다 점검합니다.','반기 점검'],
+['중대산업재해 대비 매뉴얼','작업중지·대피, 구호, 추가 피해 방지 절차를 만들고 반기마다 점검합니다.','반기 점검'],
+['도급·용역·위탁 안전 기준','협력업체를 고르는 안전 기준과 관리비용·공사기간 기준을 정하고 반기마다 점검합니다.','반기 점검']];
+$('duties').innerHTML=DUTY.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span>${d[2]?`<br><em>${d[2]}</em>`:''}</li>`).join('');
+
+const P=id=>[id,{'safe-01':'CEO 안전경영 브리핑','safe-02':'안전보건관리체계 실무 워크숍','safe-03':'필수 안전보건 문서·매뉴얼 실무','safe-04':'의무 안전보건교육 운영 실무','safe-05':'임직원 안전보건 기본교육','iso-01':'ISO 통합경영(45001 포함) 입문'}[id]];
+const IND=[
+{id:'mfg',n:'제조업',r:['끼임(프레스·사출기·컨베이어·혼합기)','떨어짐·넘어짐(작업대·사다리)','지게차·크레인 부딪힘, 중량물 낙하','화학물질 노출, 화재·폭발','소음·분진, 근골격계 질환'],d:['기계별 방호장치 점검표와 정비 시 잠금·표지(LOTO) 절차','지게차·크레인 작업계획서와 운행 구역 기준','화학물질 목록·MSDS 게시와 취급 절차','화재·폭발·누출 비상조치 매뉴얼과 대피 훈련 기록','20~49인: 안전보건관리담당자 선임 확인'],e:['safe-02','safe-03','iso-01']},
+{id:'con',n:'건설업',r:['추락(비계·지붕·개구부·사다리)','무너짐(굴착·거푸집·비계)','굴착기 등 건설기계 부딪힘·끼임','물체 낙하·날아옴','감전, 폭염·한파 온열질환'],d:['공종별 작업계획서와 작업 전 위험성평가(TBM) 기록','추락방지 설비(안전난간·방호망·안전대) 점검표','하도급 업체 안전보건 수준 평가와 선정 기준','산업안전보건관리비 사용계획과 사용 내역','폭염·한파·강풍 작업중지 기준'],e:['safe-01','safe-02','safe-03']},
+{id:'food',n:'음식점·숙박업',r:['주방 바닥 미끄러짐·넘어짐','튀김기·국솥 화상, 칼 베임','가스 누출·화재','주방 폭염과 장시간 서서 일하기','손님 폭언·폭행'],d:['주방 안전수칙과 가스·소화기·전기 일일 점검표','화상·베임 응급조치와 병원 이송 절차','고객 폭언 대응 매뉴얼(고객응대근로자 보호)','배달 종사자 이륜차 안전수칙','매장별 반기 위험성평가 기록'],e:['safe-05','safe-03','safe-01']},
+{id:'retail',n:'도소매·물류·창고',r:['지게차·운반차 부딪힘','적재물 무너짐·낙하','랙·사다리에서 떨어짐','중량물 반복 취급 근골격계','물류센터 폭염, 매장 고객 폭언'],d:['하역·운반 작업 수칙과 지게차·보행자 동선 분리','랙 적재 기준과 정기 점검표','근골격계 부담작업 유해요인조사와 개선 기록','폭염 시 물·그늘·휴식 기준','매장 고객 폭언 대응 매뉴얼'],e:['safe-02','safe-05','safe-03']},
+{id:'trans',n:'운수·배송·택배',r:['교통사고','상하차 중 끼임·부딪힘·떨어짐','장시간 운전 과로, 뇌심혈관 질환','폭염·한파','위탁 기사(특수고용) 사고'],d:['운행 전 차량 점검표와 정비 기록','상하차 작업 안전 절차와 보호구 기준','운전자 휴게·근무시간 관리 기준','위탁·특수고용 종사자 안전 확보 기준','교통사고 발생 시 대응·보고 매뉴얼'],e:['safe-03','safe-02','safe-05']},
+{id:'facility',n:'시설관리·청소·경비',r:['사다리·고소작업 떨어짐','정화조·맨홀 등 밀폐공간 질식','전기설비 감전','청소 약품 노출','야간 단독 근무'],d:['고소·사다리 작업 기준과 보호구 지급 기록','밀폐공간 작업 프로그램과 출입 허가서','청소 약품 목록·MSDS와 취급 기준','단독 근무자 연락·순찰 체계','발주처(원청)와의 안전 협의·점검 기록'],e:['safe-02','safe-05','safe-03']},
+{id:'care',n:'보건·복지·돌봄',r:['이용자 이동·체위변경 보조 근골격계','이용자·보호자 폭력·폭언','감염 노출','목욕실·복도 미끄러짐','야간·교대 근무 과로'],d:['이송·체위변경 보조 기준과 보조기구 사용','폭력·폭언 대응과 피해 직원 지원 절차','감염 예방 수칙과 노출 시 조치','교대 근무자 건강관리 기준','방문 돌봄 단독 방문 안전수칙'],e:['safe-05','safe-03','safe-01']},
+{id:'office',n:'사무·IT·전문서비스',r:['직무스트레스·과로','VDT 작업 근골격계','사무실 넘어짐','화재·지진 대피','외근·출장 교통사고'],d:['안전보건 경영방침·목표(대표 서명·게시)','직무스트레스 관리와 직장 내 괴롭힘 예방 절차','화재·지진 대피 매뉴얼과 비상연락망','외근·출장 안전 기준','청소·경비·시설 용역업체 안전 기준'],e:['safe-01','safe-03','safe-05'],note:'위험이 적어 보여도 5인 이상이면 의무는 같습니다. 사무 업종은 문서와 반기 점검 기록, 용역업체 관리가 핵심입니다.'},
+{id:'agri',n:'농림·어업',r:['농기계 끼임·전도','작업대·나무에서 떨어짐','농약 중독','폭염 온열질환','외국인 근로자 소통 어려움'],d:['농기계 사용 안전수칙과 점검 기록','농약 보관·살포 기준과 보호구','폭염 작업 시간·휴식 기준','외국인 근로자용 다국어 안전수칙','응급 연락체계와 가까운 병원 안내'],e:['safe-05','safe-03','safe-02']},
+{id:'etc',n:'기타 업종',r:['넘어짐·떨어짐','부딪힘·끼임','화재','직무스트레스','협력업체 작업 중 사고'],d:['안전보건 경영방침·목표','위험성평가 절차와 반기 기록','중대산업재해 대비 매뉴얼','도급·용역 안전 기준','반기 이행 점검표와 교육 기록'],e:['safe-01','safe-03','safe-05'],note:'업종에 꼭 맞는 위험 목록은 상담에서 회사의 실제 작업을 보고 함께 정리합니다.'}];
+
+let cur='mfg';
+const drawInd=()=>{
+ const x=IND.find(i=>i.id===cur);
+ $('tabs').innerHTML=IND.map(i=>`<button type="button" data-i="${i.id}" aria-pressed="${i.id===cur}">${i.n}</button>`).join('');
+ $('ind').innerHTML=`<div class="c r"><h3>사고가 잦은 위험</h3><ul>${x.r.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<div class="c d"><h3>우선 갖출 매뉴얼·문서</h3><ul>${x.d.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<div class="c e"><h3>추천 교육</h3><ul>${x.e.map(P).map(([id,t])=>`<li><a href="${SITE}#p-${id}">${t}</a></li>`).join('')}</ul>${x.note?`<p class="inote">${x.note}</p>`:''}<a class="btn pri" style="margin-top:14px;width:100%" href="#apply" data-ind="${x.n}">${x.n} 매뉴얼 상담 신청</a></div>`;
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.i;drawInd()}});
+drawInd();
+
+const indOpts='<option value="">선택해 주세요</option>'+IND.map(i=>`<option>${i.n}</option>`).join('');
+$('h-ind').innerHTML=indOpts;$('a-ind').innerHTML=indOpts;
+
+const hero=()=>{
+ const e=$('h-emp').value,n=$('h-ind').value,r=$('h-res');
+ if(e===''){r.hidden=true;return}
+ r.hidden=false;
+ const ind=IND.find(i=>i.n===n);
+ const go=ind?` <a href="#industry" data-go="${ind.id}">${ind.n} 위험과 매뉴얼 보기</a>`:'';
+ if(e==='0'){r.className='res no';r.innerHTML=`<b>중대재해처벌법은 아직 적용되지 않습니다</b>다만 산업안전보건법의 안전조치·교육 의무는 그대로이고, 직원이 5명이 되는 순간 적용됩니다. 미리 기본 체계를 갖춰 두면 좋습니다.${go}`}
+ else{const t={5:'가장 준비가 부족한 규모입니다. 핵심 문서와 반기 점검부터 시작하면 됩니다.',50:'안전관리자·보건관리자 선임 기준도 함께 확인해야 합니다.',300:'500인 이상이면 전담 조직, 공시 대상 여부까지 점검이 필요합니다.'}[e];
+ r.className='res ok';r.innerHTML=`<b>적용 대상입니다</b>${t}${go}`}
+};
+$('h-emp').addEventListener('change',hero);$('h-ind').addEventListener('change',hero);
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){cur=g.dataset.go;drawInd()}
+ const a=e.target.closest('[data-ind]');if(a){$('a-ind').value=a.dataset.ind;mark('o-int','업종별 매뉴얼 제작')}
+ const t=e.target.closest('[data-type]');if(t)mark('o-type',t.dataset.type);
+});
+
+const Q=['대표 이름으로 정한 안전보건 경영방침·목표가 있고 사업장에 게시되어 있다','최근 6개월 안에 위험성평가(위험 찾기와 개선)를 하고 기록을 남겼다','안전보건 예산을 따로 편성하고 집행 내역이 있다','현장 책임자(관리감독자)를 지정하고 역할과 권한을 문서로 주었다','직원이 위험을 말할 수 있는 통로(제안함·회의 등)가 있고 개선 기록이 있다','사고 때 작업중지·대피·구호·보고 방법을 정한 비상 매뉴얼이 있다','협력·용역업체를 고를 때 안전 기준으로 평가하고 있다','법이 정한 정기·채용 시 안전보건교육을 하고 기록을 보관한다','반기마다 위 항목들을 점검해 대표에게 보고한 기록이 있다','법이 정한 안전관리자·담당자 선임 기준을 확인하고 지켰다'];
+const GAP=['안전보건 경영방침·목표 수립과 게시','위험성평가 실시와 반기 기록','안전보건 예산 편성·집행 기록','관리감독자 지정과 권한 부여','종사자 의견 청취 절차','중대산업재해 대비 매뉴얼','도급·용역 업체 안전 평가 기준','의무 안전보건교육 실시·기록','반기 이행 점검과 대표 보고','안전 전문인력 선임 기준 확인'];
+$('qs').innerHTML=Q.map((q,i)=>`<div><span>${i+1}. ${q}</span><span class="yn" role="radiogroup" aria-label="${i+1}번 답"><label><input type="radio" name="q${i}" id="q${i}y" value="1"><span>예</span></label><label><input type="radio" name="q${i}" id="q${i}n" value="0"><span>아니오</span></label></span></div>`).join('');
+let scoreTxt='';
+const score=()=>{
+ let y=0,a=0,gaps=[];
+ Q.forEach((_,i)=>{if($('q'+i+'y').checked){y++;a++}else if($('q'+i+'n').checked){a++;gaps.push(GAP[i])}});
+ $('sc-n').textContent=y;$('sc-bar').style.width=y*10+'%';
+ const m=a===0?'문항에 답해 주세요.':y>=9?'잘 갖춰져 있습니다. 반기 점검 기록을 꾸준히 이어가세요.':y>=6?'기본은 있습니다. 비어 있는 항목을 문서와 기록으로 채우면 됩니다.':y>=3?'핵심 문서와 점검 체계를 서둘러 갖추는 것이 좋습니다.':'지금 시작이 필요합니다. 헬라그룹과 우선순위부터 함께 정하세요.';
+ $('sc-msg').textContent=m;
+ $('sc-gaps').innerHTML=gaps.slice(0,5).map(g=>`<li>보완 필요: ${g}</li>`).join('')+(gaps.length>5?`<li>외 ${gaps.length-5}개 항목</li>`:'');
+ scoreTxt=a?`${y}/10 (답한 문항 ${a}개)${gaps.length?'\n  보완 필요: '+gaps.join(', '):''}`:'';
+};
+$('qs').addEventListener('change',score);
+
+const SVC=[
+['진단','중대재해 대응 현황 진단','사업장을 방문해 9가지 의무와 산업안전보건법 이행 수준을 점검하고, 우선순위가 매겨진 보완 보고서를 드립니다.',['서류·현장·인터뷰 점검','보완 우선순위 보고서'],''],
+['매뉴얼','업종별 맞춤 매뉴얼 제작','회사의 실제 작업과 인원에 맞춰 바로 쓰는 문서 세트를 함께 만듭니다.',['안전보건 경영방침·목표','위험성평가 절차·양식','중대산업재해 대비 매뉴얼','도급·용역 안전 기준','반기 이행 점검표'],'safe-03'],
+['교육','경영책임자·관리자 교육','대표와 임원, 현장 책임자가 해야 할 일과 점검 방법을 실무 언어로 익힙니다.',['CEO 안전경영 브리핑','안전보건관리체계 실무 워크숍'],'safe-01'],
+['교육','임직원 안전보건 교육','전 직원 대상 기본교육과 의무교육 운영 실무, 연간 교육계획과 기록 관리를 돕습니다.',['임직원 안전보건 기본교육','의무 안전보건교육 운영 실무'],'safe-05'],
+['점검','반기 이행 점검 동행','6개월마다 점검을 함께 하고, 대표 보고서와 개선 기록을 남기는 정기 컨설팅입니다.',['반기 점검·대표 보고','개선 조치 추적'],''],
+['훈련','비상 대응 모의훈련','중대산업재해 대비 매뉴얼대로 작업중지·대피·구호·보고를 실제로 연습하고 결과를 기록합니다.',['시나리오 모의훈련','훈련 결과 보고서'],'']];
+$('svc').innerHTML=SVC.map(s=>`<div class="c"><span class="tag">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul>${s[4]?`<p style="margin-top:10px"><a href="${SITE}#p-${s[4]}">과정 자세히 보기</a></p>`:''}</div>`).join('');
+
+const opts=(id,arr)=>{$(id).innerHTML=arr.map((t,i)=>`<label class="o"><input type="checkbox" id="${id}-${i}" value="${esc(t)}"><span>${t}</span></label>`).join('')};
+opts('o-type',['컨설팅 상담','교육 상담·신청','업종별 매뉴얼 제작','반기 이행 점검','원하는 교육 요청','사고 발생 후 대응 상담']);
+opts('o-now',['안전보건 경영방침·목표','위험성평가 기록','비상 대응 매뉴얼','안전관리자·담당자 선임','의무교육 실시 기록','반기 점검 기록','ISO 45001 인증','아직 없음']);
+opts('o-int',['중대재해처벌법 이해·대응','업종별 매뉴얼 제작','위험성평가','경영책임자(CEO) 교육','관리감독자 교육','임직원 안전보건 교육','도급·협력업체 관리','고객 폭언·직무스트레스','ISO 45001 연계']);
+const vals=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
+function mark(id,v){$(id).querySelectorAll('input').forEach(i=>{if(i.value===v)i.checked=true})}
+
+const FAQ=[
+['아르바이트·일용직도 5인에 포함되나요?','네. 상시근로자는 정규직뿐 아니라 기간제·단시간(아르바이트)·일용직을 포함해 법 적용 사유가 생긴 날 전 1개월 동안의 평균 인원으로 셉니다. 대표자 본인과 파견·도급 근로자는 인원 계산에서 빠지지만, 종사자로서 보호 대상에는 포함됩니다.'],
+['이미 산업안전보건법을 지키고 있으면 충분한가요?','산업안전보건법은 현장의 안전조치를, 중대재해처벌법은 경영책임자가 그 조치가 돌아가도록 체계를 갖추고 점검했는지를 묻습니다. 기존 활동을 체계와 반기 점검 기록으로 묶어 주는 일이 필요합니다.'],
+['사고가 없으면 처벌받지 않나요?','처벌은 중대산업재해가 발생했을 때 이뤄집니다. 그러나 사고가 난 뒤에는 준비할 수 없기 때문에, 평소의 체계와 기록이 대표와 회사를 지키는 유일한 방법입니다.'],
+['작은 회사인데 안전관리자를 꼭 뽑아야 하나요?','50인 미만은 대부분 안전관리자 선임 의무가 없습니다. 다만 제조업 등 일부 업종은 20~49인이면 안전보건관리담당자를 두어야 합니다. 우리 회사 기준은 상담에서 확인해 드립니다.'],
+['정부 지원은 없나요?','안전보건공단 등에서 50인 미만 사업장을 위한 무료 컨설팅, 자가진단, 안전설비 비용 지원 사업을 운영합니다. 헬라그룹 상담 때 받을 수 있는 지원도 함께 안내해 드립니다.'],
+['헬라그룹 교육을 들으면 법정 의무교육을 한 것으로 인정되나요?','헬라그룹 교육은 안전경영 역량을 높이는 교육입니다. 회사의 법령상 정기교육으로 인정받으려면 실시 주체·강사 요건·기록 요건을 함께 갖춰야 하며, 그 방법도 상담에서 안내합니다.'],
+['비용은 얼마나 드나요?','상시근로자 수, 사업장 수, 업종, 필요한 범위(진단·매뉴얼·교육·반기 점검)에 따라 달라 상담 후 맞춤 견적을 드립니다. 첫 상담은 부담 없이 신청하셔도 됩니다.'],
+['사고가 이미 났는데 상담받을 수 있나요?','네. 신청 유형에서 "사고 발생 후 대응 상담"을 골라 주세요. 재발방지 대책 수립, 경영책임자 안전보건교육 준비, 체계 재정비를 돕습니다. 수사·재판 대응 같은 법률 사무는 변호사와 함께 진행하시길 권합니다.']];
+$('faqs').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+let txt='';
+$('fm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ const miss=[];
+ if(!vals('o-type').length)miss.push('신청 유형');
+ [['a-ceo','대표자'],['a-ind','업종'],['a-age','업력'],['a-emp','상시근로자 수'],['a-rev','연매출']].forEach(([i,n])=>{if(!v(i))miss.push(n)});
+ if(!vals('o-int').length)miss.push('관심 분야');
+ if(!v('a-name'))miss.push('담당자 성함');
+ if(!v('a-tel'))miss.push('연락처');
+ if(!$('a-ok').checked)miss.push('개인정보 동의');
+ if(miss.length){$('a-err').textContent='다음 항목을 확인해 주세요: '+miss.join(', ');$('a-out').classList.remove('on');return}
+ $('a-err').textContent='';
+ const L=(k,x)=>`${k}: ${x||'-'}`;
+ txt=['[중대재해 대응 상담·교육 신청]',
+ L('신청 유형',vals('o-type').join(', ')),'',
+ '■ 회사 정보',L('법인명',v('a-corp')),L('대표자',v('a-ceo')),L('사업자등록번호',v('a-brn')),L('업종',v('a-ind')+(v('a-ind2')?' / '+v('a-ind2'):'')),L('업력',v('a-age')),L('상시근로자',v('a-emp')),L('연매출',v('a-rev')),L('소재지',v('a-addr')),L('하청·용역 업체',v('a-sub')),'',
+ '■ 안전보건 현황',L('갖춘 것',vals('o-now').join(', ')),L('최근 3년 산재',v('a-acc')),L('점검·지적',v('a-insp')),L('자가진단',scoreTxt||'미실시'),'',
+ '■ 관심 분야와 희망',L('관심 분야',vals('o-int').join(', ')),L('방식',v('a-how')),L('예상 인원',v('a-ppl')),L('희망 시기',v('a-when')),L('원하는 교육·문의',v('a-want')),'',
+ '■ 연락처',L('담당자',v('a-name')+(v('a-pos')?' ('+v('a-pos')+')':'')),L('연락처',v('a-tel')),L('이메일',v('a-mail')),L('통화 편한 시간',v('a-time')||'아무 때나'),'',
+ '개인정보 수집·이용 동의: 예'].join('\n');
+ $('a-text').textContent=txt;
+ $('a-mailto').href='mailto:helagroupcio@gmail.com?subject='+encodeURIComponent('[중대재해 상담 신청] '+(v('a-corp')||v('a-name')))+'&body='+encodeURIComponent(txt);
+ $('a-out').classList.add('on');
+ $('a-out').scrollIntoView({block:'nearest'});
+});
+$('a-copy').addEventListener('click',async()=>{
+ const b=$('a-copy');
+ try{await navigator.clipboard.writeText(txt);b.textContent='복사했습니다'}catch(_){b.textContent='위 내용을 직접 선택해 복사해 주세요'}
+ setTimeout(()=>{b.textContent='내용 복사'},2400);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

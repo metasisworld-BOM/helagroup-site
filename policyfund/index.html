@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책자금 진단</title>
+<meta name="claude:search" content="기업 컨설턴트(경영지도사)가 기업과 마주 앉아 업종, 매출, 상시근로자, 업력, 벤처·이노비즈·연구소 같은 인증, 신용과 체납 여부, 필요한 자금을 입력하면 신청할 수 있는 정부 정책자금(중진공·소진공·보증기관·지자체), 예상 신청 한도와 금리, 신청 사이트, 제출서류, 갖추면 좋은 인증을 바로 보여 주는 정책자금 진단 도구입니다. 짙은 갈색 머리띠와 크림색 지면, 호박색 강조의 따뜻한 화면이며, 왼쪽에 입력하고 오른쪽에 진단 결과서가 그려집니다. 정책자금 매칭, 정책자금 자가진단, 중소기업 자금 컨설팅 도구라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  든든한 동행 컨설턴트: 겁주지 않고, 근거와 숫자로 '어디에, 얼마를, 무엇을 들고' 가면 되는지 알려 준다
+   IDEA   병원 진단서처럼 읽히는 기업 정책자금 진단서
+   PICTURE 입력하면 바로 채워지는 진단서(적합 자금 카드, 결격 신호등, 인증 로드맵)
+   COLOUR 헬라그룹 브랜드: deep brown #33241A 머리띠, cream #FAF5EE 지면, amber #E39B3F 강조, tan #C9A27C
+   TYPE   Gowun Batang 제목 + Noto Sans KR 본문 (헬라그룹 홈페이지와 동일) */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF5EE,#1A130E);--ink:light-dark(#3B2A1E,#F3E9DC);--mut:light-dark(#7A6352,#BFA994);
+--card:light-dark(#FFFDF9,#241A13);--line:light-dark(#E6D7C3,#3E2F24);--deep:#33241A;--amber:#E39B3F;
+--gold:light-dark(#A8763F,#E0B57A);--tan:#C9A27C;--soft:light-dark(#F5EADB,#2B2018);
+--ok:light-dark(#2F7A4F,#7FD3A0);--okf:light-dark(#E3F2E8,#1D3326);
+--warn:light-dark(#A86A12,#F2BE6B);--warnf:light-dark(#FBEFD9,#3A2B14);
+--bad:light-dark(#B23A2A,#FF8A73);--badf:light-dark(#FBE3DE,#3D1E19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{background:var(--deep);color:#F3E9DC;padding:16px max(4vw,16px) 0}
+.tw{max-width:1360px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand svg{width:50px;height:50px;flex:none;color:#E9D8C2}
+.brand h1{font-size:clamp(26px,3.4vw,40px)}
+.brand small{display:block;font-size:13px;color:#E0B57A;letter-spacing:.02em}
+.acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top .btn,.top button,.top select{background:transparent;color:#F3E9DC;border-color:#5C4636}
+.top select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;padding:0 10px}
+.top select option{color:#3B2A1E}
+.top .pri{background:var(--amber);color:#2B1D12;border-color:var(--amber);font-weight:700}
+.intro{margin:12px 0 0;max-width:900px;color:#D9C6B2;font-size:15px}
+.basis{margin-top:8px;font-size:13px;color:#BFA48A;padding-bottom:14px}
+.tabs{display:none;gap:6px}
+.tabs button{flex:1;border-radius:10px 10px 0 0;border:0;background:#4A3628;color:#D9C6B2}
+.tabs button.on{background:var(--bg);color:var(--ink);font-weight:700}
+.wrap{max-width:1360px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+.form{display:grid;gap:12px}
+details.g{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.g>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+details.g>summary::-webkit-details-marker{display:none}
+details.g>summary::after{content:"＋";color:var(--gold);font-weight:400}
+details.g[open]>summary::after{content:"－"}
+summary span{font-weight:400;font-size:13px;color:var(--mut);margin-left:auto}
+.fs{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f{display:grid;gap:4px;align-content:start}.f.w{grid-column:1/-1}
+.f>label,.lab{font-size:13px;color:var(--mut)}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding-right:10px}
+.in input,.in select{flex:1;width:100%;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);padding:9px 10px;min-height:44px}
+.in input[type=number]{text-align:right}
+.in em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+.in select{padding-right:0}
+textarea{font:inherit;font-size:16px;width:100%;min-height:80px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:10px}
+.hint{font-size:12.5px;color:var(--mut)}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:40px;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;accent-color:#A8763F}
+.sub{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--gold);margin-top:6px;border-top:1px dashed var(--line);padding-top:10px}
+.res{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,26px)}
+.card>h2{font-size:clamp(21px,2.3vw,27px);margin-bottom:4px}
+.lead{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.hero{background:var(--soft);border-color:transparent}
+.hero h2{font-size:clamp(24px,2.8vw,34px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi{border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.kpi b{display:block;font-family:"Gowun Batang",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin-top:2px}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.a b{color:var(--gold)}
+.flags{display:grid;gap:8px}
+.flag{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;border-radius:12px;align-items:start}
+.flag i{font-style:normal;font-weight:700;font-size:13px;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.flag.bad{background:var(--badf)}.flag.bad i{background:var(--bad);color:#fff}
+.flag.warn{background:var(--warnf)}.flag.warn i{background:var(--warn);color:#fff}
+.flag.ok{background:var(--okf)}.flag.ok i{background:var(--ok);color:#fff}
+.flag p{font-size:14.5px}.flag p b{display:block;font-size:15px}
+.fund{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--bg)}
+.fund+.fund{margin-top:12px}
+.fh{display:flex;gap:8px 12px;align-items:flex-start;flex-wrap:wrap}
+.fh h3{font-size:20px;flex:1 1 220px}
+.org{font-size:13px;color:var(--mut);display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;letter-spacing:0;margin-bottom:2px}
+.badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.badge.fit{background:var(--ok);color:#fff}.badge.cond{background:var(--warn);color:#fff}.badge.no{background:var(--line);color:var(--mut)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.terms div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.terms span{display:block;font-size:12.5px;color:var(--mut)}
+.terms b{font-size:15px}
+.terms .est b{color:var(--gold);font-size:17px}
+.why{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.why li.n{color:var(--warn)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl .btn{font-size:14px;min-height:40px}
+.fl .btn.p{background:var(--deep);color:#F3E9DC;border-color:var(--deep)}
+.fl small{color:var(--mut);font-size:13px}
+details.docs>summary{cursor:pointer;font-size:14px;color:var(--gold);font-weight:700;min-height:36px;display:flex;align-items:center}
+details.docs ul{margin:6px 0 0;padding-left:18px;font-size:14px;columns:2 260px;column-gap:24px}
+.tag{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--ink);margin:2px 4px 2px 0}
+.tag.have{background:var(--okf);color:var(--ok)}
+.nolist{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.nolist div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;flex-wrap:wrap}
+.nolist b{color:var(--ink);font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.mini h3{font-size:17px}
+.mini p{font-size:14px;color:var(--mut)}
+.mini .fl{margin-top:4px}
+.road{display:grid;gap:10px}
+.rd{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.rd .st{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--soft);color:var(--gold)}
+.rd .st.have{background:var(--ok);color:#fff}
+.rd h3{font-size:17px}
+.rd p{font-size:14px;color:var(--mut)}
+.rd .eff{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#F3E9DC;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block}.steps span{font-size:14px;color:var(--mut)}
+.cl{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cl label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;padding:8px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.cl input{width:20px;height:20px;flex:none;accent-color:#A8763F;margin-top:2px}
+.cl small{display:block;color:var(--mut);font-size:12.5px}
+.cl .grp{grid-column:1/-1;font-weight:700;color:var(--gold);font-size:14px;margin-top:10px}
+.cta{background:var(--deep);color:#F3E9DC;border:0}
+.cta h2{color:#F3E9DC}
+.cta p{color:#D9C6B2;font-size:15px}
+.cta .fl .btn{background:transparent;color:#F3E9DC;border-color:#5C4636}
+.cta .fl .btn.p{background:var(--amber);color:#2B1D12;border-color:var(--amber);font-weight:700}
+.note{font-size:13px;color:var(--mut)}
+.law{font-size:13px;color:var(--mut);display:grid;gap:6px}
+.law b{color:var(--ink)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,6,.55)}
+.dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.dh h2{font-size:22px;flex:1}
+.db{padding:16px 20px;display:grid;gap:12px}
+.db pre{white-space:pre-wrap;font:13.5px/1.6 "Noto Sans KR",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#F3E9DC;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.sv{display:grid;gap:6px}
+.sv div{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:980px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+.tabs{display:flex;margin-top:4px}
+.wrap[data-v=in] .res{display:none}
+.wrap[data-v=out] .form{display:none}
+}
+@media(max-width:520px){.fs,.chks{grid-template-columns:minmax(0,1fr)}.acts{margin-left:0}}
+@media print{.top .acts,.tabs,.form,.noprint{display:none!important}.wrap{display:block}.res{display:grid}}
+</style>
+</head>
+<body>
+<div id="hela-bar" style="position:sticky;top:0;z-index:9999;background:#33241A;color:#F3E9DC;font:500 14px/1.4 'Noto Sans KR',system-ui,sans-serif">
+<div style="max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+<a href="../" data-sub style="color:#F3E9DC;text-decoration:none;font-weight:700;margin-right:auto">쉼과동행 <span style="color:#E39B3F;font-weight:500">by HELAGROUP</span></a>
+<a href="../fincheck/" data-sub style="color:#F3E9DC;text-decoration:none">재정검진</a>
+<a href="../policyfund/" data-sub style="color:#F3E9DC;text-decoration:none">정책자금</a>
+<a href="../sapa/" data-sub style="color:#F3E9DC;text-decoration:none">중대재해</a>
+<a href="../iso/" data-sub style="color:#F3E9DC;text-decoration:none">ISO인증</a>
+<a href="../#contact" data-sub style="color:#E39B3F;text-decoration:none;font-weight:700">문의</a>
+</div></div>
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname))document.querySelectorAll('a[data-sub]').forEach(a=>{const h=a.getAttribute('href');a.href=h.replace(/\/(#.*)?$/,'/index.html$1')});</script>
+
+<header class="top">
+<div class="tw">
+<div class="brand">
+<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 158V86a48 48 0 0 1 96 0v72" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M100 66c14 21 25 32 25 47a25 25 0 0 1-50 0c0-15 11-26 25-47z" fill="#E39B3F"/><path d="M100 98c6 9 10 13 10 19a10 10 0 0 1-20 0c0-6 4-10 10-19z" fill="#F7ECDD"/><path d="M22 182q78-14 156 0" fill="none" stroke="#C9A27C" stroke-width="9" stroke-linecap="round"/></svg>
+<div><small>쉼과동행 by HELAGROUP · 기업 교육·컨설팅 사업부</small><h1>정책자금 진단</h1></div>
+<div class="acts">
+<label class="sr" for="sample" style="position:absolute;left:-9999px">예시 기업 불러오기</label>
+<select id="sample" aria-label="예시 기업 불러오기">
+<option value="">예시 기업 불러오기</option>
+<option value="cafe">동네 카페 (소상공인)</option>
+<option value="mfg">부품 제조 소기업</option>
+<option value="tech">기술창업 스타트업</option>
+<option value="exp">수출 중기업</option>
+<option value="crisis">매출 급감 음식점</option>
+</select>
+<button type="button" id="b-new">새 진단</button>
+<button type="button" id="b-save">기업 저장</button>
+<button type="button" class="pri" id="b-ask">진단 결과 받기·상담 신청</button>
+</div>
+</div>
+<p class="intro">기업의 업종, 매출, 상시근로자, 업력, 인증, 신용 상황과 필요한 자금을 입력하면 신청할 수 있는 정부 정책자금과 신청처, 예상 한도와 금리, 제출서류, 갖추면 유리한 인증을 진단서로 정리해 드립니다.</p>
+<p class="basis">기준: 2026년 중소기업 정책자금 융자계획(중기부 공고 제2025-649호), 2026년 소상공인 정책자금 공고, 2027년 중기부 예산(2026.12.3 국회 의결) · 2026년 12월 18일 확인 · 2027년 공고는 보통 12월 말~1월 초 발표되니 신청 전 최신 공고를 꼭 확인하세요.</p>
+<div class="tabs" role="tablist"><button type="button" class="on" data-v="in" role="tab">① 기업 정보 입력</button><button type="button" data-v="out" role="tab">② 진단 결과</button></div>
+</div>
+</header>
+
+<main class="wrap" id="wrap" data-v="in">
+<form class="form" id="f" autocomplete="off" onsubmit="return false">
+
+<details class="g" open>
+<summary>1. 기업 기본 정보 <span id="s1"></span></summary>
+<div class="fs">
+<div class="f w"><label for="co">기업명</label><div class="in"><input id="co" placeholder="예: 동행정밀"></div></div>
+<div class="f"><label for="form">사업자 형태</label><div class="in"><select id="form"><option value="ind">개인사업자</option><option value="corp">법인</option></select></div></div>
+<div class="f"><label for="est">개업일 (사업자등록상)</label><div class="in"><input id="est" type="date"></div></div>
+<label class="chk f w"><input type="checkbox" id="pre"> 아직 사업자등록 전 (예비창업자)</label>
+<div class="f w"><label for="ind">주 업종 (매출 비중이 가장 큰 업종)</label><div class="in"><select id="ind"></select></div><p class="hint" id="indh"></p></div>
+<div class="f w"><label for="item">주요 제품·서비스</label><div class="in"><input id="item" placeholder="예: 자동차 브레이크 부품 가공"></div></div>
+<div class="f"><label for="region">사업장 소재지</label><div class="in"><select id="region"></select></div></div>
+<div class="f"><label for="age">대표자 만 나이</label><div class="in"><input id="age" type="number" min="15" max="99" inputmode="numeric"><em>세</em></div></div>
+<label class="chk"><input type="checkbox" id="popdec"> 인구감소지역 소재</label>
+<label class="chk"><input type="checkbox" id="restart"> 폐업 후 재창업</label>
+<label class="chk"><input type="checkbox" id="woman"> 여성기업</label>
+<label class="chk"><input type="checkbox" id="disab"> 장애인기업</label>
+<label class="chk f w"><input type="checkbox" id="social"> 사회적기업·협동조합 등 사회적경제기업</label>
+</div>
+</details>
+
+<details class="g" open>
+<summary>2. 매출·인력·재무 <span id="s2"></span></summary>
+<div class="fs">
+<div class="f"><label for="sales1">최근 1년 매출액</label><div class="in"><input id="sales1" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+<div class="f"><label for="sales0">그 전년도 매출액</label><div class="in"><input id="sales0" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+<div class="f"><label for="avg3">최근 3년 평균 매출 (선택)</label><div class="in"><input id="avg3" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+<div class="f"><label for="op1">최근 1년 영업이익</label><div class="in"><input id="op1" type="number" step="0.1" inputmode="decimal"><em>억원</em></div></div>
+<p class="hint f w">기업 규모(소상공인·소기업·중기업)는 3년 평균 매출로 판정합니다. 비워 두면 최근 1년 매출로 계산합니다. 1억 미만은 0.3(3천만원)처럼 넣어 주세요.</p>
+<div class="sub">상시근로자 (대표자·임원 제외)</div>
+<div class="f"><label for="empR">정규직</label><div class="in"><input id="empR" type="number" min="0" inputmode="numeric"><em>명</em></div></div>
+<div class="f"><label for="empC">계약직·기간제 (3개월 초과)</label><div class="in"><input id="empC" type="number" min="0" inputmode="numeric"><em>명</em></div></div>
+<div class="f"><label for="empP">단시간·일용직 (참고)</label><div class="in"><input id="empP" type="number" min="0" inputmode="numeric"><em>명</em></div></div>
+<div class="f"><label for="hire">1년 내 채용 계획</label><div class="in"><input id="hire" type="number" min="0" inputmode="numeric"><em>명</em></div></div>
+<p class="hint f w">월 60시간 미만 단시간 근로자, 일용직, 3개월 이내 기간제는 상시근로자에서 빠집니다.</p>
+<div class="sub">수출·재무·신용</div>
+<div class="f"><label for="exp">최근 1년 수출실적</label><div class="in"><input id="exp" type="number" min="0" inputmode="decimal"><em>만 달러</em></div></div>
+<div class="f"><label for="debt">부채비율</label><div class="in"><input id="debt" type="number" min="0" inputmode="decimal"><em>%</em></div></div>
+<div class="f"><label for="ncb">대표자 개인신용점수 (NCB)</label><div class="in"><input id="ncb" type="number" min="0" max="1000" inputmode="numeric"><em>점</em></div></div>
+<div class="f"><label for="cap">자본잠식</label><div class="in"><select id="cap"><option value="none">없음</option><option value="part">부분 잠식</option><option value="full">완전 잠식</option></select></div></div>
+<label class="chk"><input type="checkbox" id="loss2"> 최근 2년 연속 영업적자</label>
+<label class="chk"><input type="checkbox" id="icr"> 3년 연속 이자보상배율 1 미만</label>
+<label class="chk"><input type="checkbox" id="listed"> 상장기업</label>
+<label class="chk"><input type="checkbox" id="bbb"> 기업신용등급 BBB 이상</label>
+</div>
+</details>
+
+<details class="g" open>
+<summary>3. 보유 인증·기술 <span id="s3"></span></summary>
+<div class="fs"><div class="chks f w" id="certs"></div></div>
+</details>
+
+<details class="g" open>
+<summary>4. 기업의 상황 <span id="s4"></span></summary>
+<div class="fs"><div class="chks f w" id="sits"></div></div>
+</details>
+
+<details class="g">
+<summary>5. 신용·세금·기존 정책자금 <span id="s5"></span></summary>
+<div class="fs">
+<label class="chk f w"><input type="checkbox" id="tax"> 국세·지방세 체납이 있다</label>
+<label class="chk f w"><input type="checkbox" id="overdue"> 금융기관 연체·부도·신용불량 등록이 있다</label>
+<label class="chk f w"><input type="checkbox" id="closed"> 현재 휴업 또는 폐업 상태다</label>
+<label class="chk f w"><input type="checkbox" id="rehab"> 회생·파산 절차 진행 중이다</label>
+<label class="chk f w"><input type="checkbox" id="fail6"> 최근 6개월 안에 중진공 기업평가에서 탈락했다</label>
+<label class="chk f w"><input type="checkbox" id="hiloan"> 2금융권·카드론 등 고금리 사업자금 대출이 있다</label>
+<div class="f"><label for="pfCnt">최근 5년 정책자금 지원 횟수</label><div class="in"><input id="pfCnt" type="number" min="0" inputmode="numeric"><em>회</em></div></div>
+<div class="f"><label for="pfBal">현재 정책자금 대출 잔액</label><div class="in"><input id="pfBal" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+<div class="f w"><label for="pfWork">중진공 운전자금 누적 지원액</label><div class="in"><input id="pfWork" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+</div>
+</details>
+
+<details class="g" open>
+<summary>6. 필요한 자금 <span id="s6"></span></summary>
+<div class="fs">
+<div class="f"><label for="need">필요 금액</label><div class="in"><input id="need" type="number" step="0.1" min="0" inputmode="decimal"><em>억원</em></div></div>
+<div class="f"><label for="use">자금 용도</label><div class="in"><select id="use"><option value="work">운전자금 (인건비·원자재·운영)</option><option value="fac">시설자금 (설비·사업장)</option><option value="both">운전 + 시설</option></select></div></div>
+<div class="f w"><label for="when">필요 시기</label><div class="in"><select id="when"><option value="now">1개월 안 (긴급)</option><option value="q">3개월 안</option><option value="y" selected>2027년 상반기</option><option value="late">2027년 하반기 이후</option></select></div></div>
+<div class="f w"><label for="memo">상담 메모 (진단서에 함께 들어갑니다)</label><textarea id="memo" placeholder="예: 주거래처 납품 확대로 원자재 선구매 필요. 2027년 3월 신규 설비 도입 예정."></textarea></div>
+</div>
+</details>
+<p class="note">입력한 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.</p>
+</form>
+
+<section class="res" id="res" aria-live="polite"></section>
+</main>
+
+<dialog id="dlg">
+<div class="dh"><h2 id="dt">진단 결과 받기·상담 신청</h2><button type="button" id="dx" aria-label="닫기">닫기</button></div>
+<div class="db" id="dbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 기준 데이터 ---------- */
+// 중소기업기본법 시행령 별표1(중소기업 평균매출 상한), 별표3(소기업), 소상공인기본법(상시근로자)
+const IND=[
+ {k:'mfg',n:'제조업',mid:1000,small:120,soho:10,h:'세부 업종에 따라 중소기업 상한 800~1,500억, 소기업 80~120억으로 달라집니다(대부분 1,000억·120억).'},
+ {k:'con',n:'건설업',mid:1000,small:80,soho:10},
+ {k:'min',n:'광업',mid:1000,small:80,soho:10},
+ {k:'trn',n:'운수·창고업',mid:800,small:80,soho:10},
+ {k:'whl',n:'도매·소매업',mid:1000,small:50,soho:5},
+ {k:'ict',n:'정보통신업 (SW·IT·콘텐츠·출판)',mid:800,small:50,soho:5,innov:1},
+ {k:'pro',n:'전문·과학·기술 서비스업 (디자인·엔지니어링·연구 등)',mid:600,small:30,soho:5,innov:1},
+ {k:'biz',n:'사업시설관리·사업지원·임대 서비스업',mid:600,small:30,soho:5},
+ {k:'food',n:'숙박·음식점업',mid:400,small:10,soho:5},
+ {k:'edu',n:'교육 서비스업',mid:400,small:10,soho:5},
+ {k:'hlth',n:'보건·사회복지 서비스업',mid:600,small:10,soho:5},
+ {k:'art',n:'예술·스포츠·여가 서비스업',mid:600,small:30,soho:5},
+ {k:'svc',n:'수리·기타 개인 서비스업 (미용·세탁 등)',mid:600,small:10,soho:5},
+ {k:'env',n:'수도·하수·폐기물·환경복원업',mid:800,small:30,soho:5},
+ {k:'egy',n:'전기·가스·증기업',mid:1000,small:120,soho:5},
+ {k:'agr',n:'농업·임업·어업',mid:1000,small:80,soho:5,alt:1,h:'농림어업은 중진공·소진공이 아니라 농림수산 정책자금(농협·수협, 농림수산업자신용보증기금)이 주 창구입니다. 가공·제조를 겸하면 제조업으로 진단해 보세요.'},
+ {k:'re',n:'부동산업 (임대·개발·중개)',mid:400,small:30,soho:5,excl:1,h:'부동산업은 중진공·소진공 정책자금 융자 제외 업종입니다.'},
+ {k:'fin',n:'금융·보험업',mid:400,small:80,soho:5,excl:1,h:'금융·보험업은 정책자금 융자 제외 업종입니다.'},
+ {k:'lic',n:'법무·회계·세무 등 전문자격 사업',mid:600,small:30,soho:5,excl:1,h:'변호사·회계사·세무사 등 전문자격 사업은 대부분의 정책자금에서 제외됩니다.'},
+ {k:'bar',n:'주점업·사행성 업종',mid:400,small:10,soho:5,excl:1,h:'주점업(일반·유흥)과 도박·사행성 업종은 정책자금 융자 제외 업종입니다.'}
+];
+const REG=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const CAP=['서울','인천','경기'];
+const CERTS=[
+ ['venture','벤처기업 확인'],['innobiz','이노비즈 (기술혁신형)'],['mainbiz','메인비즈 (경영혁신형)'],
+ ['lab','기업부설연구소'],['rnddept','연구개발전담부서'],['patent','특허 등록 (보유)'],
+ ['govrnd','정부 R&D 과제 수행 이력'],['iso','ISO 인증 (9001·14001·45001 등)'],['smartf','스마트공장 도입 기업'],
+ ['tops','소상공인 TOPS 선정'],['star','소부장 강소기업·스타트업100 등 선정'],['jump','도약(Jump-up) 프로그램 선정'],
+ ['safe','산재예방 우수 사업장'],['core','국가핵심기술 보유'],['sme','중소기업확인서 발급'],['sohoc','소상공인확인서 발급']
+];
+const SITS=[
+ ['drop','매출 또는 영업이익이 10% 이상 줄었다'],['disaster','재해(화재·수해 등) 피해를 입었다'],['accident','거래처 부도 등 대형사고 피해 1억 이상'],
+ ['expplan','수출을 시작·확대하려 한다'],['smartplan','스마트공장·자동화 설비를 도입하려 한다'],['netzero','탄소감축·에너지 효율 설비를 도입하려 한다'],
+ ['convert','업종을 바꾸거나 신사업으로 전환하려 한다'],['newtech','개발한 기술·제품을 사업화하려 한다'],['digital','키오스크·스마트상점 등 디지털 전환을 하려 한다'],
+ ['bizfail','현재 사업을 정리하고 재기를 준비한다']
+];
+const SITES={
+ kosmes:['중진공 정책자금','https://www.kosmes.or.kr','1811-3655'],
+ semas:['소상공인 정책자금 누리집','https://ols.semas.or.kr','1533-0100'],
+ sbiz24:['소상공인24','https://www.sbiz24.kr','1533-0100'],
+ kodit:['신용보증기금','https://www.kodit.co.kr','1588-6565'],
+ kibo:['기술보증기금','https://www.kibo.or.kr','1544-1120'],
+ koreg:['지역신용보증재단 (신용보증재단중앙회)','https://www.koreg.or.kr','1588-7365'],
+ bizinfo:['기업마당','https://www.bizinfo.go.kr','1357'],
+ kstartup:['K-Startup','https://www.k-startup.go.kr','1357'],
+ smtech:['중소기업 기술개발사업 종합관리시스템','https://www.smtech.go.kr','1357'],
+ voucher:['수출바우처','https://www.exportvoucher.com','1600-7119'],
+ smartf:['스마트제조혁신 (스마트공장)','https://www.smart-factory.kr','1357'],
+ work24:['고용24','https://www.work24.go.kr','1350'],
+ sminfo:['중소기업현황정보시스템','https://sminfo.mss.go.kr','1357'],
+ venture:['벤처확인종합관리시스템','https://www.smes.go.kr/venturein','1357'],
+ innobiz:['이노비즈협회','https://www.innobiz.net','1357'],
+ mainbiz:['메인비즈 확인','https://www.smes.go.kr/mainbiz','1357'],
+ koita:['한국산업기술진흥협회 (연구소 인정)','https://www.rnd.or.kr','02-3460-9000'],
+ wbiz:['여성기업종합정보포털','https://www.wbiz.or.kr','1357'],
+ debc:['장애인기업종합지원센터','https://www.debc.or.kr','1357'],
+ hometax:['국세청 홈택스','https://www.hometax.go.kr','126'],
+ gov24:['정부24','https://www.gov.kr','1588-2188'],
+ mafra:['농림축산식품부','https://www.mafra.go.kr','110']
+};
+
+/* 제출서류 */
+const D={
+ base:['사업자등록증명 (홈택스)','부가가치세 과세표준증명 (최근 3년, 홈택스)','국세 납세증명서 (홈택스)','지방세 납세증명서 (정부24)','대표자 신분증'],
+ corp:['법인 등기사항전부증명서','주주명부','법인 인감증명서'],
+ fs:['표준재무제표증명 (최근 3년, 홈택스)'],
+ emp:['4대보험 사업장 가입자명부 또는 보험자격득실확인서'],
+ lease:['사업장 임대차계약서 또는 부동산 등기사항증명서'],
+ kosmes:['정책자금 융자신청서 (중진공 누리집 온라인 작성)','사업계획서 (자금별 양식)','중소기업확인서','금융거래확인서'],
+ fac:['시설 견적서·구매계약서','사업장(부지·건물) 등기사항증명서 또는 매매계약서'],
+ semas:['소상공인확인서 (소상공인24)','매출 증빙 (부가세 과세표준증명 또는 매출신고서)'],
+ guar:['보증신청서 (기관 누리집)','최근 재무제표 또는 매출 증빙','사업장 임대차계약서'],
+ cert:['보유 인증서 사본 (벤처·이노비즈·메인비즈·연구소 인정서 등)']
+};
+
+/* ---------- 폼 구성 ---------- */
+$('ind').innerHTML=IND.map(i=>`<option value="${i.k}">${esc(i.n)}</option>`).join('');
+$('region').innerHTML=REG.map(r=>`<option>${r}</option>`).join('');
+const ck=(arr)=>arr.map(([k,n])=>`<label class="chk"><input type="checkbox" id="${k}"> ${esc(n)}</label>`).join('');
+$('certs').innerHTML=ck(CERTS);
+$('sits').innerHTML=ck(SITS);
+
+const FIELDS=[...document.querySelectorAll('#f input,#f select,#f textarea')].map(e=>e.id);
+const val=id=>{const e=$(id);if(!e)return null;if(e.type==='checkbox')return e.checked;if(e.type==='number')return e.value===''?null:Number(e.value);return e.value};
+const get=()=>Object.fromEntries(FIELDS.map(id=>[id,val(id)]));
+const set=o=>{FIELDS.forEach(id=>{const e=$(id);if(!e)return;const v=o[id];if(e.type==='checkbox')e.checked=!!v;else e.value=v??(e.tagName==='SELECT'?e.options[0].value:'')});if(!o.region)$('region').value='서울';if(!o.when)$('when').value='y'};
+
+/* ---------- 계산 도우미 ---------- */
+const today=new Date();
+const yrs=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);const s=new Date(y,m-1,dd);return Math.max(0,(today-s)/(365.2425*864e5))};
+const fmt=e=>{if(e==null||!isFinite(e))return '-';if(e<=0)return '0원';if(e<1){const m=Math.round(e*10)*1000;return m>=10000?'1억원':m.toLocaleString('ko-KR')+'만원'}const r=Math.round(e*10)/10;return (Number.isInteger(r)?r:r.toFixed(1))+'억원'};
+const n0=v=>v==null?0:v;
+
+function profile(v){
+ const ind=IND.find(i=>i.k===v.ind)||IND[0];
+ const emp=n0(v.empR)+n0(v.empC);
+ const salesBase=v.avg3!=null?v.avg3:n0(v.sales1);
+ const age=v.pre?0:yrs(v.est);
+ const isSme=!v.listed&&salesBase<=ind.mid;
+ const isSmall=isSme&&salesBase<=ind.small;
+ const isSoho=isSmall&&emp<ind.soho;
+ const size=v.pre?'예비창업':!isSme?'중견기업 이상':isSoho?'소상공인':isSmall?'소기업':'중기업';
+ const metro=CAP.includes(v.region);
+ const drop=v.sales0>0&&v.sales1!=null?(v.sales0-v.sales1)/v.sales0:null;
+ const techCert=v.venture||v.innobiz||v.lab||v.rnddept||v.patent||v.govrnd||v.core;
+ const youth=v.age!=null&&v.age<=39;
+ return {ind,emp,salesBase,age,isSme,isSmall,isSoho,size,metro,drop,techCert,youth};
+}
+
+/* ---------- 결격·주의 신호 ---------- */
+function flags(v,p){
+ const F=[];
+ const add=(lv,t,d)=>F.push({lv,t,d});
+ if(p.ind.excl)add('bad','융자 제외 업종',p.ind.h);
+ if(p.ind.alt)add('warn','농림수산 정책자금 창구 확인',p.ind.h);
+ if(!v.pre&&!p.isSme)add('bad','중소기업 범위 초과',`3년 평균 매출 ${fmt(p.salesBase)}이 ${p.ind.n} 중소기업 상한(${p.ind.mid.toLocaleString()}억원)을 넘거나 상장기업입니다. 중견기업 전용 자금(산업은행·수출입은행 등)을 검토하세요.`);
+ if(v.tax)add('bad','세금 체납','체납이 있으면 대부분의 정책자금과 보증을 받을 수 없습니다. 분납 계획을 세워 완납하고 납세증명서를 발급받은 뒤 신청하세요.');
+ if(v.overdue)add('bad','금융 연체·신용불량','연체 정보가 등록된 상태에서는 신청이 제한됩니다. 연체부터 해소하고, 채무조정 중이면 소상공인 재도전특별자금을 검토하세요.');
+ if(v.closed)add('bad','휴·폐업 상태','휴·폐업 중인 기업은 신청할 수 없습니다. 재개업 후 신청하거나 재창업 자금을 검토하세요.');
+ if(v.rehab)add('warn','회생·파산 진행','일반 자금은 제한됩니다. 중진공 구조개선전용자금, 재창업자금, 소상공인 재도전특별자금이 창구입니다.');
+ if(v.fail6)add('bad','중진공 평가 탈락 후 6개월 미경과','중진공 자금은 탈락일로부터 6개월이 지나야 다시 신청할 수 있습니다. 그동안 보증기관·지자체 자금을 검토하세요.');
+ const marginal=p.age>5&&((v.loss2&&v.cap==='full')||v.icr);
+ if(marginal)add('bad','한계기업 해당 가능','업력 5년 초과 기업이 2년 연속 적자이면서 자본 전액잠식이거나, 3년 연속 이자보상배율 1 미만이면 중진공 자금에서 제외됩니다. 구조개선전용자금을 검토하세요.');
+ else if(v.cap==='full')add('warn','자본 완전잠식','완전잠식은 기업평가에서 크게 불리합니다. 증자나 대표자 가수금의 자본 전환 등 재무구조 개선을 먼저 검토하세요.');
+ if(v.debt!=null){
+  if(p.ind.k==='mfg'&&v.debt>340.2)add('bad','부채비율 초과',`부채비율 ${v.debt}%가 제조업 제한 부채비율(340.2%)을 넘습니다. 사업전환자금은 680.4%까지 가능합니다. 업력 3년 미만은 적용이 다를 수 있습니다.`);
+  else if(p.ind.k!=='mfg'&&v.debt>300)add('warn','부채비율 확인',`부채비율 ${v.debt}%는 업종별 제한 부채비율(공고 별표5)에 걸릴 수 있습니다. 공고문의 업종별 기준을 확인하세요.`);
+ }
+ if((v.listed||v.bbb)&&!(p.age!=null&&p.age<3))add('warn','우량기업 제외 기준','상장기업이나 신용등급 BBB 이상 기업은 중진공 직접 융자에서 제외됩니다(이차보전·업력 3년 미만은 예외). 은행 일반대출이나 이차보전 방식을 검토하세요.');
+ if(n0(v.pfCnt)>=3)add('warn','정책자금 반복 지원','최근 5년 안에 정책자금을 3회 이상 받았다면 신규 지원이 제한될 수 있습니다(시설자금·긴급자금 등 예외).');
+ if(n0(v.pfWork)>25)add('bad','운전자금 누적 한도 초과','중진공 운전자금 누적 지원액이 25억원을 넘으면 추가 운전자금을 받을 수 없습니다. 시설자금이나 보증을 활용하세요.');
+ if(v.ncb!=null&&v.ncb<=700&&!v.overdue)add('warn','대표자 신용 관리','대표자 신용점수가 낮으면 대리대출(은행 심사)과 보증 심사에서 불리합니다. 소진공 신용관리 교육과 직접대출을 함께 검토하세요.');
+ if(p.isSoho&&!v.pre&&p.ind.k!=='mfg'&&!(p.ind.innov&&p.techCert))add('warn','소상공인은 소진공 자금이 중심','중진공 자금은 원칙적으로 소상공인을 지원하지 않습니다(제조업·혁신성장 분야 소상공인은 예외). 소진공 정책자금과 지역신보 보증이 주 창구입니다.');
+ if(!F.length)add('ok','큰 결격 사유가 보이지 않습니다','입력한 내용 기준으로 신청을 막는 요건은 없습니다. 실제 심사에서는 신용, 사업성, 기술성, 상환능력을 함께 봅니다.');
+ return F;
+}
+
+/* ---------- 자금 목록 ---------- */
+// r: 'fit' 적합 | 'cond' 조건 확인 | 'no' 해당 없음
+function funds(v,p){
+ const L=[];
+ const block=v.tax||v.overdue||v.closed;
+ const marginal=p.age>5&&((v.loss2&&v.cap==='full')||v.icr);
+ const kosGate=()=>{
+  if(v.pre)return null;
+  if(p.ind.excl||p.ind.alt)return '제외 업종';
+  if(!p.isSme)return '중소기업이 아님';
+  if(p.isSoho&&p.ind.k!=='mfg'&&!(p.ind.innov&&p.techCert))return '소상공인(비제조업)은 소진공 자금 대상';
+  if(v.fail6)return '평가 탈락 후 6개월 미경과';
+  if((v.listed||v.bbb)&&!(p.age!=null&&p.age<3))return '우량기업 제외 기준';
+  if(marginal)return '한계기업 제외 기준';
+  return null;
+ };
+ const g=kosGate();
+ const left=Math.max(0,(p.metro?60:70)-n0(v.pfBal));
+ const workCapBySales=n0(v.sales1)>0?v.sales1/4:null;
+ const debtOver=p.ind.k==='mfg'&&v.debt!=null&&v.debt>340.2;
+ // 예상 신청 가능액(추정): 용도별 한도와 매출 대비 운전자금(약 1/4), 필요 금액 중 작은 값
+ const est=(capT,capW,o={})=>{
+  const useFac=v.use!=='work', useWork=v.use!=='fac';
+  let w=useWork?capW:0;
+  if(useWork&&!o.noSales&&workCapBySales!=null)w=Math.min(w,Math.max(workCapBySales,o.floor||0));
+  if(useWork&&!o.noSales&&workCapBySales==null&&!o.floor)w=Math.min(w,1);
+  let t=useFac?Math.min(capT,left):w;
+  if(useFac&&useWork)t=Math.min(capT,left);
+  if(!useFac)t=Math.min(w,left);
+  if(v.need)t=Math.min(t,v.need);
+  return Math.max(0,t);
+ };
+ const push=(o)=>{
+  if(block&&o.r!=='no'&&!o.ignoreBlock){o.r='no';o.why=['세금 체납·연체·휴폐업이 해소되면 다시 진단하세요.',...o.why]}
+  L.push(o);
+ };
+ const kos=(o)=>{o.org='중소벤처기업진흥공단 (중진공)';o.site='kosmes';if(g&&o.r!=='no'){o.r='no';o.why=[g+'으로 신청 대상이 아닙니다.',...o.why]}if(debtOver&&o.r==='fit'&&o.k!=='convert'){o.r='cond';o.why.push('제조업 제한 부채비율(340.2%) 초과: 재무구조 개선 후 신청')}
+  o.docs=[...D.base,...(v.form==='corp'?D.corp:[]),...D.fs,...D.emp,...D.lease,...D.kosmes,...(v.use!=='work'?D.fac:[]),...(o.docs||[])];push(o)};
+ const age=p.age;
+
+ // 1 창업기반지원
+ {const ok=v.pre||(age!=null&&age<7);const nb=!ok&&age!=null&&age<10&&p.techCert&&(p.ind.innov||v.core||v.star);
+  kos({k:'start',name:'혁신창업사업화자금 · 창업기반지원',r:ok?'fit':nb?'cond':'no',
+  why:nb?[`업력 ${age.toFixed(1)}년: 신산업·혁신성장 분야는 창업 10년 미만까지 신청할 수 있어 분야 해당 여부를 확인해야 합니다.`,'시설·운전자금 모두 가능하며 금리가 기준금리보다 0.3%p 낮습니다.']:ok?[v.pre?'예비창업자도 신청할 수 있습니다.':`업력 ${age.toFixed(1)}년으로 창업 7년 미만 기준에 맞습니다.`, '시설·운전자금 모두 가능하며 금리가 기준금리보다 0.3%p 낮습니다.']:['업력 7년 미만(신산업 분야 10년 미만) 기업 대상입니다.'],
+  cap:'연 60억원 (운전 5억원)',rate:'기준금리 −0.3%p',term:'시설 10년 · 운전 5년 (거치 2년)',how:'직접·대리대출',amt:est(60,5,{floor:1}),
+  plus:['venture','innobiz','lab','patent'],docs:[...D.cert]})}
+ // 2 청년전용창업
+ {const ok=p.youth&&(v.pre||(age!=null&&age<3));const c2=(v.ind==='mfg'||p.techCert)?2:1;
+  kos({k:'youth',name:'혁신창업사업화자금 · 청년전용창업',r:ok?'fit':'no',
+  why:ok?['대표자 만 39세 이하, 업력 3년 미만 청년 창업 기업 전용 자금입니다.','연 2.5% 고정금리이고, 사업계획 평가 뒤 창업교육·멘토링을 함께 받습니다.']:['대표자 만 39세 이하이면서 업력 3년 미만(예비창업자 포함)이어야 합니다.'],
+  cap:`${c2}억원 (제조업·중점분야 2억원)`,rate:'연 2.5% 고정',term:'시설 10년 · 운전 6년 (거치 3년)',how:'직접대출',amt:est(c2,c2,{noSales:1}),
+  plus:['venture','patent'],docs:['창업교육 이수 (선정 후 안내)']})}
+ // 3 개발기술사업화
+ {const ok=p.techCert||v.newtech;const strong=v.patent||v.govrnd||v.lab||v.rnddept;
+  kos({k:'tech',name:'혁신창업사업화자금 · 개발기술사업화',r:!ok?'no':strong?'fit':'cond',
+  why:!ok?['특허, 정부 R&D 성공 과제, 연구소·전담부서 개발 기술 등 사업화할 기술이 있어야 합니다.']:[strong?'보유한 특허·R&D·연구소 기술을 사업화하는 데 쓸 수 있습니다.':'사업화할 기술의 근거(특허·R&D 성공 과제·연구소 개발 기술)를 서류로 준비해야 합니다.','업력 제한이 없어 7년 이상 기업도 쓸 수 있습니다.'],
+  cap:'연 30억원 (운전 5억원), 혁신성장분야 60억원',rate:'기준금리',term:'시설 10년 · 운전 5년 (거치 2년)',how:'직접대출',amt:est(30,5),
+  plus:['patent','lab','rnddept','govrnd','venture','innobiz'],docs:['특허등록증 또는 R&D 성공판정 통보서','연구소·전담부서 인정서','기술 사업화 계획서']})}
+ // 4 내수기업수출기업화
+ {const e=n0(v.exp);const ok=e<10&&(v.expplan||e>0);
+  kos({k:'exp1',name:'신시장진출지원자금 · 내수기업 수출기업화',r:ok?'fit':'no',
+  why:ok?['수출 10만 달러 미만 기업이 수출을 시작·확대할 때 쓰는 운전자금입니다.','수출바우처와 함께 쓰면 해외 마케팅 비용까지 덜 수 있습니다.']:[e>=10?'수출 10만 달러 이상이면 수출기업 글로벌화 자금 대상입니다.':'수출 계획이 있어야 합니다(4. 기업의 상황에서 선택).'],
+  cap:'운전 연 10억원',rate:'기준금리 또는 고정금리',term:'5년 (거치 2년)',how:'직접대출',amt:est(10,10,{floor:1}),
+  plus:['iso','venture'],docs:['수출 계획서 (해외 바이어·시장)','수출실적증명 (있는 경우)']})}
+ // 5 수출기업글로벌화
+ {const e=n0(v.exp);const ok=e>=10;
+  kos({k:'exp2',name:'신시장진출지원자금 · 수출기업 글로벌화',r:ok?'fit':'no',
+  why:ok?[`최근 1년 수출 ${e.toLocaleString()}만 달러로 10만 달러 이상 기준에 맞습니다.`,'직접대출 외에 은행 대출 이자를 2~3%p 보전받는 이차보전 방식도 있습니다.']:['최근 1년 수출실적 10만 달러 이상 기업 대상입니다.'],
+  cap:'연 30억원 (운전 10억원), 수출 고성장기업 60억원',rate:'기준금리 · 이차보전 2~3%p',term:'시설 10년 · 운전 5년',how:'직접대출 · 이차보전',amt:est(30,10),
+  plus:['iso','innobiz'],docs:['수출실적증명 (한국무역협회·관세청)','해외 마케팅·생산 계획서']})}
+ // 6 혁신성장지원
+ {const ok=age!=null&&age>=7;
+  kos({k:'grow',name:'신성장기반자금 · 혁신성장지원',r:ok?'fit':'no',
+  why:ok?[`업력 ${age.toFixed(1)}년으로 7년 이상 기업 대상 자금에 맞습니다.`,'생산성 향상·고부가가치화를 위한 시설투자와 운전자금에 씁니다. 국가핵심기술 보유 기업은 기준금리가 적용됩니다.']:['업력 7년 이상 기업 대상입니다. 7년 미만은 창업기반지원자금을 보세요.'],
+  cap:'연 60억원 (운전 5억원)',rate:v.core?'기준금리 (국가핵심기술 보유)':'기준금리 +0.5%p',term:'시설 10년 · 운전 5년 (거치 2년)',how:'직접·대리대출 · 이차보전',amt:est(60,5),
+  plus:['innobiz','mainbiz','iso','lab'],docs:[...D.cert]})}
+ // 7 Net-Zero
+ {const ok=!!v.netzero;
+  kos({k:'nz',name:'신성장기반자금 · Net-Zero 유망기업',r:ok?'fit':'no',
+  why:ok?['탄소감축·에너지 효율 설비를 도입하거나 탄소중립 분야 사업을 하는 기업을 지원합니다.','ISO 14001(환경) 인증이 있으면 감축 계획의 신뢰도를 보여 주기 좋습니다.']:['탄소감축 설비 도입이나 탄소중립 분야 사업 계획이 있어야 합니다.'],
+  cap:'연 60억원 (운전 5억원)',rate:'기준금리 +0.5%p',term:'시설 10년 · 운전 5년',how:'직접·대리대출 · 이차보전',amt:est(60,5),
+  plus:['iso'],docs:['탄소감축 설비 견적서','에너지 사용량·감축 효과 자료']})}
+ // 8 제조현장스마트화
+ {const ok=v.ind==='mfg'&&(v.smartplan||v.smartf);
+  kos({k:'smart',name:'신성장기반자금 · 제조현장 스마트화',r:ok?'fit':v.ind==='mfg'?'no':'no',
+  why:ok?['스마트공장·자동화 설비를 도입하는 제조기업에 한도가 가장 큰 자금입니다(연 100억원).','스마트공장 구축 지원사업(보조금)과 함께 쓰면 자부담을 줄일 수 있습니다.']:[v.ind==='mfg'?'스마트공장·자동화 설비 도입 계획이 있어야 합니다.':'제조기업 대상 자금입니다.'],
+  cap:'연 100억원 (운전 10억원)',rate:'기준금리',term:'시설 10년 · 운전 5년',how:'직접·대리대출 · 이차보전',amt:est(100,10),
+  plus:['smartf','iso'],docs:['스마트공장 구축 계획서·견적서','스마트공장 수준확인서 (보유 시)']})}
+ // 9 사업전환
+ {const ok=!!v.convert;
+  kos({k:'convert',name:'재도약지원자금 · 사업전환',r:ok?'cond':'no',
+  why:ok?['업종 전환·신사업 진출로 사업전환계획 승인을 받으면 쓸 수 있습니다(승인 후 5년 미만).','부채비율 기준이 일반 자금의 2배(제조업 680.4%)로 완화됩니다.']:['사업전환계획 승인(중진공) 기업 대상입니다.'],
+  cap:'연 100억원 (운전 5억원)',rate:'기준금리',term:'시설 10년 · 운전 6년 (거치 3년)',how:'직접·대리대출',amt:est(100,5),
+  plus:['lab','patent'],docs:['사업전환계획 승인서 (먼저 승인 신청)','전환 사업 계획서']})}
+ // 10 재창업
+ {const ok=v.restart&&(age==null||age<7||v.pre);
+  kos({k:'re',name:'재도약지원자금 · 재창업',r:ok?'fit':'no',
+  why:ok?['폐업 이력이 있는 대표자가 다시 창업한 기업(업력 7년 미만)을 지원합니다.','성실경영 심층평가를 통과하면 운전자금 한도가 10억원으로 늘고 금리가 0.3%p 낮아집니다.']:['폐업 이력이 있는 재창업자(업력 7년 미만) 대상입니다.'],
+  cap:'연 60억원 (운전 5억원, 성실경영 통과 시 10억원)',rate:'기준금리 (성실경영 통과 시 −0.3%p)',term:'시설 10년 · 운전 6년 (거치 3년)',how:'직접·대리대출',amt:est(60,5),
+  plus:[],docs:['폐업사실증명원 (이전 사업)','성실경영 평가 자료']})}
+ // 11 긴급경영안정 (일시적 경영애로)
+ {const dropOk=v.drop||(p.drop!=null&&p.drop>=.1)||v.accident;
+  kos({k:'emer',name:'긴급경영안정자금 · 일시적 경영애로',r:dropOk?'fit':'no',
+  why:dropOk?[p.drop!=null&&p.drop>=.1?`매출이 ${(p.drop*100).toFixed(0)}% 줄어 매출·영업이익 10% 이상 감소 기준에 맞습니다.`:'매출·영업이익 10% 이상 감소 또는 대형사고 피해 기준에 해당합니다.','피해 발생 후 6개월 안에 신청해야 합니다.']:['매출 또는 영업이익이 10% 이상 줄었거나 대형사고 피해(1억원 이상)가 있어야 합니다.'],
+  cap:'10억원 (3년간 15억원)',rate:'기준금리 +0.5%p',term:'5년 (거치 2년)',how:'직접대출 (운전)',amt:est(10,10,{noSales:1}),ignoreUse:1,
+  plus:[],docs:['매출 감소 증빙 (부가세 과세표준증명 비교)','피해 사실 확인 자료']})}
+ // 12 재해
+ if(v.disaster)kos({k:'dis',name:'긴급경영안정자금 · 재해중소기업',r:'fit',
+  why:['재해중소기업 확인증을 받으면 피해 금액 범위 안에서 연 1.9% 고정금리로 지원합니다.','시·군·구청에서 재해 피해 확인을 먼저 받으세요.'],
+  cap:'피해금액 내 최대 10억원 (3년간 15억원)',rate:'연 1.9% 고정',term:'5년 (거치 2년)',how:'직접대출',amt:Math.min(10,v.need||10),
+  plus:[],docs:['재해중소기업 확인증 (지자체)','피해 내역서']});
+
+ /* --- 소진공 --- */
+ const semasOk=(v.pre||p.isSoho)&&!p.ind.excl&&!p.ind.alt;
+ const sem=(o)=>{o.org='소상공인시장진흥공단 (소진공)';o.site='semas';if(!semasOk&&o.r!=='no'){o.r='no';o.why=[(v.pre?'예비창업자는 사업자등록 후 신청할 수 있습니다.':p.ind.excl?'제외 업종입니다.':'소상공인(상시근로자 '+p.ind.soho+'명 미만 소기업)만 신청할 수 있습니다.'),...o.why]}
+  if(v.pre&&o.r!=='no'){o.r='no';o.why=['사업자등록 후 신청할 수 있습니다.',...o.why]}
+  o.docs=[...D.base,...D.semas,...D.emp,...D.lease,...(o.docs||[])];push(o)};
+ const sAmt=(c)=>Math.min(c,v.need||c,n0(v.sales1)>0?Math.max(v.sales1/2,.3):c);
+ sem({k:'s-gen',name:'일반경영안정자금',r:'fit',why:['업력과 상관없이 소상공인 누구나 신청할 수 있는 기본 운전자금입니다.','은행 대리대출이라 지역신보 보증서가 함께 필요한 경우가 많습니다.'],cap:'연 7,000만원',rate:'기준금리 +0.6%p (2026.4분기 연 4.72%)',term:'5년 (거치 2년)',how:'대리대출 (은행)',amt:sAmt(.7),plus:['sohoc']});
+ {const ok=v.digital||v.expplan||v.tops||v.smartf||n0(v.exp)>0||v.ind==='mfg';
+ sem({k:'s-inno',name:'혁신성장촉진자금',r:ok?'fit':'cond',why:ok?['스마트기술 도입, 수출, 제조 소공인, 성장 단계 소상공인을 우대하는 자금입니다.','일반경영안정자금보다 금리가 0.2%p 낮고 한도가 큽니다.']:['스마트기술 도입·수출·성장 실적 등 유형 요건을 확인해야 합니다.'],cap:'유형별 1억~2억원 내외',rate:'기준금리 +0.4%p (2026.4분기 연 4.52%)',term:'5년 (거치 2년)',how:'직접·대리대출',amt:sAmt(1),plus:['tops','smartf']})}
+ if(v.ind==='mfg')sem({k:'s-mfg',name:'소공인특화자금',r:'fit',why:['상시근로자 10명 미만 제조 소공인 전용 자금입니다.','시설 개선·원자재 구입에 쓸 수 있습니다.'],cap:'운전 연 1억원 내외 (시설 별도, 공고 확인)',rate:'기준금리 +0.6%p (2026.4분기 연 4.72%)',term:'5년 (거치 2년), 시설 8년',how:'대리대출',amt:sAmt(1),plus:['smartf']});
+ {const ok=p.youth||n0(v.hire)>0;
+ sem({k:'s-youth',name:'청년고용연계자금',r:ok?'fit':'no',why:ok?[p.youth?'대표자가 만 39세 이하 청년 소상공인입니다.':'청년을 고용하는 소상공인 매장에 해당할 수 있습니다.','소상공인 자금 중 금리가 가장 낮은 편입니다(기준금리).']:['대표자 만 39세 이하이거나 청년 고용 매장이어야 합니다.'],cap:'연 7,000만원',rate:'기준금리 (2026.4분기 연 4.12%)',term:'5년 (거치 2년)',how:'대리대출',amt:sAmt(.7),plus:[]})}
+ {const ok=v.ncb!=null&&v.ncb<=839;
+ sem({k:'s-weak',name:'신용취약소상공인자금',r:ok?'fit':'no',why:ok?[`대표자 신용점수 ${v.ncb}점으로 중·저신용(NCB 839점 이하) 기준에 맞습니다.`,'은행 대출이 어려운 경우 소진공이 직접 대출합니다. 신청 전 소상공인 지식배움터 신용관리 교육을 이수해야 합니다.']:['대표자 신용점수 NCB 839점 이하 중·저신용 소상공인 대상입니다.'],cap:'최대 3,000만원',rate:'기준금리 +1.6%p (2026.4분기 연 5.72%)',term:'5년 (거치 2년)',how:'직접대출 (소진공)',amt:sAmt(.3),plus:[],docs:['신용관리 교육 이수증 (소상공인 지식배움터)']})}
+ {const ok=v.hiloan&&(v.ncb==null||v.ncb<=919);
+ sem({k:'s-refi',name:'소상공인 대환대출',r:ok?'fit':'no',why:ok?['2금융권 고금리 사업자 대출을 연 4.5% 고정금리로 갈아탈 수 있습니다.','대표자 신용점수 NCB 919점 이하 중·저신용자 대상입니다.']:['고금리 사업자금 대출이 있고 NCB 919점 이하여야 합니다.'],cap:'최대 5,000만원',rate:'연 4.5% 고정',term:'최대 10년',how:'대리대출',amt:Math.min(.5,v.need||.5),plus:[],docs:['기존 대출 거래내역·잔액증명서']})}
+ {const ok=v.restart||v.rehab||v.bizfail;
+ sem({k:'s-re',name:'재도전특별자금',r:ok?'fit':'no',why:ok?['재창업을 준비하거나 재창업 초기인 소상공인, 채무조정 후 성실 상환 중인 소상공인을 지원합니다.','희망리턴패키지(재기 컨설팅·재창업 교육)와 함께 진행하면 좋습니다.']:['재창업 준비·초기 또는 채무조정 성실상환 소상공인 대상입니다.'],cap:'유형별 7,000만~2억원',rate:'기준금리 +0.4~1.6%p',term:'5년 (거치 2년)',how:'직접대출 (소진공)',amt:sAmt(.7),plus:[],docs:['폐업사실증명 또는 채무조정 확정서·성실상환 증빙'],ignoreBlock:v.overdue&&!v.tax&&!v.closed})}
+ {const ok=v.disaster||v.drop||(p.drop!=null&&p.drop>=.1);
+ sem({k:'s-emer',name:'소상공인 긴급경영안정자금',r:ok?'fit':'no',why:ok?[v.disaster?'재해 피해 소상공인은 연 2.0% 고정금리로 최대 1억원까지 지원합니다.':'일시적 경영애로 소상공인은 기준금리로 최대 7,000만원까지 지원합니다.']:['재해 피해 또는 일시적 경영애로(매출 감소 등)가 있어야 합니다.'],cap:v.disaster?'재해 최대 1억원':'경영애로 최대 7,000만원',rate:v.disaster?'연 2.0% 고정':'기준금리',term:'5년 (거치 2년)',how:'대리대출 (일부 직접)',amt:Math.min(v.disaster?1:.7,v.need||9),plus:[],docs:['재해 피해 확인서 또는 매출 감소 증빙']})}
+ if(v.tops)sem({k:'s-tops',name:'상생성장촉진자금',r:'fit',why:['TOPS 1단계 이상 선정 기업까지 대상이 넓어졌고, 성장 단계별로 한도를 차등 적용합니다.'],cap:'성장 단계별 차등 (공고 확인)',rate:'공고 확인',term:'5년',how:'직접대출',amt:sAmt(1),plus:['tops'],docs:['TOPS 선정 확인서']});
+
+ /* --- 보증 --- */
+ const gOk=!v.pre&&!p.ind.excl;
+ const gu=(o)=>{o.docs=[...D.base,...D.guar,...(v.form==='corp'?D.corp:[]),...(o.docs||[])];if(!gOk&&o.r!=='no'){o.r='no';o.why=[v.pre?'사업자등록 후 신청할 수 있습니다.':'제외 업종입니다.',...o.why]}push(o)};
+ gu({k:'g-local',name:`${v.region} 지역신용보증재단 보증`,org:'지역신용보증재단',site:'koreg',r:(p.isSmall||p.isSoho)?'fit':'cond',
+  why:[(p.isSmall||p.isSoho)?'담보가 부족한 소상공인·소기업이 은행 대출을 받을 때 가장 먼저 찾는 보증입니다.':'중기업은 신용보증기금·기술보증기금이 주 창구입니다.',`소진공 대리대출과 ${v.region} 중소기업육성자금(이차보전)도 이 보증서로 진행하는 경우가 많습니다.`],
+  cap:'기업당 최대 8억원 (소상공인은 보통 수천만~1억원대)',rate:'보증료 연 1% 내외 + 은행 금리',term:'1년 단위 (분할상환 최대 5~7년)',how:'보증서 → 은행 대출',amt:Math.min(p.isSoho?1:3,v.need||9),plus:['sohoc','woman']});
+ const kiboFit=p.techCert||v.newtech;
+ gu({k:'g-kibo',name:'기술보증기금 기술보증',org:'기술보증기금 (기보)',site:'kibo',r:kiboFit&&p.isSme?'fit':p.isSme&&!p.isSoho?'cond':'no',
+  why:kiboFit?['특허·연구소·벤처 등 기술력을 평가해 보증하므로 매출이 적은 기술기업에 유리합니다.','기보 보증으로 벤처기업 확인(혁신성장형)까지 연결할 수 있습니다. 신보와 중복 이용은 원칙적으로 안 됩니다.']:['기술력(특허·연구소·R&D)이 있으면 유리합니다. 기술이 없으면 신용보증기금이 맞습니다.'],
+  cap:'기업당 최대 30억원 (기술우대 확대 가능)',rate:'보증료 연 0.5~3% (인증 보유 시 감면)',term:'1~5년',how:'보증서 → 은행 대출',amt:Math.min(5,v.need||9),plus:['patent','lab','venture','innobiz'],docs:['기술사업계획서','특허·인증서 사본']});
+ gu({k:'g-kodit',name:'신용보증기금 신용보증',org:'신용보증기금 (신보)',site:'kodit',r:p.isSme&&!p.isSoho?'fit':p.isSme?'cond':'no',
+  why:[p.isSoho?'소상공인은 지역신보가 먼저입니다. 성장 단계(소기업 이상)에서 신보로 옮겨 가세요.':'일반 중소기업의 운전·시설자금 대출을 보증합니다. 창업 7년 이내 기업은 창업 특화 보증을 우대합니다.','수출·고용 창출·혁신 기업 우대 프로그램이 많아 매출 성장 기업에 맞습니다.'],
+  cap:'기업당 최대 30억원 (프로그램별 확대)',rate:'보증료 연 0.5~3%',term:'1~5년',how:'보증서 → 은행 대출',amt:Math.min(5,v.need||9),plus:['innobiz','mainbiz','venture']});
+ /* --- 지자체 --- */
+ push({k:'local',name:`${v.region} 중소기업·소상공인 육성자금`,org:`${v.region} (시·도)`,site:'bizinfo',r:(!v.pre&&!p.ind.excl&&p.isSme)?'fit':'no',
+  why:['시·도가 은행 대출 이자를 1~3%p 보전해 주는 자금입니다. 중진공·소진공 자금과 함께 쓸 수 있는 경우가 많습니다.',`매년 1월 전후로 ${v.region} 공고가 나오고, 보통 ${v.region} 신용보증재단 보증과 묶어 신청합니다.`],
+  cap:'지자체별 (보통 운전 2억~5억원)',rate:'은행 금리 − 이자 보전 1~3%p',term:'2~5년',how:'이차보전 (은행 대출)',amt:Math.min(p.isSoho?.5:2,v.need||9),plus:['woman','disab','social'],docs:[...D.base,...D.guar]});
+ return L;
+}
+
+/* ---------- 함께 볼 지원사업 (보조금·바우처) ---------- */
+function grants(v,p){
+ const G=[];const a=p.age;
+ const add=(ok,t,d,site,extra)=>{if(ok)G.push({t,d,site,extra})};
+ add(v.pre,'예비창업패키지','사업자등록 전 예비창업자에게 사업화 자금(최대 1억원 내외)과 교육·멘토링을 주는 보조금입니다. 갚지 않는 돈입니다.','kstartup');
+ add(!v.pre&&a!=null&&a<3,'초기창업패키지','창업 3년 이내 기업에 사업화 자금(최대 1억원 내외)을 지원합니다. 정책자금(융자)과 함께 쓸 수 있습니다.','kstartup');
+ add(!v.pre&&a!=null&&a>=3&&a<7,'창업도약패키지','창업 3~7년 기업의 도약을 돕는 사업화 자금(최대 3억원 내외) 보조금입니다.','kstartup');
+ add(p.youth&&(v.pre||(a!=null&&a<3)),'청년창업사관학교','만 39세 이하 창업 3년 이내 대표에게 사업화 자금, 공간, 코칭을 지원합니다. 청년전용창업자금과 연계하기 좋습니다.','kstartup');
+ add(p.isSme&&(v.lab||v.rnddept||v.venture||v.innobiz||v.newtech),'중소기업 기술개발(R&D) 지원','디딤돌·전략형 등 중기부 R&D 과제로 개발비를 지원받습니다. 기업부설연구소나 연구개발전담부서가 있으면 신청이 수월합니다.','smtech');
+ add((n0(v.exp)>0||v.expplan)&&p.isSme,'수출바우처','해외 마케팅·인증·통번역·물류 비용을 바우처로 지원합니다. 2027년 예산이 3,137억원으로 두 배 넘게 늘었습니다.','voucher');
+ add(v.ind==='mfg'&&p.isSme,'스마트공장 구축 지원','제조기업의 스마트공장 구축비 일부를 정부가 부담합니다. 제조현장 스마트화자금(융자)과 함께 설계하세요.','smartf');
+ add(n0(v.hire)>0||p.emp>=5,'고용 지원금 (청년일자리도약장려금 등)','청년·중장년을 새로 채용하면 인건비 일부를 지원받습니다. 채용 전에 고용24에서 참여 신청을 해야 합니다.','work24');
+ add(p.isSoho&&(v.bizfail||v.restart||v.closed),'희망리턴패키지 (재기 지원)','폐업 예정·폐업 소상공인에게 사업정리 컨설팅, 점포 철거비(최대 600만원), 재창업 교육과 재기 사업화를 지원합니다.','sbiz24');
+ add(p.isSoho&&v.digital,'소상공인 스마트상점·디지털 전환','키오스크·서빙로봇·스마트오더 등 스마트기술 도입 비용을 지원합니다. 도입 후 혁신성장촉진자금 우대도 받을 수 있습니다.','sbiz24');
+ add(p.isSoho,'소상공인24 지원사업 통합 조회','경영개선·컨설팅·판로 지원 등 소상공인 지원사업을 한곳에서 찾고 신청합니다.','sbiz24');
+ add(v.ind==='agr','농림수산 정책자금','농업인·농업법인은 농협·수협과 농림수산업자신용보증기금을 통한 농림수산 정책자금이 주 창구입니다.','mafra');
+ add(true,'기업마당 맞춤 공고','업종·지역·업력으로 중앙부처와 지자체 지원사업 공고를 한 번에 찾을 수 있습니다. 관심 분야 알림을 설정해 두세요.','bizinfo');
+ return G;
+}
+
+/* ---------- 인증 로드맵 ---------- */
+const ROAD=[
+ {k:'sme',t:'중소기업확인서',q:'무료, 온라인 발급 (1~2주)',e:'중진공 정책자금, 공공구매, 대부분의 지원사업 신청에 기본으로 필요합니다.',site:'sminfo',when:p=>p.isSme&&!p.isSoho},
+ {k:'sohoc',t:'소상공인확인서',q:'무료, 소상공인24에서 즉시~수일',e:'소진공 정책자금과 소상공인 지원사업 신청에 필요합니다.',site:'sbiz24',when:p=>p.isSoho},
+ {k:'venture',t:'벤처기업 확인',q:'투자형·연구개발형·혁신성장형(기보 보증 연계)·예비벤처',e:'정책자금 평가 우대, 창업벤처 법인세·소득세 감면, 기보 보증 우대, 공공구매 가점을 받습니다.',site:'venture',when:p=>!p.ind.excl},
+ {k:'lab',t:'기업부설연구소 / 연구개발전담부서',q:'연구전담요원 요건: 소기업 연구소 3명(창업 3년 이내·벤처 2명), 전담부서 1명 이상',e:'R&D 비용 세액공제(중소기업 25%), 연구전담요원 인건비 공제, 개발기술사업화자금·R&D 과제 신청 요건이 됩니다.',site:'koita',when:p=>['mfg','ict','pro','env','egy'].includes(p.ind.k)},
+ {k:'innobiz',t:'이노비즈 (기술혁신형 중소기업)',q:'업력 3년 이상, 기술혁신 수준 평가 통과',e:'정책자금 한도·금리 우대, 기보·신보 보증료 감면, R&D 과제 가점을 받습니다.',site:'innobiz',when:p=>p.age!=null&&p.age>=2&&p.isSme},
+ {k:'mainbiz',t:'메인비즈 (경영혁신형 중소기업)',q:'업력 3년 이상, 경영혁신 수준 평가 통과',e:'서비스·유통업도 받을 수 있는 혁신 인증으로 정책자금 평가와 보증 우대, 공공구매 가점을 받습니다.',site:'mainbiz',when:p=>p.age!=null&&p.age>=2&&p.isSme},
+ {k:'patent',t:'특허 출원·등록',q:'출원만으로도 기술성 평가에 반영',e:'개발기술사업화자금 요건, 기보 기술평가와 벤처 확인(연구개발형) 근거가 됩니다.',site:'kibo',when:p=>p.isSme||p.isSoho},
+ {k:'iso',t:'ISO 경영시스템 인증 (9001·14001·45001)',q:'준비 3~6개월 (헬라그룹 ISO 컨설팅 지원)',e:'품질·환경·안전 관리 수준을 객관적으로 증명합니다. 공공조달·대기업 협력사 등록과 일부 지원사업 평가에서 가점이 되고, Net-Zero·스마트화 자금의 사업계획 신뢰도를 높입니다.',site:'bizinfo',when:p=>['mfg','con','trn','env','egy','whl'].includes(p.ind.k)&&!p.isSoho},
+ {k:'safe',t:'산재예방 우수 사업장 · 안전보건관리체계',q:'헬라그룹 안전·중대재해 대응 컨설팅 지원',e:'중진공 기업당 한도 예외(최대 한도) 우대 대상에 산재예방 우수 사업장이 들어 있습니다. 중대재해처벌법 대응까지 함께 준비됩니다.',site:'kosmes',when:p=>['mfg','con','trn','min'].includes(p.ind.k)&&p.emp>=5},
+ {k:'woman',t:'여성기업 확인',q:'대표자가 여성인 기업, 무료 발급',e:'중진공 최대 한도 우대 대상이고, 공공구매 의무구매·지자체 이자보전 우대를 받습니다.',site:'wbiz',when:(p,v)=>v.woman},
+ {k:'disab',t:'장애인기업 확인',q:'대표자가 장애인인 기업, 무료 발급',e:'중진공 최대 한도 우대 대상이고, 공공구매 우선구매·지자체 우대를 받습니다.',site:'debc',when:(p,v)=>v.disab}
+];
+
+/* ---------- 렌더 ---------- */
+const site=k=>SITES[k]||SITES.bizinfo;
+const link=(k,label)=>{const s=site(k);return `<a class="btn p" href="${s[1]}" target="_blank" rel="noopener">${esc(label||s[0])} 바로가기</a><small>문의 ${esc(s[2])} · ${esc(s[1].replace('https://',''))}</small>`};
+const BL={fit:'신청 적합',cond:'조건 확인',no:'해당 없음'};
+const certName=k=>(CERTS.find(c=>c[0]===k)||[,k])[1];
+
+let last={};
+function render(){
+ const v=get();const p=profile(v);const F=flags(v,p);const L=funds(v,p);const G=grants(v,p);
+ const fit=L.filter(x=>x.r==='fit'),cond=L.filter(x=>x.r==='cond'),no=L.filter(x=>x.r==='no');
+ const loans=[...fit,...cond].filter(x=>!x.k.startsWith('g-')&&x.k!=='local');
+ const sortScore=x=>(x.r==='fit'?100:50)+(x.amt||0)*(x.site==='semas'?3:1)+(v.when==='now'&&/emer|dis/.test(x.k)?80:0)+(v.hiloan&&x.k==='s-refi'?60:0);
+ loans.sort((a,b)=>sortScore(b)-sortScore(a));
+ const guar=[...fit,...cond].filter(x=>x.k.startsWith('g-')||x.k==='local');
+ const top=loans.filter(x=>x.r==='fit').slice(0,3);
+ const range=top.length?Math.max(...top.map(x=>x.amt||0)):0;
+ const bad=F.filter(f=>f.lv==='bad').length,warn=F.filter(f=>f.lv==='warn').length;
+ last={v,p,F,loans,guar,G,top,range};
+ const name=v.co||'진단 기업';
+ const ageTxt=v.pre?'예비창업':p.age==null?'개업일 입력':p.age<1?`${Math.round(p.age*12)}개월`:`${p.age.toFixed(1)}년`;
+ const headline=bad?`신청 전에 해결할 결격 사유가 ${bad}건 있습니다`:loans.filter(x=>x.r==='fit').length?`${name}은(는) ${loans.filter(x=>x.r==='fit').length}개 정책자금에 신청할 수 있습니다`:'입력을 더 채우면 맞는 자금을 찾아 드립니다';
+ const first=top[0];
+ const holds=CERTS.filter(c=>v[c[0]]).map(c=>c[1]);
+ $('s1').textContent=[p.ind.n.split(' ')[0],v.region].join(' · ');
+ $('s2').textContent=v.sales1!=null?`매출 ${fmt(v.sales1)} · ${p.emp}명`:'';
+ $('s3').textContent=holds.length?holds.length+'개 보유':'';
+ $('s4').textContent=SITS.filter(s=>v[s[0]]).length?SITS.filter(s=>v[s[0]]).length+'개 선택':'';
+ $('s5').textContent=(v.tax||v.overdue||v.closed||v.rehab)?'확인 필요':'';
+ $('s6').textContent=v.need?fmt(v.need):'';
+ $('indh').textContent=p.ind.h||`중소기업 상한 ${p.ind.mid.toLocaleString()}억원 · 소기업 ${p.ind.small}억원 · 소상공인 상시근로자 ${p.ind.soho}명 미만`;
+
+ const fundCard=x=>`<article class="fund">
+ <div class="fh"><h3><span class="org">${esc(x.org)}</span>${esc(x.name)}</h3><span class="badge ${x.r}">${BL[x.r]}</span></div>
+ <ul class="why">${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+ <div class="terms">
+ <div class="est"><span>예상 신청 가능액 (추정)</span><b>${fmt(x.amt)}</b></div>
+ <div><span>한도</span><b>${esc(x.cap)}</b></div>
+ <div><span>금리</span><b>${esc(x.rate)}</b></div>
+ <div><span>기간</span><b>${esc(x.term)}</b></div>
+ <div><span>방식</span><b>${esc(x.how)}</b></div>
+ </div>
+ ${x.plus&&x.plus.length?`<div><span class="lab">평가에 도움이 되는 인증 </span>${x.plus.map(k=>`<span class="tag ${v[k]?'have':''}">${v[k]?'보유 ':''}${esc(certName(k)==='woman'?'여성기업':certName(k)==='disab'?'장애인기업':certName(k)==='social'?'사회적경제기업':certName(k))}</span>`).join('')}</div>`:''}
+ <details class="docs"><summary>제출서류 ${[...new Set(x.docs)].length}종 보기</summary><ul>${[...new Set(x.docs)].map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>
+ <div class="fl">${link(x.site)}</div>
+ </article>`;
+
+ const roadItems=ROAD.filter(r=>r.when(p,v));
+ const docsAll=(()=>{
+  const groups=[['공통 (홈택스·정부24에서 발급)',[...D.base,...(v.form==='corp'?D.corp:[]),...D.fs,...D.emp,...D.lease]]];
+  const ex=new Set(groups[0][1]);const add=[];
+  top.concat(loans.filter(x=>x.r==='fit').slice(3,6)).forEach(x=>x.docs.forEach(d=>{if(!ex.has(d)){ex.add(d);add.push([d,x.name])}}));
+  return {groups,add};
+ })();
+ const store=loadChecks();
+ const docRow=(d,sub)=>{const id='d'+hash(d);return `<label><input type="checkbox" data-doc="${id}" ${store[id]?'checked':''}><span>${esc(d)}${sub?`<small>${esc(sub)}</small>`:''}</span></label>`};
+
+ $('res').innerHTML=`
+ <section class="card hero">
+ <span class="lab">${esc(name)} · ${esc(p.ind.n)} · ${esc(v.region)}</span>
+ <h2>${esc(headline)}</h2>
+ ${first?`<p style="margin-top:8px">가장 먼저 검토할 자금은 <b>${esc(first.name)}</b>(${esc(first.org.split(' (')[0])})이고, 예상 신청 가능액은 <b>${fmt(first.amt)}</b> 안팎입니다.</p>`:''}
+ <div class="kpis">
+ <div class="kpi a"><span>기업 규모</span><b>${esc(p.size)}</b></div>
+ <div class="kpi"><span>업력</span><b>${esc(ageTxt)}</b></div>
+ <div class="kpi"><span>상시근로자</span><b>${p.emp}명</b></div>
+ <div class="kpi"><span>신청 적합 자금</span><b>${loans.filter(x=>x.r==='fit').length}개</b></div>
+ <div class="kpi a"><span>단일 자금 최대 (추정)</span><b>${fmt(range)}</b></div>
+ <div class="kpi"><span>확인할 사항</span><b>${bad?bad+'건 결격':warn?warn+'건 주의':'없음'}</b></div>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>신청 전 확인 사항</h2>
+ <p class="lead">정책자금은 '받을 수 없는 이유'부터 지우는 것이 순서입니다.</p>
+ <div class="flags">${F.map(f=>`<div class="flag ${f.lv}"><i>${f.lv==='bad'?'결격':f.lv==='warn'?'주의':'양호'}</i><p><b>${esc(f.t)}</b>${esc(f.d)}</p></div>`).join('')}</div>
+ </section>
+
+ <section class="card">
+ <h2>추천 정책자금 (융자)</h2>
+ <p class="lead">적합도와 필요 시기·금액 순으로 정렬했습니다. 예상 신청 가능액은 한도, 남은 기업당 한도, 매출 대비 운전자금(약 1/4), 필요 금액을 함께 반영한 실무 추정치입니다.</p>
+ ${loans.length?loans.map(fundCard).join(''):'<p class="empty">입력한 조건에 맞는 융자 자금이 아직 없습니다. 결격 사유를 해소하거나 아래 보증·지원사업을 먼저 검토하세요.</p>'}
+ </section>
+
+ <section class="card">
+ <h2>보증·지자체 자금</h2>
+ <p class="lead">담보가 부족하면 보증서로 은행 대출을 받습니다. 중진공 직접대출은 보증서가 필요 없지만, 소진공 대리대출과 지자체 이차보전은 보증서와 함께 진행하는 경우가 많습니다.</p>
+ ${guar.length?guar.map(fundCard).join(''):'<p class="empty">현재 조건으로는 보증 연계가 어렵습니다.</p>'}
+ </section>
+
+ <section class="card">
+ <h2>함께 받을 수 있는 지원사업</h2>
+ <p class="lead">갚지 않는 보조금·바우처입니다. 융자와 함께 설계하면 자부담이 줄어듭니다.</p>
+ <div class="grid2">${G.map(g=>`<div class="mini"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="fl">${link(g.site)}</div></div>`).join('')}</div>
+ </section>
+
+ <section class="card">
+ <h2>갖추면 유리한 인증</h2>
+ <p class="lead">인증은 정책자금의 한도·금리·평가 점수를 바꿉니다. 보유한 것은 초록색, 준비하면 좋은 것은 순서대로 보여 드립니다.</p>
+ <div class="road">${roadItems.map(r=>`<div class="rd"><div class="st ${v[r.k]?'have':''}">${v[r.k]?'보유':'준비'}</div><div><h3>${esc(r.t)}</h3><p class="eff">${esc(r.e)}</p><p>${esc(r.q)} · <a href="${site(r.site)[1]}" target="_blank" rel="noopener">${esc(site(r.site)[0])}</a></p></div></div>`).join('')}</div>
+ </section>
+
+ <section class="card">
+ <h2>신청 순서</h2>
+ <ol class="steps">
+ <li><b>결격 사유 정리</b><span>체납·연체를 먼저 해소하고 납세증명서가 '체납 없음'으로 나오는지 확인합니다.</span></li>
+ <li><b>확인서 발급</b><span>${p.isSoho?'소상공인24에서 소상공인확인서':'중소기업현황정보시스템에서 중소기업확인서'}를 발급합니다(무료).</span></li>
+ <li><b>서류 준비</b><span>홈택스(사업자등록증명·부가세 과세표준증명·표준재무제표증명·납세증명)와 정부24(지방세 납세증명), 4대보험 가입자명부를 준비합니다.</span></li>
+ <li><b>온라인 신청</b><span>${first?esc(site(first.site)[0])+'('+esc(site(first.site)[1].replace('https://',''))+')':'각 기관 누리집'}에서 신청합니다. 중진공은 사전 기업진단과 정책우선도 평가를 거칩니다.</span></li>
+ <li><b>기업평가·현장실사</b><span>사업계획, 기술성, 재무 상태, 상환능력을 평가합니다. 사업계획서의 자금 사용 계획과 매출 근거가 핵심입니다.</span></li>
+ <li><b>융자 결정·대출 실행</b><span>직접대출은 기관이, 대리대출은 은행이 실행합니다. 운전자금은 목적 외 사용 시 회수되니 증빙을 남깁니다.</span></li>
+ </ol>
+ <p class="note">${v.when==='y'?'2027년 상반기 자금이 필요하면 12월 말~1월 초 공고 직후 바로 신청할 수 있게 지금 서류를 준비하세요. 인기 자금은 연초에 예산이 빨리 소진됩니다.':v.when==='now'?'긴급 자금은 피해 발생 후 6개월 안에 신청해야 합니다. 서류부터 바로 발급하세요.':'정책자금은 분기·월별로 접수 일정이 다릅니다. 기업마당 알림으로 공고를 챙기세요.'}</p>
+ </section>
+
+ <section class="card">
+ <h2>제출서류 체크리스트</h2>
+ <p class="lead">추천 자금 기준으로 모았습니다. 체크한 항목은 이 브라우저에 기억됩니다.</p>
+ <div class="cl" id="cl">
+ ${docsAll.groups.map(([gname,list])=>`<div class="grp">${esc(gname)}</div>${list.map(d=>docRow(d)).join('')}`).join('')}
+ ${docsAll.add.length?`<div class="grp">자금별 추가 서류</div>${docsAll.add.map(([d,n])=>docRow(d,n)).join('')}`:''}
+ ${holds.length?`<div class="grp">보유 인증 증빙</div>${holds.map(h=>docRow(h+' 사본')).join('')}`:''}
+ </div>
+ </section>
+
+ ${no.length?`<section class="card"><h2>이번에는 해당되지 않는 자금</h2><p class="lead">조건이 바뀌면 다시 진단해 보세요.</p><div class="nolist">${no.map(x=>`<div><b>${esc(x.name)}</b><span>${esc(x.why[0])}</span></div>`).join('')}</div></section>`:''}
+
+ <section class="card cta noprint">
+ <h2>헬라그룹과 함께 준비하세요</h2>
+ <p>헬라그룹 기업 교육·컨설팅 사업부는 경영진단, 사업계획서와 자금 사용 계획 정리, ISO·안전보건 인증 준비, 연구소·벤처 인증 로드맵까지 기업이 직접 신청할 수 있도록 곁에서 돕습니다.</p>
+ <div class="fl" style="margin-top:14px"><button type="button" class="btn p" id="b-ask2">진단 결과 받기·상담 신청</button><button type="button" class="btn" id="b-copy2">진단서 텍스트 복사</button></div>
+ </section>
+
+ <section class="card">
+ <div class="law">
+ <p><b>진단 결과 안내</b> 이 진단은 2026년 공고와 입력한 정보를 바탕으로 한 사전 검토이며, 실제 지원 여부와 금액은 각 기관의 심사로 정해집니다. 금리는 분기마다 바뀌는 정책자금 기준금리에 따라 달라집니다.</p>
+ <p><b>제3자 부당개입 주의</b> 정책자금은 기업이 직접 신청합니다. 대출 알선을 대가로 성공보수를 요구하거나 서류를 대신 꾸미는 행위는 금지되어 있으며, 적발되면 지원 취소와 신청 제한을 받을 수 있습니다.</p>
+ <p><b>출처</b> <a href="https://www.kosmes.or.kr" target="_blank" rel="noopener">중진공 2026년 중소기업 정책자금 융자계획</a> · <a href="https://ols.semas.or.kr" target="_blank" rel="noopener">소진공 2026년 소상공인 정책자금 공고</a> · <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a> · 중소기업기본법 시행령 별표1·3</p>
+ </div>
+ </section>`;
+ $('b-ask2').onclick=openAsk;$('b-copy2').onclick=()=>copy(reportText());
+ $('cl').addEventListener('change',e=>{const id=e.target.dataset.doc;if(!id)return;const s=loadChecks();s[id]=e.target.checked;try{localStorage.setItem('pf-docs',JSON.stringify(s))}catch(_){}});
+ try{localStorage.setItem('pf-cur',JSON.stringify(v))}catch(_){}
+}
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+const loadChecks=()=>{try{return JSON.parse(localStorage.getItem('pf-docs')||'{}')}catch(_){return {}}};
+
+/* ---------- 진단서 텍스트 ---------- */
+function reportText(){
+ const {v,p,F,loans,guar,G}=last;const d=new Date();
+ const L=[];
+ L.push(`[헬라그룹 정책자금 진단서] ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`);
+ L.push(`기업: ${v.co||'-'} (${v.form==='corp'?'법인':'개인'}) · ${p.ind.n} · ${v.region}${v.item?' · '+v.item:''}`);
+ L.push(`규모: ${p.size} · 업력 ${v.pre?'예비창업':p.age==null?'-':p.age.toFixed(1)+'년'} · 상시근로자 ${p.emp}명 · 최근 매출 ${fmt(v.sales1)} · 수출 ${n0(v.exp)}만 달러`);
+ const holds=CERTS.filter(c=>v[c[0]]).map(c=>c[1]);
+ L.push(`보유 인증: ${holds.join(', ')||'없음'}`);
+ L.push(`필요 자금: ${v.need?fmt(v.need):'-'} (${$('use').selectedOptions[0].text}) · 시기 ${$('when').selectedOptions[0].text}`);
+ L.push('');L.push('■ 확인 사항');F.forEach(f=>L.push(`- [${f.lv==='bad'?'결격':f.lv==='warn'?'주의':'양호'}] ${f.t}: ${f.d}`));
+ L.push('');L.push('■ 추천 정책자금');loans.forEach((x,i)=>L.push(`${i+1}. ${x.name} (${x.org}) [${BL[x.r]}]\n   예상 ${fmt(x.amt)} · 한도 ${x.cap} · 금리 ${x.rate} · ${x.term} · ${x.how}\n   신청: ${site(x.site)[1]} (${site(x.site)[2]})`));
+ L.push('');L.push('■ 보증·지자체');guar.forEach(x=>L.push(`- ${x.name}: ${x.cap} · ${site(x.site)[1]}`));
+ L.push('');L.push('■ 함께 볼 지원사업');G.forEach(g=>L.push(`- ${g.t}: ${site(g.site)[1]}`));
+ if(v.memo){L.push('');L.push('■ 상담 메모');L.push(v.memo)}
+ L.push('');L.push('※ 2026년 공고 기준 사전 진단이며 실제 지원 여부·금액은 기관 심사로 정해집니다.');
+ L.push('주식회사 헬라그룹 기업 교육·컨설팅 사업부 · 010-7118-9975 · helagroupcio@gmail.com');
+ return L.join('\n');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했습니다')}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?'복사했습니다':'복사가 막혀 있습니다. 진단서 내용을 직접 선택해 복사해 주세요.')}}
+
+function openAsk(){
+ const t=reportText();const v=last.v;
+ const sub=encodeURIComponent(`[정책자금 진단 상담] ${v.co||'기업'}`);
+ $('dt').textContent='진단 결과 받기·상담 신청';
+ $('dbody').innerHTML=`<p>진단서를 복사한 뒤 <b>온라인 신청서</b>의 '현재 상황·문의 내용' 칸에 붙여 넣어 제출하면 헬라그룹 접수함에 자동으로 접수됩니다. 기업 교육·컨설팅 사업부가 확인 후 연락드려 정책자금 신청 준비를 함께 진행합니다.</p>
+ <pre id="rep">${esc(t)}</pre>
+ <div class="fl"><button type="button" class="btn p" id="dc" style="background:var(--deep);color:#F3E9DC;border-color:var(--deep)">1. 진단서 복사</button><a class="btn p" href="https://poised-gauge-046.notion.site/43ac69e3862381e8bc06ef7ddcca640a" target="_blank" rel="noopener">2. 온라인 신청서 작성 (자동 접수)</a><a class="btn" href="mailto:helagroupcio@gmail.com?subject=${sub}&body=${encodeURIComponent(t)}">이메일 앱으로 보내기</a></div>
+ <p class="note">이메일: helagroupcio@gmail.com · 전화: 010-7118-9975 · 메일 앱이 열리지 않으면 복사한 내용을 위 주소로 보내 주세요.</p>`;
+ $('dc').onclick=()=>copy(t);
+ $('dlg').showModal();
+}
+$('dx').onclick=()=>$('dlg').close();
+$('b-ask').onclick=openAsk;
+
+/* ---------- 저장된 기업 ---------- */
+const loadSaved=()=>{try{return JSON.parse(localStorage.getItem('pf-saved')||'[]')}catch(_){return []}};
+$('b-save').onclick=()=>{
+ const list=loadSaved();
+ $('dt').textContent='저장한 기업';
+ $('dbody').innerHTML=`<p class="note">이 브라우저에만 저장됩니다. 상담한 기업을 저장해 두고 다시 불러올 수 있습니다.</p>
+ <div class="fl"><button type="button" class="btn p" id="sv-add" style="background:var(--deep);color:#F3E9DC;border-color:var(--deep)">지금 기업 저장 (${esc(get().co||'이름 없음')})</button></div>
+ <div class="sv" id="svl">${list.length?list.map((s,i)=>`<div><span>${esc(s.v.co||'이름 없음')} <small class="note">${esc(s.at)}</small></span><span class="fl"><button type="button" data-l="${i}">불러오기</button><button type="button" data-d="${i}">삭제</button></span></div>`).join(''):'<p class="note">저장한 기업이 없습니다.</p>'}</div>`;
+ $('sv-add').onclick=()=>{const l=loadSaved();const v=get();const d=new Date();const at=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;const i=l.findIndex(s=>s.v.co&&s.v.co===v.co);if(i>=0)l[i]={v,at};else l.unshift({v,at});try{localStorage.setItem('pf-saved',JSON.stringify(l.slice(0,50)));toast('저장했습니다')}catch(_){toast('이 브라우저에서는 저장할 수 없습니다')}$('dlg').close()};
+ $('svl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=loadSaved();if(b.dataset.l){set(l[+b.dataset.l].v);render();$('dlg').close();toast('불러왔습니다')}else if(b.dataset.d){l.splice(+b.dataset.d,1);try{localStorage.setItem('pf-saved',JSON.stringify(l))}catch(_){}b.closest('div').remove()}};
+ $('dlg').showModal();
+};
+
+/* ---------- 예시 기업 ---------- */
+const ymd=(y)=>{const d=new Date(today);d.setFullYear(d.getFullYear()-y);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const SAMPLES={
+ cafe:{co:'쉼표커피 (예시)',form:'ind',est:ymd(4),ind:'food',item:'카페·디저트',region:'경기',age:36,sales1:2.4,sales0:2.6,empR:2,empC:0,empP:3,ncb:780,cap:'none',debt:null,digital:true,need:.7,use:'work',when:'q',sohoc:true,memo:'키오스크 도입과 원두 대량 구매 자금 필요.'},
+ mfg:{co:'동행정밀 (예시)',form:'corp',est:ymd(9),ind:'mfg',item:'자동차 브레이크 부품 정밀가공',region:'경남',popdec:false,age:52,sales1:68,sales0:61,avg3:62,op1:3.1,empR:24,empC:4,empP:2,hire:3,exp:0,debt:185,ncb:870,cap:'none',iso:true,patent:true,rnddept:true,sme:true,smartplan:true,expplan:true,need:12,use:'both',when:'y',memo:'2027년 상반기 CNC 자동화 라인 증설(약 10억), 원자재 선구매 운전자금 2억.'},
+ tech:{co:'헬로로직 (예시)',form:'corp',est:ymd(1.5),ind:'ict',item:'AI 기반 안전관리 SaaS',region:'서울',age:33,sales1:1.8,sales0:.4,empR:6,empC:1,venture:true,lab:true,patent:true,newtech:true,ncb:910,need:3,use:'work',when:'y',memo:'시드 투자 유치 전 개발 인력 채용 자금. TIPS 연계 검토.'},
+ exp:{co:'한빛코스메틱 (예시)',form:'corp',est:ymd(12),ind:'mfg',item:'기초 화장품 OEM·자사 브랜드',region:'충북',popdec:false,age:47,sales1:240,sales0:205,avg3:210,op1:14,empR:85,empC:10,exp:420,debt:140,ncb:900,innobiz:true,mainbiz:true,lab:true,iso:true,sme:true,expplan:true,netzero:true,need:30,use:'both',when:'y',memo:'동남아 수출 확대에 따른 생산설비 증설과 태양광·고효율 설비 도입.'},
+ crisis:{co:'바다식당 (예시)',form:'ind',est:ymd(6),ind:'food',item:'한식 음식점',region:'부산',age:58,sales1:3.1,sales0:4.2,empR:2,empC:1,empP:2,ncb:640,hiloan:true,drop:true,need:.8,use:'work',when:'now',memo:'상권 침체로 매출 26% 감소. 카드론 고금리 대출 대환 희망.'}
+};
+$('sample').onchange=e=>{const s=SAMPLES[e.target.value];if(s){set(s);render();toast('예시 기업을 불러왔습니다')}e.target.value=''};
+$('b-new').onclick=()=>{set({});render();window.scrollTo({top:0});toast('새 진단을 시작합니다')};
+
+/* ---------- 탭·입력 ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('wrap').dataset.v=b.dataset.v;window.scrollTo({top:0})});
+let tm;$('f').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,120)});
+$('f').addEventListener('change',()=>{clearTimeout(tm);render()});
+$('pre').addEventListener('change',()=>{$('est').disabled=$('pre').checked});
+
+/* ---------- 시작 ---------- */
+let init=null;try{init=JSON.parse(localStorage.getItem('pf-cur')||'null')}catch(_){}
+set(init&&Object.keys(init).length?init:SAMPLES.mfg);
+window.claude?.hot?.ready?window.claude.hot.ready(d=>{if(d&&d.v)set(d.v);render()}):render();
+window.claude?.hot?.snapshot?.(()=>({v:get()}));
+addEventListener('claude:export',e=>e.detail.setRows('#res .fund',(last.loans||[]).concat(last.guar||[]).map(x=>({자금:x.name,기관:x.org,적합도:BL[x.r],예상액:fmt(x.amt),한도:x.cap,금리:x.rate,기간:x.term,방식:x.how,신청처:site(x.site)[1]}))));
+}
+</script>
+</body>
+</html>
