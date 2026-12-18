@@ -933,6 +933,10 @@ $('lb-x').onclick=lbClose;$('lb').addEventListener('click',e=>{if(e.target.id===
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)lbClose()});
 daily();route();
 fetch('posts.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))POSTS=d.filter(p=>p&&p.id&&p.title&&CAT.some(c=>c[1]===p.cat)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}).catch(()=>{}).finally(()=>{loaded=true;daily();if(/^#(board|word|post-)/.test(location.hash))route();});
+// 다른 페이지에서 #member 등으로 들어올 때 이미지·글이 늦게 그려져 위치가 밀리는 것을 바로잡습니다
+(function(){const t0=Date.now();let moved=false;['wheel','touchmove','keydown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
+function fix(){if(moved||Date.now()-t0>6000||cur!=='home')return;const h=decodeURIComponent(location.hash.slice(1));const t=h&&document.getElementById(h);if(t&&V.home.contains(t))t.scrollIntoView();}
+[300,900,1800,3000].forEach(ms=>setTimeout(fix,ms));addEventListener('load',fix);if(document.fonts)document.fonts.ready.then(fix);})();
 }
 
 {
