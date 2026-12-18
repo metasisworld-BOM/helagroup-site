@@ -85,6 +85,10 @@ img,svg{max-width:100%}
 .about h2{font-size:clamp(30px,3.6vw,44px)}
 .about .body p+p{margin-top:16px}
 .about .body p{font-size:17px}
+.hsteps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:none}
+.hsteps li{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;padding:14px 16px}
+.hsteps li::before{content:none!important;display:none!important}.hsteps b{display:block;font-size:16px}.hsteps span{display:block;font-size:14px;color:var(--soft);line-height:1.55}
+@media(max-width:640px){.hsteps{grid-template-columns:1fr}}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
 .vals div{padding:18px 16px 4px 0}
 .vals div+div{padding-left:16px;border-left:1px solid var(--line)}
@@ -92,6 +96,9 @@ img,svg{max-width:100%}
 .vals .en{color:var(--gold);font-size:18px}
 .vals p{font-size:15px;color:var(--soft);margin-top:6px}
 /* areas */
+.area.feat{grid-column:1/-1;border:2px solid var(--gold)}
+.area.feat2{grid-column:1/-1}
+.area.feat ul,.area.feat2 ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:32px}
 .areas{background:light-dark(#F4EBDF,#140E0A)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .area{background:var(--tint);border:1px solid color-mix(in srgb,var(--tan) 45%,transparent);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
@@ -401,17 +408,23 @@ form{grid-template-columns:minmax(0,1fr)}
 <div class="wrap about">
 <div>
 <span class="lbl">About HELAGROUP</span>
-<h2>행복한 에너지를 연구하고,<br>삶의 곁에서 함께 걷습니다</h2>
+<h2>기업과 가정의 중요한 결정,<br>전문가가 진단부터 함께합니다</h2>
 <div class="vals">
-<div><b>배움</b><span class="en">Learning</span><p>말씀과 금융, 안전과 AI까지 삶을 바꾸는 지식을 쉽게 전합니다.</p></div>
-<div><b>쉼</b><span class="en">Rest</span><p>지친 마음과 일상에 참된 쉼과 회복의 자리를 만듭니다.</p></div>
-<div><b>동행</b><span class="en">Journey</span><p>한 번의 강의가 아닌, 끝까지 곁에 머무는 동반자가 됩니다.</p></div>
+<div><b>전문성</b><span class="en">Expertise</span><p>경영학(MIS) 박사 대표 컨설턴트가 법령·인증·금융 기준을 근거로 진단합니다.</p></div>
+<div><b>실행</b><span class="en">Execution</span><p>보고서에서 끝내지 않고 매뉴얼·교육·신청 준비까지 실행을 돕습니다.</p></div>
+<div><b>동행</b><span class="en">Journey</span><p>한 번의 상담이 아니라 사후 점검과 다음 결정까지 곁에 머뭅니다.</p></div>
 </div>
 </div>
 <div class="body">
-<p>주식회사 헬라그룹(HELAGROUP · Happy Energy Labs)은 사람과 가정, 기업이 건강한 에너지로 살아가도록 돕는 교육·콘텐츠·컨설팅 기업입니다.</p>
-<p>우리의 대표 브랜드 <b>쉼과동행(Rest &amp; Journey)</b>은 “배움과 쉼, 더 나은 삶으로의 동행”이라는 약속을 담고 있습니다. 말씀 안에서 마음의 쉼을 얻고, 올바른 금융 지식으로 삶의 기반을 세우며, 안전하고 지혜로운 일터와 생활을 만들어 가는 길을 함께 걷습니다.</p>
-<p>이를 위해 헬라그룹은 신앙 콘텐츠를 다루는 <b>말씀과쉼연구소</b>, 금융 교육과 상담의 <b>금융동행연구소</b>, 기업을 위한 <b>기업 교육·컨설팅 사업부</b>, 그리고 생활 커머스 <b>ONENU</b>의 네 사업영역을 운영합니다.</p>
+<p>주식회사 헬라그룹(HELAGROUP · Happy Energy Labs)은 <b>기업 교육·컨설팅</b>과 <b>금융컨설팅</b>을 중심으로, 기업과 개인이 더 안전하고 건강하게 성장하도록 돕는 전문 컨설팅 기업입니다.</p>
+<p>중대재해 대응과 안전보건관리체계, ISO 인증, AI 안전과 사내 AI 정책, 정부 정책자금, 임직원 교육을 기업의 상황에 맞게 하나의 체계로 묶어 진단하고 실행합니다. 개인과 가정에는 현금흐름·노후·보장·상속까지 이어지는 중립적인 재무 진단과 금융지능(FQ) 교육을 제공합니다.</p>
+<p>대표 나윤서 박사는 경영학(MIS) 박사로, 경기대학교 겸임교수와 서강대·경기대·한양여대·강남대·협성대 등에서 강의했고, 매경 신지식인 프로젝트 팀장, 현대산업개발 ISP 수립 컨설팅 등을 수행했습니다. 저서로 「왕초보를 위한 블록체인의 모든 것」이 있습니다.</p>
+<ol class="hsteps">
+<li><b>01 진단</b><span>무료 진단 도구와 인터뷰로 현재 상태와 우선순위를 확인합니다</span></li>
+<li><b>02 설계</b><span>법령·인증 기준과 재무 데이터를 근거로 실행 계획을 세웁니다</span></li>
+<li><b>03 실행·교육</b><span>매뉴얼·문서·신청 준비와 맞춤 교육으로 현장에 정착시킵니다</span></li>
+<li><b>04 사후관리</b><span>반기 점검과 정보 알림으로 다음 결정까지 함께합니다</span></li>
+</ol>
 </div>
 </div>
 </section>
@@ -420,43 +433,16 @@ form{grid-template-columns:minmax(0,1fr)}
 <div class="wrap">
 <div class="head">
 <div><span class="lbl">Business Areas</span><h2>네 갈래의 길, 하나의 동행</h2></div>
-<p>마음과 신앙, 삶의 재정, 일터의 안전과 성장, 그리고 매일의 생활까지. 헬라그룹의 네 사업영역은 서로 이어져 한 사람의 온전한 삶을 함께 돌봅니다.</p>
+<p>기업 교육·컨설팅과 금융컨설팅을 중심으로, 생활과 마음까지 이어지는 네 사업영역입니다. 일터의 안전과 성장, 삶의 재정, 매일의 생활, 그리고 마음의 쉼을 하나의 동행으로 돕습니다.</p>
 </div>
 <div class="grid">
 
-<article class="area" style="--tint:var(--t1)">
-<div class="top">
-<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 16q0-6 6-6h40v52H18q-6 0-6 6z" fill="#A0643A"/><path d="M12 68q0-6 6-6h40v8H18q-6 0-6-2z" fill="#F3E2CC" stroke="#A0643A" stroke-width="3"/><path d="M33 20v22M26 27h14" stroke="#F7ECDD" stroke-width="4" stroke-linecap="round"/><path d="M58 72V58q0-10 8-14q6 6-2 14q8-6 12-2q-4 10-14 6" fill="#6FA64A"/></svg>
-<div><h3>말씀과쉼연구소</h3><span class="en">Faith · Worship · Ministry · Contents</span></div>
-</div>
-<p>말씀 안에서 참된 쉼을 누리고, 그 쉼을 예배와 사역, 일상의 콘텐츠로 나누는 신앙 콘텐츠 연구소입니다.</p>
-<ul>
-<li><b>말씀과쉼TV</b><span>말씀 묵상과 예배, 쉼을 주제로 한 영상 콘텐츠 채널<a class="go yt" href="https://www.youtube.com/@wordnresttv" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
-<li><b>부의청지기</b><span>성경적 재정관으로 맡겨진 부를 지혜롭게 다스리는 청지기 교육<a class="go yt" href="https://www.youtube.com/@BOMLifeFinance" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
-<li><b>예배·사역 콘텐츠</b><span>교회와 공동체를 위한 말씀·예배·사역 콘텐츠 기획과 강의<a class="go yt" href="https://www.youtube.com/@wordnresttv" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
-</ul>
-</article>
-
-<article class="area" style="--tint:var(--t2)">
-<div class="top">
-<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#B8961E" stroke-width="4"><ellipse cx="22" cy="44" rx="14" ry="6"/><path d="M8 44v12q0 6 14 6t14-6V44M8 50q0 6 14 6t14-6"/><ellipse cx="40" cy="20" rx="13" ry="6"/><path d="M27 20v12q0 6 13 6M27 26q0 6 13 6"/></g><g fill="#B8961E"><rect x="44" y="56" width="6" height="12" rx="1"/><rect x="54" y="48" width="6" height="20" rx="1"/><rect x="64" y="40" width="6" height="28" rx="1"/></g><path d="M44 46l10-8 8 4 12-12" fill="none" stroke="#B8961E" stroke-width="4" stroke-linecap="round"/><path d="M68 28h7v7" fill="none" stroke="#B8961E" stroke-width="4" stroke-linecap="round"/></svg>
-<div><h3>금융동행연구소</h3><span class="en">Finance · Education · Consulting</span></div>
-</div>
-<p>금융을 어렵게 느끼는 개인과 가정, 청소년과 직장인 곁에서 함께 걸으며, 금융지능(FQ)을 키우는 교육과 상담을 제공합니다.</p>
-<ul>
-<li><b>금융동행 FQ클래스</b><span>금융지능(FQ)을 단계별로 키우는 금융 교육 클래스<a class="go yt" href="https://www.youtube.com/@fqclass" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
-<li><b>금융교육</b><span>청소년·성인·직장인·기관 대상 맞춤형 금융 교육과 강의<a class="go" href="#programs-fin">맞춤형 금융교육 과정 보기</a><a class="go yt" href="https://www.youtube.com/@fqclass" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
-<li><b>금융동행</b><span>개인과 가정의 재무 상황에 맞춘 동행형 금융 상담·컨설팅<a class="go fc" href="fincheck/" data-sub>우리가족 재정검진 해 보기</a></span></li>
-<li><b>MMC</b><span>MDRT MASTER CLUB 상담 프로그램. 수입·지출·노후·보장을 건강검진처럼 점검하는 우리가족 재정검진을 함께 활용합니다</span></li>
-</ul>
-</article>
-
-<article class="area" style="--tint:var(--t3)">
+<article class="area feat" style="--tint:var(--t3)">
 <div class="top">
 <svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="12" width="52" height="38" rx="5" fill="none" stroke="#3E5F8F" stroke-width="4"/><text x="32" y="40" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="20" fill="#3E5F8F">AI</text><path d="M26 50v10M18 62h22" stroke="#3E5F8F" stroke-width="4" stroke-linecap="round"/><g transform="translate(60 56)"><circle r="9" fill="none" stroke="#3E5F8F" stroke-width="5" stroke-dasharray="4.7 2.4"/><circle r="10" fill="none" stroke="#3E5F8F" stroke-width="3"/><circle r="4" fill="#3E5F8F"/></g></svg>
 <div><h3>기업 교육·컨설팅 사업부</h3><span class="en">AI · ISO · Safety · Corporate Education</span></div>
 </div>
-<p>안전하고 지혜롭게 성장하는 일터를 위해 안전교육, ISO 인증, AI 안전과 기업교육을 하나로 연결하는 기업 교육·컨설팅 사업부입니다.</p>
+<p><b>헬라그룹의 핵심 사업입니다.</b> 경영학(MIS) 박사 대표 컨설턴트가 직접 진단하고 설계합니다. 중대재해 대응, ISO 인증, AI 안전, 정책자금, 임직원 교육까지 기업이 함께 풀어야 할 과제를 하나의 체계로 연결해 실행까지 돕습니다.</p>
 <ul>
 <li><b>안전교육</b><span>CEO 안전경영 브리핑과 안전보건관리체계 실무 워크숍</span></li>
 <li><b>중대재해 대응</b><span>5인 이상 기업을 위한 업종별 매뉴얼 제작, 경영책임자·임직원 교육, 반기 점검 컨설팅<a class="go pf" href="sapa/" data-sub>중대재해 대응 상담 신청</a></span></li>
@@ -466,6 +452,20 @@ form{grid-template-columns:minmax(0,1fr)}
 <li><b>정책자금 진단</b><span>소상공인·중소기업이 받을 수 있는 정부 정책자금을 찾고 신청 준비를 돕는 컨설팅<a class="go pf" href="policyfund/" data-sub>정책자금 진단 해 보기</a></span></li>
 </ul>
 <a class="btn p more" href="#programs">교육·컨설팅 프로그램 전체 보기</a>
+</article>
+
+<article class="area feat2" style="--tint:var(--t2)">
+<div class="top">
+<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#B8961E" stroke-width="4"><ellipse cx="22" cy="44" rx="14" ry="6"/><path d="M8 44v12q0 6 14 6t14-6V44M8 50q0 6 14 6t14-6"/><ellipse cx="40" cy="20" rx="13" ry="6"/><path d="M27 20v12q0 6 13 6M27 26q0 6 13 6"/></g><g fill="#B8961E"><rect x="44" y="56" width="6" height="12" rx="1"/><rect x="54" y="48" width="6" height="20" rx="1"/><rect x="64" y="40" width="6" height="28" rx="1"/></g><path d="M44 46l10-8 8 4 12-12" fill="none" stroke="#B8961E" stroke-width="4" stroke-linecap="round"/><path d="M68 28h7v7" fill="none" stroke="#B8961E" stroke-width="4" stroke-linecap="round"/></svg>
+<div><h3>금융동행연구소</h3><span class="en">Finance · Education · Consulting</span></div>
+</div>
+<p>개인·가정·기업의 재무를 진단하고, 노후·보장·상속까지 이어지는 금융 설계와 금융지능(FQ) 교육을 제공합니다. 특정 상품을 앞세우지 않는 중립적인 진단에서 출발합니다.</p>
+<ul>
+<li><b>금융동행 FQ클래스</b><span>금융지능(FQ)을 단계별로 키우는 금융 교육 클래스<a class="go yt" href="https://www.youtube.com/@fqclass" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
+<li><b>금융교육</b><span>청소년·성인·직장인·기관 대상 맞춤형 금융 교육과 강의<a class="go" href="#programs-fin">맞춤형 금융교육 과정 보기</a><a class="go yt" href="https://www.youtube.com/@fqclass" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
+<li><b>금융동행</b><span>개인과 가정의 재무 상황에 맞춘 동행형 금융 상담·컨설팅<a class="go fc" href="fincheck/" data-sub>우리가족 재정검진 해 보기</a></span></li>
+<li><b>MMC</b><span>MDRT MASTER CLUB 상담 프로그램. 수입·지출·노후·보장을 건강검진처럼 점검하는 우리가족 재정검진을 함께 활용합니다</span></li>
+</ul>
 </article>
 
 <article class="area" style="--tint:var(--t4)">
@@ -478,6 +478,19 @@ form{grid-template-columns:minmax(0,1fr)}
 <li><b>ONENU 쇼핑몰</b><span>안전한 생활(Safe Life)과 리빙 제품을 만나는 온라인 쇼핑몰<a class="go" href="https://onenu.co.kr/" target="_blank" rel="noopener">ONENU 쇼핑몰 바로가기</a></span></li>
 <li><b>Safe Life</b><span>가정과 일상의 안전을 지키는 생활 안전 제품</span></li>
 <li><b>Living</b><span>쉼이 있는 일상을 위한 리빙·생활 제품</span></li>
+</ul>
+</article>
+
+<article class="area" style="--tint:var(--t1)">
+<div class="top">
+<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 16q0-6 6-6h40v52H18q-6 0-6 6z" fill="#A0643A"/><path d="M12 68q0-6 6-6h40v8H18q-6 0-6-2z" fill="#F3E2CC" stroke="#A0643A" stroke-width="3"/><path d="M33 20v22M26 27h14" stroke="#F7ECDD" stroke-width="4" stroke-linecap="round"/><path d="M58 72V58q0-10 8-14q6 6-2 14q8-6 12-2q-4 10-14 6" fill="#6FA64A"/></svg>
+<div><h3>말씀과쉼연구소</h3><span class="en">Faith · Worship · Ministry · Contents</span></div>
+</div>
+<p>말씀 안에서 참된 쉼을 누리고, 그 쉼을 예배와 사역, 일상의 콘텐츠로 나누는 신앙 콘텐츠 연구소입니다.</p>
+<ul>
+<li><b>말씀과쉼TV</b><span>말씀 묵상과 예배, 쉼을 주제로 한 영상 콘텐츠 채널<a class="go yt" href="https://www.youtube.com/@wordnresttv" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
+<li><b>부의청지기</b><span>성경적 재정관으로 맡겨진 부를 지혜롭게 다스리는 청지기 교육<a class="go yt" href="https://www.youtube.com/@BOMLifeFinance" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
+<li><b>예배·사역 콘텐츠</b><span>교회와 공동체를 위한 말씀·예배·사역 콘텐츠 기획과 강의<a class="go yt" href="https://www.youtube.com/@wordnresttv" target="_blank" rel="noopener">유튜브 채널 보기</a></span></li>
 </ul>
 </article>
 
@@ -675,7 +688,7 @@ form{grid-template-columns:minmax(0,1fr)}
 <h2 style="font-size:clamp(28px,3.2vw,40px)">더 나은 삶으로 가는 길에<br>따뜻한 등불이 되겠습니다</h2>
 <div style="margin-top:22px;display:grid;gap:14px;font-size:17px">
 <p>바쁘게 달려가는 삶 속에서 우리에게 필요한 것은 잠시 멈추어 숨을 고르는 쉼, 그리고 다시 걸어갈 힘을 주는 배움입니다.</p>
-<p>헬라그룹은 말씀과 쉼, 금융과 교육, 안전과 생활이라는 서로 다른 길 위에서 같은 마음으로 일합니다. 한 사람, 한 가정, 한 기업이 더 건강하고 행복한 에너지로 살아가도록 끝까지 곁에서 함께 걷겠습니다.</p>
+<p>헬라그룹은 기업의 안전과 성장, 가정의 재정, 매일의 생활과 마음의 쉼이라는 서로 다른 길 위에서 같은 마음으로 일합니다. 정확한 진단과 실행 가능한 해법으로 신뢰에 답하겠습니다. 한 사람, 한 가정, 한 기업이 더 건강하고 행복한 에너지로 살아가도록 끝까지 곁에서 함께 걷겠습니다.</p>
 <p style="font-family:'Gowun Batang',serif;font-weight:700;margin-top:6px">주식회사 헬라그룹 대표이사 나윤서</p>
 </div>
 </div>
@@ -800,7 +813,7 @@ form{grid-template-columns:minmax(0,1fr)}
 <p>대표이사 나윤서 · 사업자등록번호 305-86-41803<br>서울특별시 중구 청계천로 100, 9층 955호 (수표동, 시그니쳐타워)<br>전화 010-7118-9975 · 이메일 helagroupcio@gmail.com</p>
 </div>
 <div>
-<p>말씀과쉼연구소 · 금융동행연구소<br>기업 교육·컨설팅 사업부 · ONENU<br>© 2026 HELAGROUP. All rights reserved.</p>
+<p>기업 교육·컨설팅 사업부 · 금융동행연구소<br>ONENU Commerce · 말씀과쉼연구소<br>© 2026 HELAGROUP. All rights reserved.</p>
 </div>
 </div>
 </footer>
@@ -832,7 +845,7 @@ function detail(p){
  $('d-body').innerHTML=`<div class="dgrid"><div>
  <h2>과정 소개</h2><p class="lead">${E(p.desc)}</p>
  <h2>${p.grp==='con'?'목표':'학습 목표'}</h2><ol class="goals">${p.goals.map(x=>`<li>${E(x)}</li>`).join('')}</ol>
- <h2>${p.grp==='con'?'진행 순서':'과정 구성'}</h2><ol class="steps">${p.mods.map(x=>`<li><span>${E(x)}</span></li>`).join('')}</ol>
+ <h2>${p.grp==='con'?'진행 순서':'과정 구성'}</h2><ol class="hsteps">${p.mods.map(x=>`<li><span>${E(x)}</span></li>`).join('')}</ol>
  </div><aside class="side"><h3>${p.grp==='con'?'받으시는 결과물':'교육 결과물'}</h3><ul class="outs">${p.outs.map(x=>`<li>${E(x)}</li>`).join('')}</ul>
  ${p.note?`<p class="note">${E(p.note)}</p>`:''}<p class="note" style="border:0;padding:0">일정과 비용은 문의해 주시면 안내드립니다.</p>
  <button class="btn p" type="button" id="d-ask">이 ${p.grp==='con'?'컨설팅':'과정'} 문의하기</button><a class="btn g" href="#programs">전체 프로그램 보기</a></aside></div>
