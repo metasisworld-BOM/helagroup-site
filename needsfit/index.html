@@ -295,7 +295,7 @@ const T=[
   pros:['10년 유지 시 이자 비과세 (월납 150만원·일시납 1억원 한도)','최저보증이율로 안정적'],cons:['초기 해지 시 원금 손실 (사업비)','5~7년 안에 쓸 돈이면 예·적금이 유리'],talk:'“10년 뒤 쓸 목돈이라면 이자에 세금이 붙지 않는 통장을 하나 만들어 두는 겁니다.”'},
  {id:'sav_switch',g:'저축',n:'보장 전환형 저축보험',d:'저축하다가 필요할 때 적립금 일부로 암·치매 등 보장을 더하는 구조',m:{saving:3,health:1,care:2},min:10,age:[15,65],pay:'m',uw:'ok',risk:0,cost:1,refund:2,
   pros:['젊을 때는 저축, 나이 들면 건강·간병 보장으로','가입 시점 심사로 나중 보장 추가가 쉬움 (상품별 조건)'],cons:['보장을 더하면 적립금이 줄어듦','전환 가능 시기·조건이 상품마다 다름'],talk:'“지금은 모으고, 나중에 필요한 보장으로 바꿀 수 있는 유연한 저축입니다.”'},
- {id:'vul',g:'저축',n:'변액유니버설보험 (적립형)',d:'펀드 운용 + 자유로운 추가납입·중도인출',m:{saving:2,invest:3,tax:1},min:20,age:[0,65],pay:'m',uw:'ok',risk:2,cost:2,refund:1,
+ {id:'vul',g:'저축',n:'변액적립·변액유니버설보험',d:'펀드 운용 + 추가납입·중도인출, 월납·일시납',m:{saving:2,invest:3,tax:1},min:20,lmin:1000,age:[0,65],pay:'b',uw:'ok',risk:2,cost:2,refund:1,
   pros:['추가납입·중도인출로 유연한 자금 운용','장기 투자 수익 기대'],cons:['원금 손실 가능, 예금자보호 대상 아님','펀드 변경 등 사후관리 필요'],talk:'“목적자금을 장기 투자로 키우면서, 필요할 때 꺼내 쓸 수 있는 통장입니다.”'},
  {id:'usd_sav',g:'저축',n:'달러 저축·연금보험',d:'달러로 적립하는 저축·연금',m:{saving:2,pension:2,usd:3},min:10,age:[0,70],pay:'b',lmin:1000,uw:'none',risk:1,cost:1,refund:2,
   pros:['자산 일부를 달러로 분산','자녀 유학·해외 생활 대비'],cons:['환율 변동 위험','원화로 바꿀 때 환전 비용'],talk:'“모으는 돈의 일부를 달러로 나눠 담는 방법입니다.”'},
@@ -323,6 +323,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const LKEY='fq-needsfit-lib-v1';
 let LIB=null;
 try{LIB=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){LIB=null}
+function ptypes(p){return [].concat(p.type||[],p.types||[]).filter((x,i,a)=>a.indexOf(x)===i)}
 function libProducts(){return (LIB&&Array.isArray(LIB.products))?LIB.products:[]}
 function showLib(){
  const p=libProducts();
@@ -331,7 +332,7 @@ function showLib(){
 }
 function setLib(obj){
  if(!obj||!Array.isArray(obj.products))throw new Error('products 배열이 없습니다');
- const bad=obj.products.filter(p=>!p.name||!TMAP[p.type]);
+ const bad=obj.products.filter(p=>!p.name||!ptypes(p).length||ptypes(p).some(x=>!TMAP[x]));
  if(bad.length)throw new Error(`유형(type)을 알 수 없는 상품 ${bad.length}개: `+bad.slice(0,3).map(p=>p.name||'(이름 없음)').join(', '));
  LIB=obj;localStorage.setItem(LKEY,JSON.stringify(obj));showLib();render();
 }
@@ -342,7 +343,7 @@ $('libClear').onclick=()=>{LIB=null;localStorage.removeItem(LKEY);showLib();rend
 $('libTpl').onclick=()=>{
  const tpl={basis:'2027.01 판매 상품 기준',updated:new Date().toISOString().slice(0,10),
   types:Object.fromEntries(T.map(t=>[t.id,t.n])),
-  products:[{name:'(상품명)',type:'wl_low',channel:'대면',ageMin:15,ageMax:70,minMonthly:10,minLump:0,payTerms:[10,15,20],health:'ok',features:['핵심 특징 1','핵심 특징 2'],cautions:['유의사항'],docs:[{label:'상품요약서',url:'https://'}],note:''}]};
+  products:[{name:'(상품명)',types:['wl_low'],channel:'대면',ageMin:15,ageMax:70,easyAgeMin:30,easyAgeMax:70,minMonthly:10,minLump:0,payTerms:[10,15,20],health:'ok',features:['핵심 특징 1','핵심 특징 2'],cautions:['유의사항'],docs:[{label:'상품요약서',url:'https://'}],note:''}]};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'}));a.download='니즈핏_상품데이터_양식.json';a.click();
 };
 function alertBox(msg){const s=$('libSt');s.textContent=msg;setTimeout(showLib,3500)}
@@ -415,20 +416,24 @@ function calc(){
   if(t.id==='silson'&&st.silson==='1'){fit*=.15;flags.push('이미 실손 보유')}
   if(t.id==='pen_tax'&&age>=60)fit*=.8;
   // 등록 상품 매칭
-  const mine=lib.filter(p=>p.type===t.id).map(p=>{
+  const mine=lib.filter(p=>ptypes(p).includes(t.id)).map(p=>{
    const iss=[];
-   if(p.ageMin!=null&&age<p.ageMin||p.ageMax!=null&&age>p.ageMax)iss.push('가입나이 '+(p.ageMin??'')+'~'+(p.ageMax??'')+'세');
+   const ez=health!=='ok'&&p.easyAgeMin!=null, aMin=ez?p.easyAgeMin:p.ageMin, aMax=ez?p.easyAgeMax:p.ageMax;
+   if(aMin!=null&&age<aMin||aMax!=null&&age>aMax)iss.push((ez?'간편심사 ':'')+'가입나이 '+(aMin??'')+'~'+(aMax??'')+'세');
+   if(Array.isArray(p.payTerms)&&p.payTerms.length){const want=+st.term,okT=p.payTerms.some(y=>want===5?y<=7:want===20?y>=20:y===want);if(!okT)iss.push(p.payTerms.join('/')+'년납');}
    if(p.minMonthly&&monthly<p.minMonthly&&!(p.minLump&&lump>=p.minLump))iss.push('최소 월 '+won(p.minMonthly));
-   if(p.health==='ok'&&health==='sick')iss.push('일반심사');
-   return {p,iss};
-  }).sort((a,b)=>a.iss.length-b.iss.length);
+   if(p.health==='ok'&&health!=='ok')iss.push('일반심사만');
+   if(p.health==='easy'&&health==='ok')iss.push('간편심사형(보험료 할증), 일반심사 먼저');
+   const ns=(p.needs||[]).reduce((x,k)=>x+(wN[k]||0)*((p.needs||[])[0]===k?2:1),0);
+   return {p,iss,ns};
+  }).sort((a,b)=>a.iss.length-b.iss.length||b.ns-a.ns);
   return {t,fit:Math.min(99,Math.round(fit)),ok,flags,why,mine,canM,canL};
  }).filter(Boolean).filter(r=>r.ok).sort((a,b)=>b.fit-a.fit);
  const bestFit=res.length?res[0].fit:1;res.forEach(r=>r.score=Math.max(1,Math.round(r.fit/bestFit*97)));
 
  // 니즈별 대표 유형 (중복 없이)
  const pick={};const used=new Set();
- needs.forEach(k=>{const c=res.filter(r=>(r.t.m[k]||0)>=2&&!used.has(r.t.id)&&r.t.pay!=='l'&&r.canM).sort((a,b)=>(b.t.m[k]-a.t.m[k])*30+(b.fit-a.fit))[0]
+ needs.forEach(k=>{const c=res.filter(r=>(r.t.m[k]||0)>=2&&!used.has(r.t.id)&&r.t.pay!=='l'&&r.canM).sort((a,b)=>(b.t.m[k]-a.t.m[k])*30+(b.fit-a.fit)+((b.mine.some(m=>!m.iss.length)?1:0)-(a.mine.some(m=>!m.iss.length)?1:0))*25)[0]
   ||res.filter(r=>(r.t.m[k]||0)>=2&&r.t.pay!=='l')[0];if(c){pick[k]=c;used.add(c.t.id)}});
 
  // 필요자금
@@ -462,7 +467,7 @@ function calc(){
   if(rows.length)rows[0].amt+=Math.round(budget)-spent;
   // 일시납
   if(lump>0){
-   const lc=['pen_now','pen_fix','sav_fix','usd_sav'].map(id=>res.find(r=>r.t.id===id)).filter(r=>r&&lump>=(r.t.lmin||1e9))
+   const lc=['pen_now','pen_fix','sav_fix','usd_sav','vul'].map(id=>res.find(r=>r.t.id===id)).filter(r=>r&&lump>=(r.t.lmin||1e9)&&r.t.risk<=+st.risk)
     .sort((a,b)=>{const sc=r=>needs.reduce((s,k)=>s+(r.t.m[k]||0)*(wN[k]||0),0);return sc(b)-sc(a)});
    if(lc[0])rows.push({k:'lump',t:lc[0].t,amt:lump,mode:'일시납'});
   }
@@ -505,10 +510,12 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
 
  if(!best){R.innerHTML=`<div class="card empty">입력 조건에 맞는 상품 유형이 없습니다. 니즈나 나이를 확인해 주세요.</div>`;return}
  const top=c.res.slice(0,6);
+ const shown=new Set();
  const pc=(r,i)=>{
   const t=r.t;
-  const mine=r.mine.length?`<div class="mine">${r.mine.slice(0,3).map(m=>`<div><b>✓ ${esc(m.p.name)}</b>${m.p.channel?' · '+esc(m.p.channel):''}${m.iss.length?` <span class="tag w">${esc(m.iss.join(' · '))}</span>`:' <span class="tag g">조건 충족</span>'}${(m.p.features||[]).length?`<br><span class="note">${esc(m.p.features.slice(0,3).join(' · '))}</span>`:''}${(m.p.docs||[]).filter(d=>d.url&&d.url!=='https://').map(d=>` <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label||'자료')}</a>`).join('')}</div>`).join('')}</div>`
-   :(c.lib.length?`<div class="mine note">등록된 상품 중 이 유형은 없습니다.</div>`:'');
+  const mm=r.mine.filter(m=>!shown.has(m.p.name)).slice(0,3);mm.forEach(m=>shown.add(m.p.name));
+  const mine=mm.length?`<div class="mine">${mm.map(m=>`<div><b>✓ ${esc(m.p.name)}</b>${m.p.channel?' · '+esc(m.p.channel):''}${m.iss.length?` <span class="tag w">${esc(m.iss.join(' · '))}</span>`:' <span class="tag g">조건 충족</span>'}${(m.p.features||[]).length?`<br><span class="note">${esc(m.p.features.slice(0,3).join(' · '))}</span>`:''}${(m.p.cautions||[]).length?`<br><span class="note" style="color:var(--red)">${esc(m.p.cautions.slice(0,2).join(' · '))}</span>`:''}${m.p.note?`<br><span class="note">${esc(m.p.note)}</span>`:''}${(m.p.docs||[]).filter(d=>d.url&&d.url!=='https://').map(d=>` <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label||'자료')}</a>`).join('')}</div>`).join('')}</div>`
+   :(c.lib.length?`<div class="mine note">${r.mine.length?'해당 상품은 위 순위에 표시했습니다.':'등록된 상품 중 이 유형은 없습니다.'}</div>`:'');
   return `<article class="pc${i===0?' top1':''}"><div class="pch"><div class="no">${i+1}</div><div><h4>${esc(t.n)}</h4><p>${esc(t.d)}</p></div><div class="fit"><b>${r.score}</b>적합도</div></div>
   <div class="bar"><i style="width:${r.score}%"></i></div>
   <div class="tags"><span class="tag">${t.g}</span>${r.why.map(w=>`<span class="tag n">${w}</span>`).join('')}${t.uw==='easy'?'<span class="tag n">간편심사</span>':''}${t.risk===2?'<span class="tag w">투자형 · 원금손실 가능</span>':''}${t.refund===0&&t.g!=='건강'&&t.g!=='간병'&&t.g!=='자녀'?'<span class="tag w">중도 해지 환급 적음</span>':''}${r.flags.map(f=>`<span class="tag w">${esc(f)}</span>`).join('')}</div>
@@ -518,7 +525,7 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
  const plansHtml=c.plans.map(p=>{
   const m=planTot(p);
   return `<div class="plan${p.id===c.recPlan?' rec':''}"><h4>설계안 ${p.id} · ${p.n}${p.id===c.recPlan?' <span class="tag">추천</span>':''}</h4><p class="sub">${p.d}</p>
-  ${p.rows.length?`<table>${p.rows.map(r=>`<tr><td>${esc(r.t.n)}<br><span class="note">${r.k==='lump'?'일시납 목돈':NEED_NAME[r.k]||''}</span></td><td>${r.mode==='일시납'?'일시납 ':'월 '}${won(r.amt)}</td></tr>`).join('')}</table>`:'<p class="note">월 납입액이 각 유형의 일반적인 최소 보험료보다 적습니다.</p>'}
+  ${p.rows.length?`<table>${p.rows.map(r=>`<tr><td>${esc(r.t.n)}<br><span class="note">${r.k==='lump'?'일시납 목돈':NEED_NAME[r.k]||''}${(()=>{const x=c.res.find(y=>y.t.id===r.t.id);const m=x&&(x.mine.find(m=>!m.iss.length)||x.mine[0]);return m?' → '+esc(m.p.name):''})()}</span></td><td>${r.mode==='일시납'?'일시납 ':'월 '}${won(r.amt)}</td></tr>`).join('')}</table>`:'<p class="note">월 납입액이 각 유형의 일반적인 최소 보험료보다 적습니다.</p>'}
   <div class="sum"><span>월 합계</span><span>${won(m)}</span></div>${p.id==='C'&&c.monthly?`<p class="note">여유 ${won(c.monthly-m)}은 비상자금·실손 등 기본 보장 점검에</p>`:''}</div>`}).join('');
 
  R.innerHTML=`
