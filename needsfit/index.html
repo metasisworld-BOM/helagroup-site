@@ -425,15 +425,16 @@ function calc(){
    if(p.health==='ok'&&health!=='ok')iss.push('일반심사만');
    if(p.health==='easy'&&health==='ok')iss.push('간편심사형(보험료 할증), 일반심사 먼저');
    const ns=(p.needs||[]).reduce((x,k)=>x+(wN[k]||0)*((p.needs||[])[0]===k?2:1),0);
-   return {p,iss,ns};
-  }).sort((a,b)=>a.iss.length-b.iss.length||b.ns-a.ns);
+   const av=p.recommend===false;
+   return {p,iss,ns,av,ok:!iss.length&&!av};
+  }).sort((a,b)=>(a.av-b.av)||a.iss.length-b.iss.length||b.ns-a.ns);
   return {t,fit:Math.min(99,Math.round(fit)),ok,flags,why,mine,canM,canL};
  }).filter(Boolean).filter(r=>r.ok).sort((a,b)=>b.fit-a.fit);
  const bestFit=res.length?res[0].fit:1;res.forEach(r=>r.score=Math.max(1,Math.round(r.fit/bestFit*97)));
 
  // 니즈별 대표 유형 (중복 없이)
  const pick={};const used=new Set();
- needs.forEach(k=>{const c=res.filter(r=>(r.t.m[k]||0)>=2&&!used.has(r.t.id)&&r.t.pay!=='l'&&r.canM).sort((a,b)=>(b.t.m[k]-a.t.m[k])*30+(b.fit-a.fit)+((b.mine.some(m=>!m.iss.length)?1:0)-(a.mine.some(m=>!m.iss.length)?1:0))*25)[0]
+ needs.forEach(k=>{const c=res.filter(r=>(r.t.m[k]||0)>=2&&!used.has(r.t.id)&&r.t.pay!=='l'&&r.canM).sort((a,b)=>(b.t.m[k]-a.t.m[k])*30+(b.fit-a.fit)+((b.mine.some(m=>m.ok)?1:0)-(a.mine.some(m=>m.ok)?1:0))*25)[0]
   ||res.filter(r=>(r.t.m[k]||0)>=2&&r.t.pay!=='l')[0];if(c){pick[k]=c;used.add(c.t.id)}});
 
  // 필요자금
@@ -514,7 +515,7 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
  const pc=(r,i)=>{
   const t=r.t;
   const mm=r.mine.filter(m=>!shown.has(m.p.name)).slice(0,3);mm.forEach(m=>shown.add(m.p.name));
-  const mine=mm.length?`<div class="mine">${mm.map(m=>`<div><b>✓ ${esc(m.p.name)}</b>${m.p.channel?' · '+esc(m.p.channel):''}${m.iss.length?` <span class="tag w">${esc(m.iss.join(' · '))}</span>`:' <span class="tag g">조건 충족</span>'}${(m.p.features||[]).length?`<br><span class="note">${esc(m.p.features.slice(0,3).join(' · '))}</span>`:''}${(m.p.cautions||[]).length?`<br><span class="note" style="color:var(--red)">${esc(m.p.cautions.slice(0,2).join(' · '))}</span>`:''}${m.p.note?`<br><span class="note">${esc(m.p.note)}</span>`:''}${(m.p.docs||[]).filter(d=>d.url&&d.url!=='https://').map(d=>` <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label||'자료')}</a>`).join('')}</div>`).join('')}</div>`
+  const mine=mm.length?`<div class="mine">${mm.map(m=>`<div><b>✓ ${esc(m.p.name)}</b>${m.p.channel?' · '+esc(m.p.channel):''}${m.av?' <span class="tag n">요청 시에만 안내</span>':''}${m.iss.length?` <span class="tag w">${esc(m.iss.join(' · '))}</span>`:(m.av?'':' <span class="tag g">조건 충족</span>')}${(m.p.features||[]).length?`<br><span class="note">${esc(m.p.features.slice(0,3).join(' · '))}</span>`:''}${(m.p.cautions||[]).length?`<br><span class="note" style="color:var(--red)">${esc(m.p.cautions.slice(0,2).join(' · '))}</span>`:''}${m.p.note?`<br><span class="note">${esc(m.p.note)}</span>`:''}${(m.p.docs||[]).filter(d=>d.url&&d.url!=='https://').map(d=>` <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label||'자료')}</a>`).join('')}</div>`).join('')}</div>`
    :(c.lib.length?`<div class="mine note">${r.mine.length?'해당 상품은 위 순위에 표시했습니다.':'등록된 상품 중 이 유형은 없습니다.'}</div>`:'');
   return `<article class="pc${i===0?' top1':''}"><div class="pch"><div class="no">${i+1}</div><div><h4>${esc(t.n)}</h4><p>${esc(t.d)}</p></div><div class="fit"><b>${r.score}</b>적합도</div></div>
   <div class="bar"><i style="width:${r.score}%"></i></div>
@@ -525,7 +526,7 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
  const plansHtml=c.plans.map(p=>{
   const m=planTot(p);
   return `<div class="plan${p.id===c.recPlan?' rec':''}"><h4>설계안 ${p.id} · ${p.n}${p.id===c.recPlan?' <span class="tag">추천</span>':''}</h4><p class="sub">${p.d}</p>
-  ${p.rows.length?`<table>${p.rows.map(r=>`<tr><td>${esc(r.t.n)}<br><span class="note">${r.k==='lump'?'일시납 목돈':NEED_NAME[r.k]||''}${(()=>{const x=c.res.find(y=>y.t.id===r.t.id);const m=x&&(x.mine.find(m=>!m.iss.length)||x.mine[0]);return m?' → '+esc(m.p.name):''})()}</span></td><td>${r.mode==='일시납'?'일시납 ':'월 '}${won(r.amt)}</td></tr>`).join('')}</table>`:'<p class="note">월 납입액이 각 유형의 일반적인 최소 보험료보다 적습니다.</p>'}
+  ${p.rows.length?`<table>${p.rows.map(r=>`<tr><td>${esc(r.t.n)}<br><span class="note">${r.k==='lump'?'일시납 목돈':NEED_NAME[r.k]||''}${(()=>{const x=c.res.find(y=>y.t.id===r.t.id);const m=x&&(x.mine.find(m=>m.ok)||x.mine.find(m=>!m.av));return m?' → '+esc(m.p.name):''})()}</span></td><td>${r.mode==='일시납'?'일시납 ':'월 '}${won(r.amt)}</td></tr>`).join('')}</table>`:'<p class="note">월 납입액이 각 유형의 일반적인 최소 보험료보다 적습니다.</p>'}
   <div class="sum"><span>월 합계</span><span>${won(m)}</span></div>${p.id==='C'&&c.monthly?`<p class="note">여유 ${won(c.monthly-m)}은 비상자금·실손 등 기본 보장 점검에</p>`:''}</div>`}).join('');
 
  R.innerHTML=`
@@ -536,7 +537,7 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
    <div class="kpi"><span>가장 적합한 상품 유형</span><b>${esc(best.t.n)}</b></div>
    <div class="kpi"><span>월 납입 가능액</span><b>${won(c.monthly)}</b></div>
    <div class="kpi"><span>일시납 가능액</span><b>${c.lump?won(c.lump):'없음'}</b></div>
-   <div class="kpi ${c.lib.length?'good':''}"><span>등록 상품 매칭</span><b>${c.lib.length?c.res.reduce((s,r)=>s+r.mine.length,0)+'개 후보':'유형 제안'}</b></div>
+   <div class="kpi ${c.lib.length?'good':''}"><span>등록 상품 매칭</span><b>${c.lib.length?new Set(c.res.flatMap(r=>r.mine.filter(m=>m.ok).map(m=>m.p.name))).size+'개 후보':'유형 제안'}</b></div>
   </div>
  </div>
  ${c.warns.length?`<div class="warn">${c.warns.map(w=>'⚠ '+esc(w)).join('<br>')}</div>`:''}
@@ -560,7 +561,7 @@ sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 
 $('bCopy').onclick=()=>{
  const c=LAST;if(!c)return;
  const lines=[`[FQ 니즈핏 플래너 상담 요약]`,`${c.age}세 · 니즈: ${c.needs.map((k,i)=>`${i+1}.${NEED_NAME[k]}`).join(' ')}`,`월 ${won(c.monthly)}${c.lump?` · 일시납 ${won(c.lump)}`:''}`,'',`추천 유형`];
- c.res.slice(0,3).forEach((r,i)=>{lines.push(`${i+1}) ${r.t.n} (적합도 ${r.score})${r.mine[0]?' → '+r.mine[0].p.name:''}`)});
+ c.res.slice(0,3).forEach((r,i)=>{const m=r.mine.find(m=>m.ok);lines.push(`${i+1}) ${r.t.n} (적합도 ${r.score})${m?' → '+m.p.name:''}`)});
  const p=c.plans.find(p=>p.id===c.recPlan);lines.push('',`추천 설계안 ${p.id} · ${p.n}`);p.rows.forEach(r=>lines.push(`- ${r.t.n}: ${r.mode==='일시납'?'일시납':'월'} ${won(r.amt)}`));
  lines.push('','※ 참고용 추정이며 실제 보험료·보장은 상품설명서와 약관을 따릅니다. 헬라그룹 금융동행연구소');
  const txt=lines.join('\n');
