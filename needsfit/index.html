@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FQ 니즈핏 플래너 · 헬라그룹</title>
+<meta name="claude:search" content="금융전문가가 고객과 상담하며 니즈 우선순위, 나이, 건강, 투자성향, 월 납입액과 일시납 금액을 넣으면 22개 보험상품 유형의 적합도 순위와 설계안 3가지, 필요자금을 보여 주는 상담 도구입니다. 브라운과 앰버 색의 왼쪽 입력·오른쪽 결과 화면이며, 상품 데이터 파일을 불러오면 실제 상품 후보가 붙습니다. 보험 니즈 분석, 상품 추천 엔진, 보장분석 도구와 비슷합니다.">
+<meta name="description" content="금융전문가가 고객과 상담하며 니즈(보장·연금·상속재원·저축)와 월 납입액·일시납 금액을 넣으면, 가장 잘 맞는 보험상품 유형과 설계안 3가지를 바로 제안하는 금융동행 FQ클래스 상담 도구입니다.">
+<link rel="canonical" href="https://helagroup.co.kr/needsfit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="헬라그룹 쉼과동행">
+<meta property="og:title" content="FQ 니즈핏 플래너 · 헬라그룹">
+<meta property="og:description" content="고객의 니즈와 납입 가능 금액만 넣으면, 가장 잘 맞는 상품 유형과 설계안 3가지를 바로 보여 드립니다. 금융동행 FQ클래스 상담 도구.">
+<meta property="og:url" content="https://helagroup.co.kr/needsfit/">
+<meta property="og:image" content="https://helagroup.co.kr/og.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png">
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* FQ 니즈핏 플래너 — 금융동행 FQ클래스 상담 도구.
+   쉼과동행 브랜드: 브라운 #5B4433, 앰버 #E39B3F, 탄 #C9A27C, 크림 #FAF5EE.
+   넓은 화면: 왼쪽 입력 · 오른쪽 결과, 좁은 화면: 입력/결과 탭. */
+:root{--bg:#FAF5EE;--card:#fff;--ink:#33241A;--mut:#6f6255;--line:#eadfce;--br:#5B4433;--dk:#33241A;--am:#E39B3F;--amf:#fbeedb;--tan:#C9A27C;--gd:#A47B4E;--red:#b5452f;--redf:#f8e3dd;--ok:#2f7a55;--okf:#e2f1e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.2;margin:0;text-wrap:balance}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.top{background:var(--br);color:#FAF5EE;padding:22px max(4vw,16px) 0}
+.brand{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.brand svg{width:54px;height:54px;flex:none}
+.brand h1{font-size:clamp(26px,3.4vw,38px)}
+.brand small{display:block;font:500 13px "Noto Sans KR";color:#F2C98E;letter-spacing:.02em}
+.acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top button{background:transparent;color:#FAF5EE;border-color:#8a6d55}
+.top button.pri{background:var(--am);color:var(--dk);border-color:var(--am);font-weight:700}
+.priv{max-width:1320px;margin:12px auto 0;font-size:13px;color:#eadcc9;padding-bottom:14px}
+.tabs{display:none;max-width:1320px;margin:auto;gap:6px}
+.tabs button{flex:1;border:0;border-radius:10px 10px 0 0;background:#6f5643;color:#eadcc9}
+.tabs button.on{background:var(--bg);color:var(--ink);font-weight:700}
+.wrap{max-width:1320px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+.form{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--gd)}details[open]>summary::after{content:"－"}
+summary span{font-weight:400;font-size:13px;color:var(--mut)}
+.fs{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f{display:grid;gap:4px}.f.w{grid-column:1/-1}
+.f>label,.f>.lb{font-size:13px;color:var(--mut)}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding-right:10px}
+.in input{flex:1;width:100%;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);padding:9px 10px;min-height:42px;text-align:right}
+.in em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+select{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 auto;min-height:42px;padding:0 10px;font-size:14px}
+.seg button.on{background:var(--br);color:#FAF5EE;border-color:var(--br)}
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.need{position:relative;text-align:left;padding:10px 12px 10px 40px;min-height:56px;line-height:1.35;font-size:14px}
+.need b{display:block;font-size:15px}.need small{color:var(--mut);font-size:12px}
+.need i{position:absolute;left:10px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center;color:#fff}
+.need.on{border-color:var(--am);background:var(--amf)}.need.on i{background:var(--am);border-color:var(--am);color:var(--dk)}
+.hint{font-size:12.5px;color:var(--mut);margin:0}
+.res{display:grid;gap:16px;position:sticky;top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
+.card h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:4px}
+.card h3{font-size:18px;margin:18px 0 8px}
+.lead{color:var(--mut);font-size:14px;margin:0 0 14px}
+.hero{background:var(--dk);color:#FAF5EE;border:0}.hero h2{color:#fff}.hero .lead{color:#e3d3bf}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{border-radius:12px;padding:12px 14px;background:#47342a;border:1px solid #5e4737}
+.kpi b{display:block;font-size:clamp(20px,2vw,26px);font-weight:900;line-height:1.25;word-break:keep-all;color:#F2C98E}
+.kpi span{font-size:13px;color:#e3d3bf}
+.kpi.bad b{color:#ff9a82}.kpi.good b{color:#8fe0b4}
+.rank{display:grid;gap:12px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;background:var(--card)}
+.pc.top1{border:2px solid var(--am);background:linear-gradient(#fff,#fffaf2)}
+.pch{display:flex;gap:10px;align-items:flex-start}
+.no{flex:none;width:34px;height:34px;border-radius:10px;background:var(--br);color:#fff;font-weight:900;display:grid;place-items:center}
+.pc.top1 .no{background:var(--am);color:var(--dk)}
+.pch h4{margin:0;font-size:17px;line-height:1.35}.pch p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}
+.fit{margin-left:auto;flex:none;text-align:right;font-size:12px;color:var(--mut)}
+.fit b{display:block;font-size:20px;color:var(--gd);font-weight:900}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--am)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--amf);color:#7a5220}
+.tag.n{background:#efe8de;color:var(--mut)}.tag.w{background:var(--redf);color:var(--red)}.tag.g{background:var(--okf);color:var(--ok)}
+.pc ul{margin:0;padding-left:18px;font-size:14px}.pc li{margin:2px 0}
+.why{font-size:14px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.why b{color:var(--br)}
+.mine{border-top:1px dashed var(--line);padding-top:8px;font-size:14px}
+.mine b{color:var(--ok)}
+.mine a{color:var(--gd)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.plan.rec{border:2px solid var(--am)}
+.plan h4{margin:0;font-size:17px}.plan .sub{font-size:13px;color:var(--mut);margin:0}
+.plan table{width:100%;border-collapse:collapse;font-size:14px}
+.plan td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.plan td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.plan .sum{display:flex;justify-content:space-between;font-weight:900;font-size:15px}
+.sz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.szc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.szc span{font-size:13px;color:var(--mut)}.szc b{display:block;font-size:20px;font-weight:900;color:var(--br)}
+.szc small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+.szc.bad b{color:var(--red)}.szc.good b{color:var(--ok)}
+.chk{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--br);flex:none;margin-top:2px}
+.warn{background:var(--redf);color:#7a2c1c;border-radius:12px;padding:10px 14px;font-size:14px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.lib{display:grid;gap:10px}
+.lib textarea{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.librow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.libst{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.libst b{color:var(--ok)}
+.btn.s{min-height:38px;font-size:14px;padding:0 12px}
+.btn.p{background:var(--br);color:#fff;border-color:var(--br);font-weight:700}
+.goout{display:none;min-height:52px;font-weight:700;background:var(--br);color:#fff;border-color:var(--br)}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr}.tabs{display:flex}.res{position:static}
+ body:not(.showres) .res{display:none}body.showres .form{display:none}.goout{display:block}
+}
+@media (max-width:480px){.fs{grid-template-columns:1fr}.needs{grid-template-columns:1fr}}
+@media print{
+ #hela-bar,.top .acts,.tabs,.form,.goout,.noprint{display:none!important}
+ .wrap{display:block;padding:0}.res{display:grid!important;position:static}
+ .card{break-inside:avoid;border-color:#ccc}.top{background:#fff;color:#000}.priv{color:#333}
+ body{background:#fff}.hero{background:#fff;color:#000;border:1px solid #ccc}.hero h2{color:#000}.kpi{background:#fff;border-color:#ccc}.kpi b{color:#5B4433}.kpi span,.hero .lead{color:#333}
+}
+</style>
+</head>
+<body>
+<div id="hela-bar" style="position:sticky;top:0;z-index:9999;background:#33241A;color:#F3E9DC;font:500 14px/1.4 'Noto Sans KR',system-ui,sans-serif">
+<div style="max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+<a href="../" data-sub style="color:#F3E9DC;text-decoration:none;font-weight:700;margin-right:auto">쉼과동행 <span style="color:#E39B3F;font-weight:500">by HELAGROUP</span></a>
+<a href="../fincheck/" data-sub style="color:#F3E9DC;text-decoration:none">재정검진</a>
+<a href="../needsfit/" data-sub style="color:#E39B3F;text-decoration:none">니즈핏 플래너</a>
+<a href="../policyfund/" data-sub style="color:#F3E9DC;text-decoration:none">정책자금</a>
+<a href="../sapa/" data-sub style="color:#F3E9DC;text-decoration:none">중대재해</a>
+<a href="../iso/" data-sub style="color:#F3E9DC;text-decoration:none">ISO인증</a>
+<a href="../#contact" data-sub style="color:#E39B3F;text-decoration:none;font-weight:700">문의</a>
+</div></div>
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname))document.querySelectorAll('a[data-sub]').forEach(a=>{const h=a.getAttribute('href');a.href=h.replace(/\/(#.*)?$/,'/index.html$1')});</script>
+
+<header class="top">
+<div class="brand">
+<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#47342a"/><circle cx="30" cy="30" r="19" fill="none" stroke="#C9A27C" stroke-width="3"/><circle cx="30" cy="30" r="10" fill="none" stroke="#C9A27C" stroke-width="3"/><circle cx="30" cy="30" r="3.5" fill="#E39B3F"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8" stroke="#C9A27C" stroke-width="3" stroke-linecap="round"/></svg>
+<div><small>금융동행연구소 · 금융동행 FQ클래스 · 금융전문가용</small><h1>FQ 니즈핏 플래너</h1></div>
+<div class="acts">
+<button type="button" id="bReset">새 상담</button>
+<button type="button" id="bCopy">요약 복사</button>
+<button type="button" class="pri" id="bPrint">고객용 PDF 저장</button>
+</div>
+</div>
+<p class="priv">고객의 이름·주민번호·연락처는 받지 않습니다. 입력한 내용은 이 기기 밖으로 전송되지 않습니다. 결과는 상담을 돕는 참고자료이며, 최종 상품 선택은 상품설명서·약관 확인과 적합성 진단을 거쳐야 합니다.</p>
+<div class="tabs" role="tablist"><button type="button" class="on" data-tab="in">상담 입력</button><button type="button" data-tab="res">진단·제안 결과</button></div>
+</header>
+
+<main class="wrap">
+<section class="form" aria-label="상담 입력">
+
+<details open>
+<summary>1. 고객 기본 정보 <span>나이·가족·직업</span></summary>
+<div class="fs">
+<div class="f"><label for="age">나이</label><div class="in"><input id="age" type="number" inputmode="numeric" value="45" min="0" max="90"><em>세</em></div></div>
+<div class="f"><span class="lb">성별</span><div class="seg" data-k="sex"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div></div>
+<div class="f"><span class="lb">배우자</span><div class="seg" data-k="spouse"><button type="button" data-v="1" class="on">있음</button><button type="button" data-v="0">없음</button></div></div>
+<div class="f"><label for="kids">자녀 수</label><div class="in"><input id="kids" type="number" inputmode="numeric" value="2" min="0" max="9"><em>명</em></div></div>
+<div class="f"><label for="kidAge">막내 자녀 나이</label><div class="in"><input id="kidAge" type="number" inputmode="numeric" value="12" min="0" max="40"><em>세</em></div></div>
+<div class="f"><label for="job">직업</label><select id="job"><option value="emp">직장인</option><option value="self">자영업·프리랜서</option><option value="ceo">법인 대표·임원</option><option value="pro">전문직</option><option value="home">주부·무직</option><option value="ret">은퇴</option><option value="stu">학생·사회초년생</option></select></div>
+<div class="f w"><span class="lb">건강 상태 (가입 심사)</span><div class="seg" data-k="health"><button type="button" data-v="ok" class="on">건강 (일반심사)</button><button type="button" data-v="mild">고혈압·당뇨 등 관리 중</button><button type="button" data-v="sick">최근 입원·수술·중대질환력</button></div></div>
+</div>
+</details>
+
+<details open>
+<summary>2. 고객이 원하는 것 <span>누른 순서가 우선순위</span></summary>
+<div class="fs"><div class="f w">
+<div class="needs" id="needs"></div>
+<p class="hint">고객이 가장 먼저 꺼낸 니즈부터 누르세요. 1순위의 비중이 가장 큽니다. 다시 누르면 해제됩니다.</p>
+</div></div>
+</details>
+
+<details open>
+<summary>3. 납입 가능 금액 <span>월납·일시납</span></summary>
+<div class="fs">
+<div class="f"><label for="monthly">월 납입 가능액</label><div class="in"><input id="monthly" type="number" inputmode="numeric" value="50" min="0"><em>만원</em></div></div>
+<div class="f"><label for="lump">일시납 가능액</label><div class="in"><input id="lump" type="number" inputmode="numeric" value="0" min="0"><em>만원</em></div></div>
+<div class="f w"><span class="lb">납입기간 희망</span><div class="seg" data-k="term"><button type="button" data-v="5">5년 이내</button><button type="button" data-v="10" class="on">10년</button><button type="button" data-v="15">15년</button><button type="button" data-v="20">20년 이상</button></div></div>
+<div class="f"><label for="income">월 소득 (세후, 선택)</label><div class="in"><input id="income" type="number" inputmode="numeric" value="" placeholder="예: 500" min="0"><em>만원</em></div></div>
+<div class="f"><label for="cur">현재 내는 보험료 (선택)</label><div class="in"><input id="cur" type="number" inputmode="numeric" value="" placeholder="예: 30" min="0"><em>만원</em></div></div>
+</div>
+</details>
+
+<details open>
+<summary>4. 성향 <span>적합성 원칙</span></summary>
+<div class="fs">
+<div class="f w"><span class="lb">투자 성향</span><div class="seg" data-k="risk"><button type="button" data-v="0">안정형</button><button type="button" data-v="1" class="on">안정추구·중립형</button><button type="button" data-v="2">적극투자형</button></div></div>
+<div class="f w"><span class="lb">더 중요한 것</span><div class="seg" data-k="pref"><button type="button" data-v="cheap">보험료 부담 낮게</button><button type="button" data-v="bal" class="on">균형</button><button type="button" data-v="refund">중도 해지환급금</button></div></div>
+<div class="f w"><span class="lb">달러(외화) 자산</span><div class="seg" data-k="usd"><button type="button" data-v="0" class="on">원화만</button><button type="button" data-v="1">달러도 괜찮음</button></div></div>
+</div>
+</details>
+
+<details open>
+<summary>5. 필요자금 계산용 (선택) <span>보장·연금·상속</span></summary>
+<div class="fs">
+<div class="f"><label for="living">월 생활비</label><div class="in"><input id="living" type="number" inputmode="numeric" value="400" min="0"><em>만원</em></div></div>
+<div class="f"><label for="debt">대출 잔액</label><div class="in"><input id="debt" type="number" inputmode="numeric" value="0" min="0"><em>만원</em></div></div>
+<div class="f"><label for="hasDeath">이미 가입한 사망보장</label><div class="in"><input id="hasDeath" type="number" inputmode="numeric" value="0" min="0"><em>만원</em></div></div>
+<div class="f"><label for="hasCancer">이미 가입한 암 진단비</label><div class="in"><input id="hasCancer" type="number" inputmode="numeric" value="0" min="0"><em>만원</em></div></div>
+<div class="f"><span class="lb">실손보험</span><div class="seg" data-k="silson"><button type="button" data-v="1" class="on">있음</button><button type="button" data-v="0">없음</button></div></div>
+<div class="f"><label for="retAge">연금 받고 싶은 나이</label><div class="in"><input id="retAge" type="number" inputmode="numeric" value="65" min="45" max="90"><em>세</em></div></div>
+<div class="f"><label for="wantPen">원하는 노후 월 생활비</label><div class="in"><input id="wantPen" type="number" inputmode="numeric" value="300" min="0"><em>만원</em></div></div>
+<div class="f"><label for="pubPen">예상 국민·퇴직연금 (월)</label><div class="in"><input id="pubPen" type="number" inputmode="numeric" value="150" min="0"><em>만원</em></div></div>
+<div class="f w"><label for="estate">예상 상속재산 (부동산·금융 합계)</label><div class="in"><input id="estate" type="number" inputmode="numeric" value="0" min="0"><em>만원</em></div></div>
+</div>
+</details>
+
+<details id="libBox">
+<summary>상품 자료 불러오기 <span id="libSum">미등록 · 유형으로만 제안</span></summary>
+<div class="fs"><div class="f w lib">
+<p class="hint">헬라그룹이 정리해 드린 「상품 데이터 파일(.json)」을 한 번 불러오면, 이 기기에만 저장되고 추천 결과마다 해당 유형의 실제 상품 후보가 함께 표시됩니다. 상품명·조건은 홈페이지에 공개되지 않습니다.</p>
+<div class="libst" id="libSt">등록된 상품이 없습니다.</div>
+<div class="librow">
+<label class="btn s p" style="display:inline-flex;align-items:center">파일 불러오기<input type="file" id="libFile" accept=".json,application/json" hidden></label>
+<button type="button" class="btn s" id="libPasteBtn">붙여넣기로 등록</button>
+<button type="button" class="btn s" id="libTpl">빈 양식 받기</button>
+<button type="button" class="btn s" id="libClear">등록 삭제</button>
+</div>
+<textarea id="libPaste" hidden placeholder='{"basis":"2027.01 판매 상품 기준","products":[{"name":"...","type":"wl_std",...}]}'></textarea>
+<button type="button" class="btn s" id="libPasteOk" hidden>이 내용으로 등록</button>
+</div></div>
+</details>
+
+<button type="button" class="goout" id="goRes">진단·제안 결과 보기 →</button>
+</section>
+
+<section class="res" aria-label="진단·제안 결과" id="res"></section>
+</main>
+
+<script>
+(function(){
+'use strict';
+// ───────── 니즈 정의 ─────────
+const NEEDS=[
+ ['death','사망보장','남은 가족 생활비'],
+ ['estate','상속재원','상속세·자산 이전'],
+ ['pension','연금','노후 생활비'],
+ ['saving','저축·목돈','교육·주택·목적자금'],
+ ['health','건강보장','암·뇌·심장 진단비'],
+ ['medical','치료비','실손·수술·입원'],
+ ['care','치매·간병','장기요양·간병비'],
+ ['child','자녀','어린이 보장·교육'],
+ ['tax','절세·비과세','세액공제·비과세'],
+ ['invest','투자수익','변액·펀드 운용'],
+ ['usd','달러자산','외화 분산'],
+ ['corp','법인·CEO','경영인·퇴직금 재원']
+];
+const NEED_NAME=Object.fromEntries(NEEDS.map(n=>[n[0],n[1]]));
+
+// ───────── 상품 유형 카탈로그 (특정 회사와 무관한 일반 유형) ─────────
+// m: 니즈 적합도 0~3 · min: 일반적인 최소 월보험료(만원) · lmin: 일시납 최소(만원) · age:[최소,최대]
+// risk: 필요한 투자성향(0~2) · uw: 심사(ok 일반, easy 간편) · cost: 같은 보장 대비 보험료 수준(1 낮음~3 높음) · refund: 해지환급(0 없음~3 높음)
+const T=[
+ {id:'wl_std',g:'종신',n:'종신보험 (표준형)',d:'평생 사망보장, 납입 완료 후 해지환급금이 쌓이는 기본형',m:{death:3,estate:3,saving:1},min:10,age:[15,70],pay:'m',uw:'ok',risk:0,cost:3,refund:2,
+  pros:['평생 사망보장으로 상속세 납부 재원에 적합','납입 완료 후 해지환급금 활용(연금 전환 등) 가능'],cons:['같은 보장이면 보험료가 높은 편','초기 해지 시 원금 손실'],talk:'“언제가 되든 반드시 지급되는 돈이라, 상속세처럼 시기를 모르는 지출에 가장 확실한 준비입니다.”'},
+ {id:'wl_low',g:'종신',n:'종신보험 (해약환급금 미지급·일부지급형)',d:'납입기간 중 해지환급금을 줄이는 대신 보험료를 낮춘 종신',m:{death:3,estate:3},min:7,age:[15,70],pay:'m',uw:'ok',risk:0,cost:2,refund:0,
+  pros:['표준형보다 보험료가 낮아 같은 돈으로 큰 보장','끝까지 유지할 자신이 있으면 효율이 가장 높음'],cons:['납입 중 해지하면 환급금이 거의 없음','유지 가능성 확인 필수 (중도 해지 시 손실 큼)'],talk:'“끝까지 유지하신다는 전제라면 같은 보험료로 더 큰 보장을 받는 방법입니다.”'},
+ {id:'wl_easy',g:'종신',n:'간편심사 종신보험',d:'유병력이 있어도 간단한 고지로 가입하는 종신',m:{death:3,estate:2},min:10,age:[30,75],pay:'m',uw:'easy',risk:0,cost:3,refund:1,
+  pros:['고혈압·당뇨 등 관리 중이어도 가입 가능','심사 부담이 적음'],cons:['일반심사보다 보험료가 높음','일반심사가 가능하면 일반형이 유리'],talk:'“지금 건강 상태로도 가입이 가능한 사망보장입니다. 먼저 일반심사 가능 여부부터 확인해 보겠습니다.”'},
+ {id:'wl_life',g:'종신',n:'생애자금 전환형·체증형 종신',d:'사망보험금이 늘어나거나, 일정 시점 후 일부를 노후 생활자금으로 받는 종신',m:{death:3,estate:2,pension:2},min:15,age:[15,70],pay:'m',uw:'ok',risk:0,cost:3,refund:1,
+  pros:['젊을 때는 가족 보장, 은퇴 후에는 생활자금으로 활용','물가를 고려한 사망보험금 증가(체증)'],cons:['생활자금을 받으면 그만큼 사망보험금이 줄어듦','순수 연금보다 연금 효율은 낮음'],talk:'“가족을 지키는 보장이 은퇴 후에는 생활비 통장이 되는 구조입니다.”'},
+ {id:'wl_var',g:'종신',n:'변액종신보험',d:'펀드 운용 성과에 따라 사망보험금·적립금이 변동 (최저 사망보험금 보증)',m:{death:2,estate:2,invest:3},min:15,age:[15,65],pay:'m',uw:'ok',risk:2,cost:3,refund:1,
+  pros:['장기 운용 수익으로 보장 확대 가능','기본 사망보험금은 보증'],cons:['해지환급금 원금 손실 가능 (예금자보호 대상 아님)','적합성 진단·투자성향 확인 필수'],talk:'“사망보장은 지키면서, 남는 적립금을 장기 투자로 키우는 방식입니다.”'},
+ {id:'wl_usd',g:'종신',n:'달러종신보험',d:'보험료·보험금을 달러로 내고 받는 종신',m:{death:3,estate:3,usd:3},min:15,age:[15,70],pay:'m',uw:'ok',risk:1,cost:2,refund:2,
+  pros:['자산의 일부를 달러로 분산','해외 체류·유학 자녀 등 달러 수요에 적합'],cons:['환율에 따라 원화 보험료·보험금이 변동','환전 비용 발생'],talk:'“원화 자산만 있으시다면, 상속 재원의 일부를 달러로 나눠 두는 방법입니다.”'},
+ {id:'term',g:'정기',n:'정기보험',d:'정한 기간(예: 60세·70세)까지만 사망보장, 보험료가 가장 낮음',m:{death:3},min:2,age:[15,70],pay:'m',uw:'ok',risk:0,cost:1,refund:0,
+  pros:['적은 보험료로 큰 사망보장 (자녀 독립 전 가장 보장)','보장 공백을 빠르게 메움'],cons:['만기 후 보장 없음, 환급금 거의 없음','상속세 재원으로는 부적합'],talk:'“아이들이 독립할 때까지, 가장 적은 보험료로 가장 큰 책임을 지는 방법입니다.”'},
+ {id:'ceo',g:'법인',n:'경영인정기보험',d:'법인이 계약자로 CEO의 사망 위험에 대비하고 경영 안정 자금을 마련',m:{corp:3,death:2,estate:1},min:30,age:[25,70],pay:'m',uw:'ok',risk:0,cost:2,refund:1,jobs:['ceo'],
+  pros:['대표 유고 시 법인 운영·채무 상환 자금','법인 재무 안정'],cons:['세무 처리는 세무 전문가 확인 필요','환급률을 앞세운 절세 판매는 감독 대상 (불완전판매 주의)'],talk:'“대표님께 만일의 일이 생겨도 회사가 흔들리지 않게 하는 비상 자금입니다.”'},
+ {id:'pen_fix',g:'연금',n:'연금보험 (공시이율형)',d:'공시이율로 적립해 정한 나이부터 평생 또는 일정 기간 연금 수령',m:{pension:3,saving:1,tax:2},min:10,lmin:1000,age:[15,70],pay:'b',uw:'none',risk:0,cost:1,refund:2,
+  pros:['원금 손실 위험이 낮은 안정적 노후 소득','요건 충족 시 연금소득 비과세(보험차익)'],cons:['공시이율 변동 (최저보증이율 확인)','물가 상승분을 따라가기 어려움'],talk:'“국민연금과 함께, 평생 끊기지 않는 두 번째 월급을 만드는 방법입니다.”'},
+ {id:'pen_long',g:'연금',n:'장수형 연금보험 (톤틴형 등)',d:'중도 해지·사망 환급을 줄이는 대신 오래 살수록 연금이 커지는 구조',m:{pension:3,care:1},min:20,age:[15,60],pay:'m',uw:'none',risk:0,cost:1,refund:0,
+  pros:['같은 보험료로 더 큰 평생 연금','장수 위험(돈보다 오래 사는 위험)에 가장 강함'],cons:['연금 개시 전 해지·사망 시 받는 돈이 적음','반드시 장기 유지가 전제'],talk:'“오래 사실수록 유리해지는 연금입니다. 건강하고 장수 가족력이 있다면 특히 맞습니다.”'},
+ {id:'pen_tax',g:'연금',n:'연금저축보험 (세액공제형)',d:'연 600만원까지 납입액의 13.2~16.5%를 세액공제',m:{pension:2,tax:3},min:5,age:[0,80],pay:'m',uw:'none',risk:0,cost:1,refund:2,jobs:['emp','pro','self','ceo'],
+  pros:['매년 연말정산에서 세금 환급 (총급여 5,500만원 이하 16.5%)','IRP와 합산 연 900만원까지 공제'],cons:['55세 이전 해지·일시금 수령 시 기타소득세 16.5%','연금 수령 시 연금소득세(3.3~5.5%) 과세'],talk:'“매년 연말정산에서 최대 99만원을 돌려받으면서 노후를 준비하는 방법입니다.”'},
+ {id:'pen_var',g:'연금',n:'변액연금보험',d:'펀드로 운용해 연금 재원을 키우고, 연금 개시 시 최저 연금적립금 보증형도 있음',m:{pension:3,invest:3,tax:1},min:20,age:[15,65],pay:'m',uw:'none',risk:2,cost:1,refund:1,
+  pros:['장기 투자로 물가 이상의 노후 자금 기대','최저보증 옵션 선택 가능'],cons:['중도 해지 시 원금 손실 가능 (예금자보호 대상 아님)','10년 이상 장기 유지 필요'],talk:'“노후까지 남은 시간이 길다면, 그 시간을 투자 기간으로 쓰는 연금입니다.”'},
+ {id:'pen_now',g:'연금',n:'즉시연금 (일시납)',d:'목돈을 한 번에 넣고 다음 달부터 바로 연금 수령',m:{pension:3,estate:1,tax:2},min:0,lmin:3000,age:[45,85],pay:'l',uw:'none',risk:0,cost:1,refund:2,
+  pros:['은퇴 직후 목돈을 매달 월급처럼','상속형 선택 시 원금은 가족에게'],cons:['한 번 넣은 돈은 쉽게 찾기 어려움','비과세 한도(일시납 1억원, 종신형 연금은 예외) 확인'],talk:'“퇴직금이나 목돈을 쓰기 쉬운 통장 대신, 평생 월급으로 바꿔 두는 방법입니다.”'},
+ {id:'sav_fix',g:'저축',n:'저축보험 (공시이율형)',d:'공시이율로 목돈을 모으고 10년 이상 유지하면 비과세',m:{saving:3,tax:2,pension:1},min:10,lmin:1000,age:[0,75],pay:'b',uw:'none',risk:0,cost:1,refund:2,
+  pros:['10년 유지 시 이자 비과세 (월납 150만원·일시납 1억원 한도)','최저보증이율로 안정적'],cons:['초기 해지 시 원금 손실 (사업비)','5~7년 안에 쓸 돈이면 예·적금이 유리'],talk:'“10년 뒤 쓸 목돈이라면 이자에 세금이 붙지 않는 통장을 하나 만들어 두는 겁니다.”'},
+ {id:'sav_switch',g:'저축',n:'보장 전환형 저축보험',d:'저축하다가 필요할 때 적립금 일부로 암·치매 등 보장을 더하는 구조',m:{saving:3,health:1,care:2},min:10,age:[15,65],pay:'m',uw:'ok',risk:0,cost:1,refund:2,
+  pros:['젊을 때는 저축, 나이 들면 건강·간병 보장으로','가입 시점 심사로 나중 보장 추가가 쉬움 (상품별 조건)'],cons:['보장을 더하면 적립금이 줄어듦','전환 가능 시기·조건이 상품마다 다름'],talk:'“지금은 모으고, 나중에 필요한 보장으로 바꿀 수 있는 유연한 저축입니다.”'},
+ {id:'vul',g:'저축',n:'변액유니버설보험 (적립형)',d:'펀드 운용 + 자유로운 추가납입·중도인출',m:{saving:2,invest:3,tax:1},min:20,age:[0,65],pay:'m',uw:'ok',risk:2,cost:2,refund:1,
+  pros:['추가납입·중도인출로 유연한 자금 운용','장기 투자 수익 기대'],cons:['원금 손실 가능, 예금자보호 대상 아님','펀드 변경 등 사후관리 필요'],talk:'“목적자금을 장기 투자로 키우면서, 필요할 때 꺼내 쓸 수 있는 통장입니다.”'},
+ {id:'usd_sav',g:'저축',n:'달러 저축·연금보험',d:'달러로 적립하는 저축·연금',m:{saving:2,pension:2,usd:3},min:10,age:[0,70],pay:'b',lmin:1000,uw:'none',risk:1,cost:1,refund:2,
+  pros:['자산 일부를 달러로 분산','자녀 유학·해외 생활 대비'],cons:['환율 변동 위험','원화로 바꿀 때 환전 비용'],talk:'“모으는 돈의 일부를 달러로 나눠 담는 방법입니다.”'},
+ {id:'hlth',g:'건강',n:'건강보험 (암·뇌·심장 3대 진단비)',d:'큰 병 진단 시 목돈 진단비와 치료비 보장',m:{health:3,medical:2,care:1},min:3,age:[0,70],pay:'m',uw:'ok',risk:0,cost:1,refund:0,
+  pros:['진단 즉시 목돈 (치료 기간 소득 공백 대비)','표적·항암 치료비 특약 선택 가능'],cons:['갱신형은 나이 들수록 보험료 인상','기존 보장과 중복 여부 확인'],talk:'“치료비는 실손이 해결하지만, 일을 쉬는 동안의 생활비는 진단비가 해결합니다.”'},
+ {id:'hlth_easy',g:'건강',n:'간편심사 건강보험 (유병자)',d:'고혈압·당뇨 등 관리 중이어도 간편 고지로 진단비 보장',m:{health:3,medical:2,care:1},min:5,age:[30,80],pay:'m',uw:'easy',risk:0,cost:2,refund:0,
+  pros:['유병력이 있어도 가입 가능','고령 고객의 보장 공백 해결'],cons:['일반심사보다 보험료가 높음','일정 기간 감액 지급 조건 확인'],talk:'“지금 드시는 약이 있어도 준비할 수 있는 진단비 보장입니다.”'},
+ {id:'silson',g:'건강',n:'실손의료보험',d:'실제 쓴 병원비(급여 본인부담·비급여)를 돌려받는 기본 보장',m:{medical:3,health:1},min:1,age:[0,75],pay:'m',uw:'ok',risk:0,cost:1,refund:0,
+  pros:['가장 기본이 되는 의료비 보장','보험료가 낮음'],cons:['1인 1실손 (중복 가입해도 비례 보상)','갱신·재가입 시 보험료와 보장 변경'],talk:'“모든 보장의 바닥입니다. 없다면 이것부터 확인하겠습니다.”'},
+ {id:'care',g:'간병',n:'치매·간병보험',d:'치매 진단·장기요양 등급 판정 시 진단비·간병생활자금',m:{care:3,health:1,pension:1},min:3,age:[15,80],pay:'m',uw:'ok',risk:0,cost:1,refund:0,
+  pros:['장기요양 등급(1~5등급·인지지원) 연계 보장','간병인 비용·생활자금 대비'],cons:['경증·중증 지급 조건 차이 확인','해약환급금 미지급형이 많음'],talk:'“자녀에게 부담 주지 않고 간병받을 수 있는 돈을 미리 마련해 두는 겁니다.”'},
+ {id:'kid',g:'자녀',n:'어린이·자녀보험',d:'자녀의 질병·상해·입원·수술 보장 (부모 보험에 자녀 특약도 가능)',m:{child:3,health:1,medical:1},min:3,age:[0,60],pay:'m',uw:'ok',risk:0,cost:1,refund:0,forKids:true,
+  pros:['어릴 때 가입해 낮은 보험료로 오래 보장','부모 보험의 자녀 특약과 비교 가능'],cons:['보장 만기·갱신 여부 확인','자녀 명의 실손 별도 확인'],talk:'“아이 보장은 일찍, 길게 준비할수록 보험료가 낮습니다.”'}
+];
+const TMAP=Object.fromEntries(T.map(t=>[t.id,t]));
+
+// ───────── 상태 ─────────
+const $=id=>document.getElementById(id);
+const st={sex:'M',spouse:'1',health:'ok',term:'10',risk:'1',pref:'bal',usd:'0',silson:'1',needs:['estate','pension']};
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const won=v=>{v=Math.round(v);if(Math.abs(v)>=10000){const e=Math.floor(v/10000),r=Math.round(v%10000);return e+'억'+(r?' '+r.toLocaleString()+'만':'')+'원'}return v.toLocaleString()+'만원'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ───────── 상품 라이브러리 (이 기기 localStorage) ─────────
+const LKEY='fq-needsfit-lib-v1';
+let LIB=null;
+try{LIB=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){LIB=null}
+function libProducts(){return (LIB&&Array.isArray(LIB.products))?LIB.products:[]}
+function showLib(){
+ const p=libProducts();
+ $('libSum').textContent=p.length?`${p.length}개 상품 등록됨`:'미등록 · 유형으로만 제안';
+ $('libSt').innerHTML=p.length?`<b>${p.length}개 상품</b> 등록됨 · ${esc(LIB.basis||'기준일 미표시')}${LIB.updated?' · 갱신 '+esc(LIB.updated):''}`:'등록된 상품이 없습니다. 지금은 상품 유형으로만 제안합니다.';
+}
+function setLib(obj){
+ if(!obj||!Array.isArray(obj.products))throw new Error('products 배열이 없습니다');
+ const bad=obj.products.filter(p=>!p.name||!TMAP[p.type]);
+ if(bad.length)throw new Error(`유형(type)을 알 수 없는 상품 ${bad.length}개: `+bad.slice(0,3).map(p=>p.name||'(이름 없음)').join(', '));
+ LIB=obj;localStorage.setItem(LKEY,JSON.stringify(obj));showLib();render();
+}
+$('libFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{setLib(JSON.parse(r.result));alertBox('상품 자료를 등록했습니다.')}catch(err){alertBox('불러오지 못했습니다: '+err.message)}};r.readAsText(f,'utf-8');e.target.value=''});
+$('libPasteBtn').onclick=()=>{$('libPaste').hidden=!$('libPaste').hidden;$('libPasteOk').hidden=$('libPaste').hidden};
+$('libPasteOk').onclick=()=>{try{setLib(JSON.parse($('libPaste').value));$('libPaste').value='';$('libPaste').hidden=$('libPasteOk').hidden=true;alertBox('상품 자료를 등록했습니다.')}catch(err){alertBox('등록하지 못했습니다: '+err.message)}};
+$('libClear').onclick=()=>{LIB=null;localStorage.removeItem(LKEY);showLib();render()};
+$('libTpl').onclick=()=>{
+ const tpl={basis:'2027.01 판매 상품 기준',updated:new Date().toISOString().slice(0,10),
+  types:Object.fromEntries(T.map(t=>[t.id,t.n])),
+  products:[{name:'(상품명)',type:'wl_low',channel:'대면',ageMin:15,ageMax:70,minMonthly:10,minLump:0,payTerms:[10,15,20],health:'ok',features:['핵심 특징 1','핵심 특징 2'],cautions:['유의사항'],docs:[{label:'상품요약서',url:'https://'}],note:''}]};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'}));a.download='니즈핏_상품데이터_양식.json';a.click();
+};
+function alertBox(msg){const s=$('libSt');s.textContent=msg;setTimeout(showLib,3500)}
+
+// ───────── 입력 UI ─────────
+function drawNeeds(){
+ $('needs').innerHTML=NEEDS.map(([k,n,s])=>{const i=st.needs.indexOf(k);return `<button type="button" class="need${i>=0?' on':''}" data-n="${k}" aria-pressed="${i>=0}"><i>${i>=0?i+1:''}</i><b>${n}</b><small>${s}</small></button>`}).join('');
+}
+$('needs').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n,i=st.needs.indexOf(k);if(i>=0)st.needs.splice(i,1);else st.needs.push(k);drawNeeds();render()});
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st[g.dataset.k]=b.dataset.v;render()}));
+document.querySelectorAll('.form input:not([type=file]),.form select').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('showres',b.dataset.tab==='res');scrollTo(0,0)});
+$('goRes').onclick=()=>document.querySelector('.tabs [data-tab=res]').click();
+$('bPrint').onclick=()=>print();
+$('bReset').onclick=()=>{if(!confirmReset())return;location.reload()};
+function confirmReset(){return true}
+
+// ───────── 계산 ─────────
+const W=[1,.7,.5,.35,.25,.2,.15,.1,.1,.1,.1,.1];
+function inheritTax(estate,spouse){ // 만원, 현행 상속세율 간이 추정
+ const ded=spouse?100000:50000;const b=Math.max(0,estate-ded);
+ const br=[[10000,.1,0],[50000,.2,1000],[100000,.3,6000],[300000,.4,16000],[1e12,.5,46000]];
+ for(const [lim,r,d] of br){if(b<=lim)return Math.max(0,(b*r-d)*.97)}return 0;
+}
+function fvMonthly(pmt,yrs,r){const i=r/12,n=yrs*12;return i?pmt*((1+i)**n-1)/i:pmt*n}
+function annuityPmt(pv,yrs,r){const i=r/12,n=yrs*12;return i?pv*i/(1-(1+i)**-n):pv/n}
+
+function calc(){
+ const age=num('age'),kids=num('kids'),kidAge=num('kidAge'),job=$('job').value;
+ const monthly=num('monthly'),lump=num('lump'),term=+st.term,risk=+st.risk,health=st.health;
+ const income=num('income'),cur=num('cur');
+ const needs=st.needs.slice();
+ // 니즈 자동 보강: 비어 있으면 생애주기 기본값
+ let auto=false;
+ if(!needs.length){auto=true;if(age<35)needs.push('health','saving','pension');else if(age<55)needs.push('death','pension','health');else needs.push('pension','care','estate')}
+ const wN={};needs.forEach((k,i)=>wN[k]=W[i]||.1);
+ const lib=libProducts();
+ const res=T.map(t=>{
+  let s=0,max=0,why=[];
+  needs.forEach(k=>{const v=t.m[k]||0;s+=v*wN[k];max+=3*wN[k];if(v>=2)why.push(NEED_NAME[k])});
+  if(!s)return null;
+  let fit=s/max*100,flags=[],ok=true;
+  // 나이
+  if(age<t.age[0]||age>t.age[1]){ok=false;flags.push(`가입나이 일반 범위(${t.age[0]}~${t.age[1]}세) 밖`)}
+  // 직업
+  if(t.jobs&&!t.jobs.includes(job)){if(t.id==='ceo'){ok=false;flags.push('법인 대표·임원 대상')}else{fit*=.8;flags.push('소득공제 효과가 작을 수 있음')}}
+  if(t.forKids&&!kids){ok=false;flags.push('자녀 없음')}
+  // 건강
+  if(health==='sick'){if(t.uw==='ok'){fit*=.55;flags.push('일반심사 거절·부담보 가능성')}if(t.uw==='easy')fit*=1.15}
+  else if(health==='mild'){if(t.uw==='ok'){fit*=.85;flags.push('일반심사 조건부 가능성, 간편심사와 비교')}if(t.uw==='easy')fit*=1.08}
+  else if(t.uw==='easy')fit*=.75;
+  // 투자성향 (적합성 원칙)
+  if(t.risk>risk){if(t.risk===2){fit*=risk===1?.6:.25;flags.push('투자성향이 적극투자형이 아니면 권유 제한 (적합성 원칙)')}else{fit*=.85;flags.push('환율 변동 설명 필요')}}
+  // 달러
+  if((t.id==='wl_usd'||t.id==='usd_sav')&&st.usd!=='1'){fit*=.45;}
+  // 보험료·환급 선호
+  if(st.pref==='cheap'){fit*=t.cost===1?1.08:t.cost===3?.88:1;if(t.refund===0&&(t.g==='종신'||t.g==='연금'))fit*=1.06}
+  if(st.pref==='refund'){fit*=t.refund>=2?1.1:t.refund===0?.78:1}
+  // 납입 여력
+  const canM=t.pay!=='l'&&monthly>=t.min, canL=(t.pay==='b'||t.pay==='l')&&lump>=(t.lmin||1e9);
+  if(!canM&&!canL){fit*=.55;flags.push(t.pay==='l'?`일시납 ${won(t.lmin)} 이상 필요`:`월 ${won(t.min)} 이상이 일반적`)}
+  if(t.pay==='l'&&canL)fit*=1.1;
+  if(canL&&t.pay==='b'&&lump>=t.lmin)fit*=1.04;
+  // 기간·나이
+  if(t.id==='term'&&age>=55)fit*=.7;
+  if((t.id==='pen_var'||t.id==='vul')&&term<10){fit*=.7;flags.push('10년 이상 유지가 전제')}
+  if(t.id==='sav_fix'&&term<10){fit*=.85;flags.push('비과세는 10년 유지 조건')}
+  if(t.id==='pen_long'&&age>50)fit*=.85;
+  if(t.id==='pen_now'&&age<55)fit*=.8;
+  if(t.id==='silson'&&st.silson==='1'){fit*=.15;flags.push('이미 실손 보유')}
+  if(t.id==='pen_tax'&&age>=60)fit*=.8;
+  // 등록 상품 매칭
+  const mine=lib.filter(p=>p.type===t.id).map(p=>{
+   const iss=[];
+   if(p.ageMin!=null&&age<p.ageMin||p.ageMax!=null&&age>p.ageMax)iss.push('가입나이 '+(p.ageMin??'')+'~'+(p.ageMax??'')+'세');
+   if(p.minMonthly&&monthly<p.minMonthly&&!(p.minLump&&lump>=p.minLump))iss.push('최소 월 '+won(p.minMonthly));
+   if(p.health==='ok'&&health==='sick')iss.push('일반심사');
+   return {p,iss};
+  }).sort((a,b)=>a.iss.length-b.iss.length);
+  return {t,fit:Math.min(99,Math.round(fit)),ok,flags,why,mine,canM,canL};
+ }).filter(Boolean).filter(r=>r.ok).sort((a,b)=>b.fit-a.fit);
+ const bestFit=res.length?res[0].fit:1;res.forEach(r=>r.score=Math.max(1,Math.round(r.fit/bestFit*97)));
+
+ // 니즈별 대표 유형 (중복 없이)
+ const pick={};const used=new Set();
+ needs.forEach(k=>{const c=res.filter(r=>(r.t.m[k]||0)>=2&&!used.has(r.t.id)&&r.t.pay!=='l'&&r.canM).sort((a,b)=>(b.t.m[k]-a.t.m[k])*30+(b.fit-a.fit))[0]
+  ||res.filter(r=>(r.t.m[k]||0)>=2&&r.t.pay!=='l')[0];if(c){pick[k]=c;used.add(c.t.id)}});
+
+ // 필요자금
+ const living=num('living'),debt=num('debt'),hasDeath=num('hasDeath'),hasCancer=num('hasCancer');
+ const yrsKid=kids?Math.max(5,25-kidAge):(st.spouse==='1'?5:3);
+ const needDeath=Math.max(0,Math.round(living*12*.7*yrsKid+debt-hasDeath));
+ const retAge=Math.max(age+1,num('retAge'));
+ const penGap=Math.max(0,num('wantPen')-num('pubPen'));
+ const yrsToRet=retAge-age;
+ const tax=inheritTax(num('estate'),st.spouse==='1');
+ const cancerTarget=Math.max(3000,income?Math.round(income*12):5000);
+ const needCancer=Math.max(0,cancerTarget-hasCancer);
+
+ // 설계안
+ const top=needs.filter(k=>pick[k]).slice(0,4);
+ function planOf(shares,variant){
+  let rows=[];let rem=monthly;
+  const items=top.map((k,i)=>({k,r:pick[k],sh:shares[i]||0})).filter(x=>x.sh>0);
+  // 실속형: 더 저렴한 대체 유형
+  if(variant==='lite')items.forEach(x=>{const alt={wl_std:'wl_low',wl_life:'wl_low',wl_usd:'wl_low',pen_var:'pen_fix',vul:'sav_fix'}[x.r.t.id];if(x.k==='death')x.r=res.find(r=>r.t.id==='term')||x.r;else if(alt){const a=res.find(r=>r.t.id===alt);if(a&&(a.t.m[x.k]||0)>=2)x.r=a}});
+  const tot=items.reduce((s,x)=>s+x.sh,0)||1;
+  const budget=variant==='lite'?monthly*.8:monthly;
+  items.forEach(x=>{
+   const t=x.r.t;if(t.pay==='l')return;
+   let amt=Math.round(budget*x.sh/tot);
+   if(amt<t.min){amt=0}
+   if(amt>0)rows.push({k:x.k,t,amt,mode:'월'});
+  });
+  // 최소보험료 미달분 재배분
+  const spent=rows.reduce((s,r)=>s+r.amt,0);
+  if(rows.length)rows[0].amt+=Math.round(budget)-spent;
+  // 일시납
+  if(lump>0){
+   const lc=['pen_now','pen_fix','sav_fix','usd_sav'].map(id=>res.find(r=>r.t.id===id)).filter(r=>r&&lump>=(r.t.lmin||1e9))
+    .sort((a,b)=>{const sc=r=>needs.reduce((s,k)=>s+(r.t.m[k]||0)*(wN[k]||0),0);return sc(b)-sc(a)});
+   if(lc[0])rows.push({k:'lump',t:lc[0].t,amt:lump,mode:'일시납'});
+  }
+  return rows;
+ }
+ const plans=[
+  {id:'A',n:'니즈 집중형',d:'1순위 니즈에 가장 많은 비중',rows:planOf([.6,.25,.15,0])},
+  {id:'B',n:'균형형',d:'고객이 말한 니즈를 고르게',rows:planOf([.4,.3,.2,.1])},
+  {id:'C',n:'실속형',d:'저렴한 구조 + 예산의 20% 여유',rows:planOf([.55,.3,.15,0],'lite')}
+ ];
+ const recPlan=needs.length<=1?'A':(income&&monthly>income*.2?'C':'B');
+
+ // 경고
+ const warns=[];
+ if(income){const tot=monthly+cur;if(tot>income*.2)warns.push(`월 보험료 합계(기존 ${won(cur)} 포함 ${won(tot)})가 월 소득의 ${Math.round(tot/income*100)}%입니다. 일반적인 상한(20%)을 넘어 유지가 어려울 수 있습니다.`)}
+ if(needs.includes('saving')&&term<=5)warns.push('5년 안에 쓸 목돈은 보험보다 예·적금이 유리할 수 있습니다. 보험은 초기 사업비 때문에 단기 해지 시 원금 손실이 납니다.');
+ if(+st.risk<2&&needs.includes('invest'))warns.push('투자수익을 원하지만 투자성향이 적극투자형이 아닙니다. 변액보험 권유 전 적합성 진단을 다시 확인하세요.');
+ if(cur>0)warns.push('기존 계약을 해지하고 새로 가입하게 하는 경우 「비교안내 의무」 대상입니다. 기존 계약 유지가 유리한지 먼저 비교하세요 (부당 승환 금지).');
+ return {age,needs,auto,res,pick,plans,recPlan,warns,needDeath,yrsKid,penGap,yrsToRet,retAge,tax,needCancer,cancerTarget,monthly,lump,term,lib};
+}
+
+// ───────── 출력 ─────────
+let LAST=null;
+function render(){
+ const c=calc();LAST=c;
+ const R=$('res');
+ const best=c.res[0];
+ const planTot=p=>p.rows.filter(r=>r.mode==='월').reduce((s,r)=>s+r.amt,0);
+ // 필요자금 카드
+ const sz=[];
+ if(c.needs.includes('death'))sz.push(`<div class="szc ${c.needDeath>0?'bad':'good'}"><span>추가로 필요한 사망보장</span><b>${won(c.needDeath)}</b><small>생활비 70% × ${c.yrsKid}년 + 대출 − 기존 보장</small></div>`);
+ if(c.needs.includes('estate'))sz.push(`<div class="szc ${c.tax>0?'bad':'good'}"><span>예상 상속세 (납부 재원)</span><b>${c.tax?won(c.tax):'입력 필요'}</b><small>${c.tax?'일괄·배우자 공제만 반영한 간이 추정 (현행 세율, 신고공제 3%)':'5번 항목에 예상 상속재산을 넣어 주세요'}</small></div>`);
+ if(c.needs.includes('pension')){
+  const r=.025, n=Math.max(1,Math.min(+c.term>=20?20:+c.term,c.yrsToRet)), defer=Math.max(0,c.yrsToRet-n);
+  const pvNeed=c.penGap?c.penGap/annuityPmt(1,20,r):0; // 개시 시점에 필요한 적립금
+  const req=pvNeed?pvNeed/(1+r)**defer/fvMonthly(1,n,r):0;
+sz.push(`<div class="szc ${c.penGap>0?'bad':'good'}"><span>노후 월 부족액 (${c.retAge}세부터)</span><b>${won(c.penGap)}</b><small>${c.penGap?`20년간 채우려면 개시 때 약 ${won(pvNeed)} 필요 → 월 약 ${won(req)}씩 ${n}년 납입 (연 2.5% 가정, 사업비·세금 미반영)`:'국민·퇴직연금으로 목표 생활비 충족'}</small></div>`);
+ }
+ if(c.needs.includes('health'))sz.push(`<div class="szc ${c.needCancer>0?'bad':'good'}"><span>추가로 필요한 암 진단비</span><b>${won(c.needCancer)}</b><small>상담 기준값 ${won(c.cancerTarget)} (연소득 1년치 또는 5천만원) − 기존</small></div>`);
+
+ if(!best){R.innerHTML=`<div class="card empty">입력 조건에 맞는 상품 유형이 없습니다. 니즈나 나이를 확인해 주세요.</div>`;return}
+ const top=c.res.slice(0,6);
+ const pc=(r,i)=>{
+  const t=r.t;
+  const mine=r.mine.length?`<div class="mine">${r.mine.slice(0,3).map(m=>`<div><b>✓ ${esc(m.p.name)}</b>${m.p.channel?' · '+esc(m.p.channel):''}${m.iss.length?` <span class="tag w">${esc(m.iss.join(' · '))}</span>`:' <span class="tag g">조건 충족</span>'}${(m.p.features||[]).length?`<br><span class="note">${esc(m.p.features.slice(0,3).join(' · '))}</span>`:''}${(m.p.docs||[]).filter(d=>d.url&&d.url!=='https://').map(d=>` <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label||'자료')}</a>`).join('')}</div>`).join('')}</div>`
+   :(c.lib.length?`<div class="mine note">등록된 상품 중 이 유형은 없습니다.</div>`:'');
+  return `<article class="pc${i===0?' top1':''}"><div class="pch"><div class="no">${i+1}</div><div><h4>${esc(t.n)}</h4><p>${esc(t.d)}</p></div><div class="fit"><b>${r.score}</b>적합도</div></div>
+  <div class="bar"><i style="width:${r.score}%"></i></div>
+  <div class="tags"><span class="tag">${t.g}</span>${r.why.map(w=>`<span class="tag n">${w}</span>`).join('')}${t.uw==='easy'?'<span class="tag n">간편심사</span>':''}${t.risk===2?'<span class="tag w">투자형 · 원금손실 가능</span>':''}${t.refund===0&&t.g!=='건강'&&t.g!=='간병'&&t.g!=='자녀'?'<span class="tag w">중도 해지 환급 적음</span>':''}${r.flags.map(f=>`<span class="tag w">${esc(f)}</span>`).join('')}</div>
+  <ul>${t.pros.map(p=>`<li>${esc(p)}</li>`).join('')}${t.cons.map(p=>`<li style="color:var(--red)">${esc(p)}</li>`).join('')}</ul>
+  <div class="why"><b>상담 화법</b> ${esc(t.talk)}</div>${mine}</article>`;
+ };
+ const plansHtml=c.plans.map(p=>{
+  const m=planTot(p);
+  return `<div class="plan${p.id===c.recPlan?' rec':''}"><h4>설계안 ${p.id} · ${p.n}${p.id===c.recPlan?' <span class="tag">추천</span>':''}</h4><p class="sub">${p.d}</p>
+  ${p.rows.length?`<table>${p.rows.map(r=>`<tr><td>${esc(r.t.n)}<br><span class="note">${r.k==='lump'?'일시납 목돈':NEED_NAME[r.k]||''}</span></td><td>${r.mode==='일시납'?'일시납 ':'월 '}${won(r.amt)}</td></tr>`).join('')}</table>`:'<p class="note">월 납입액이 각 유형의 일반적인 최소 보험료보다 적습니다.</p>'}
+  <div class="sum"><span>월 합계</span><span>${won(m)}</span></div>${p.id==='C'&&c.monthly?`<p class="note">여유 ${won(c.monthly-m)}은 비상자금·실손 등 기본 보장 점검에</p>`:''}</div>`}).join('');
+
+ R.innerHTML=`
+ <div class="card hero">
+  <h2>${c.auto?'생애주기 기준 ':'고객 니즈 기준 '}최적 제안</h2>
+  <p class="lead">${c.age}세 · ${c.needs.map((k,i)=>`${i+1}순위 ${NEED_NAME[k]}`).join(' · ')}${c.auto?' (니즈 미선택: 나이에 맞춰 자동 설정)':''}</p>
+  <div class="kpis">
+   <div class="kpi"><span>가장 적합한 상품 유형</span><b>${esc(best.t.n)}</b></div>
+   <div class="kpi"><span>월 납입 가능액</span><b>${won(c.monthly)}</b></div>
+   <div class="kpi"><span>일시납 가능액</span><b>${c.lump?won(c.lump):'없음'}</b></div>
+   <div class="kpi ${c.lib.length?'good':''}"><span>등록 상품 매칭</span><b>${c.lib.length?c.res.reduce((s,r)=>s+r.mine.length,0)+'개 후보':'유형 제안'}</b></div>
+  </div>
+ </div>
+ ${c.warns.length?`<div class="warn">${c.warns.map(w=>'⚠ '+esc(w)).join('<br>')}</div>`:''}
+ ${sz.length?`<div class="card"><h2>필요자금 한눈에</h2><p class="lead">고객과 함께 보는 숫자입니다. 5번 항목에서 바꿀 수 있습니다.</p><div class="sz">${sz.join('')}</div></div>`:''}
+ <div class="card"><h2>추천 설계안 3가지</h2><p class="lead">월 ${won(c.monthly)}${c.lump?` + 일시납 ${won(c.lump)}`:''}을 니즈 우선순위대로 나눈 예시입니다. 실제 보험료는 나이·성별·가입금액에 따라 설계 시스템에서 확정하세요.</p><div class="plans">${plansHtml}</div></div>
+ <div class="card"><h2>니즈 적합도 순위</h2><p class="lead">${T.length}개 상품 유형을 고객의 니즈·나이·건강·성향·납입 여력으로 점수화했습니다 (1위 = 97 기준 상대 점수).${c.lib.length?' 등록된 실제 상품이 유형 아래에 표시됩니다.':' 상품 자료를 불러오면 유형마다 실제 상품 후보가 붙습니다.'}</p><div class="rank">${top.map(pc).join('')}</div></div>
+ <div class="card"><h2>판매 전 확인 (금융소비자보호법)</h2><p class="lead">상담 기록용 체크리스트입니다.</p>
+  <ul class="chk">
+   <li><input type="checkbox" id="c1"><label for="c1">적합성 진단: 연령·재산·소득·가입 목적·투자성향 확인 후 부적합 상품은 권유하지 않음</label></li>
+   <li><input type="checkbox" id="c2"><label for="c2">설명의무: 상품설명서·약관 주요 내용, 해지환급금 예시, 보험료 납입면제 조건 설명</label></li>
+   <li><input type="checkbox" id="c3"><label for="c3">해약환급금 미지급·일부지급형이면 중도 해지 시 손실을 별도 설명하고 확인받음</label></li>
+   <li><input type="checkbox" id="c4"><label for="c4">변액보험: 원금 손실 가능성, 예금자보호 대상 아님, 적합성 진단 결과 확인</label></li>
+   <li><input type="checkbox" id="c5"><label for="c5">기존 계약 해지 후 신규 가입이면 비교안내 확인서 작성 (부당 승환 금지)</label></li>
+   <li><input type="checkbox" id="c6"><label for="c6">청약철회권(보험증권 받은 날부터 15일, 청약일부터 30일 이내) 안내</label></li>
+  </ul>
+ </div>
+ <p class="note">이 결과는 상담을 돕는 일반 상품 유형별 참고자료이며 특정 보험회사의 상품 광고나 권유가 아닙니다. 적합도·필요자금·설계안 금액은 단순화한 추정입니다. 세제 내용은 2026년 12월 현행 세법 기준이며 개정될 수 있습니다. 실제 가입 가능 여부·보험료·보장 내용은 해당 상품의 상품설명서와 약관, 보험회사 심사 결과에 따릅니다. ${c.lib.length&&LIB.basis?'등록 상품 자료: '+esc(LIB.basis)+'.':''} · 금융동행연구소 · 헬라그룹</p>`;
+}
+
+// ───────── 요약 복사 ─────────
+$('bCopy').onclick=()=>{
+ const c=LAST;if(!c)return;
+ const lines=[`[FQ 니즈핏 플래너 상담 요약]`,`${c.age}세 · 니즈: ${c.needs.map((k,i)=>`${i+1}.${NEED_NAME[k]}`).join(' ')}`,`월 ${won(c.monthly)}${c.lump?` · 일시납 ${won(c.lump)}`:''}`,'',`추천 유형`];
+ c.res.slice(0,3).forEach((r,i)=>{lines.push(`${i+1}) ${r.t.n} (적합도 ${r.score})${r.mine[0]?' → '+r.mine[0].p.name:''}`)});
+ const p=c.plans.find(p=>p.id===c.recPlan);lines.push('',`추천 설계안 ${p.id} · ${p.n}`);p.rows.forEach(r=>lines.push(`- ${r.t.n}: ${r.mode==='일시납'?'일시납':'월'} ${won(r.amt)}`));
+ lines.push('','※ 참고용 추정이며 실제 보험료·보장은 상품설명서와 약관을 따릅니다. 헬라그룹 금융동행연구소');
+ const txt=lines.join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('bCopy').textContent='복사됨 ✓';setTimeout(()=>$('bCopy').textContent='요약 복사',1800)}).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()});
+};
+
+drawNeeds();showLib();render();
+})();
+</script>
+</body>
+</html>
