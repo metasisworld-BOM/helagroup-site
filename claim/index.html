@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숨은 보험금 청구 도우미 · 병원 다녀왔다면 1분 확인 | 헬라그룹 금융동행연구소</title>
+<meta name="description" content="최근 3년 안에 병원·약국·치과에 다녀왔다면 받을 수 있는 보험금이 남아 있을 수 있습니다. 해당하는 일만 고르면 확인할 보험금, 준비 서류, 청구 기한과 방법을 바로 알려 드립니다. 회원가입 없이 무료입니다.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="헬라그룹 쉼과동행">
+<meta property="og:title" content="숨은 보험금 청구 도우미 · 병원 다녀왔다면 1분 확인">
+<meta property="og:description" content="해당하는 일만 고르면 확인할 보험금, 준비 서류, 청구 기한과 방법을 바로 알려 드립니다. 회원가입 없이 무료.">
+<meta property="og:url" content="https://helagroup.co.kr/claim/"><meta property="og:image" content="https://helagroup.co.kr/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="canonical" href="https://helagroup.co.kr/claim/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<script>if(!/helagroup\.co\.kr$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}</script>
+<style>
+/* 숨은 보험금 청구 도우미: 고객이 스스로 체크 → 확인할 보험금·서류·기한을 바로 보여 주고, 원하는 사람만 상담 요청(리드).
+   건강 정보(체크한 진료 항목)는 브라우저에서만 쓰고 서버로 보내지 않는다. MMC 네이비 + 골드. */
+:root{--bg:#FAF6EE;--card:#fff;--ink:#13233F;--mut:#5d6678;--line:#e6dfd0;--navy:#13233F;--gold:#A8823A;--goldf:#f5ecd5;--red:#c8442f;--redf:#fbe3de;--ok:#2f7a55;--okf:#e2f2e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+.bar{background:#0b1730;color:#F3EEE3;font:500 14px/1.4 "Noto Sans KR",sans-serif}
+.bar div{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.bar a{text-decoration:none;color:#F3EEE3}.bar a.h{font-weight:700;margin-right:auto}
+.hero{background:var(--navy);color:#F3EEE3;padding:34px 16px 30px}
+.hero .in{max-width:880px;margin:0 auto}
+.eyebrow{font-size:13px;color:#E6CB84;font-weight:700;letter-spacing:.02em}
+.hero h1{font-size:clamp(26px,5vw,36px);margin:6px 0 10px;color:#fff}
+.hero p{margin:0;color:#cfd6e4;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;border:1px solid rgba(230,203,132,.5);color:#E6CB84;border-radius:99px;padding:4px 12px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(19,35,63,.06);padding:22px;margin-bottom:18px}
+.qn{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.qn b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px}
+.qn h2{font-size:19px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px 36px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fffdf8;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#cdb98d}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.opt b{display:block;font-size:15px}.opt small{display:block;color:var(--mut);font-size:13px;line-height:1.45}
+.opt:has(input:checked){border-color:var(--navy);background:#eef2f9}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;background:#fffdf8;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.seg label:has(input:focus-visible),.opt:has(input:focus-visible){outline:3px solid #E6CB84;outline-offset:2px}
+.sub{font-weight:700;font-size:14px;margin:14px 0 8px}
+.go{display:block;width:100%;border:0;cursor:pointer;font:700 17px "Noto Sans KR",sans-serif;padding:15px;border-radius:12px;background:var(--navy);color:#fff;text-align:center;text-decoration:none}
+.go.gold{background:var(--gold)}
+.go:disabled{opacity:.6}
+.msg{min-height:22px;color:var(--red);font-size:14px;margin:10px 0 0}
+#res{scroll-margin-top:12px}
+.sum{background:var(--navy);color:#fff;border:0}
+.sum h2{font-size:22px;color:#fff}.sum p{margin:8px 0 0;color:#cfd6e4}
+.big{font:900 44px/1 "Noto Sans KR",sans-serif;color:#E6CB84}
+.alert{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.alert.red{background:var(--redf);color:#7a2617}.alert.gold{background:var(--goldf);color:#5c4517}.alert.ok{background:var(--okf);color:#1d4f37}
+.item{border-left:4px solid var(--gold)}
+.item h3{font-size:18px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-size:13px;font-weight:700;background:var(--goldf);color:#5c4517;border-radius:8px;padding:3px 10px}
+.tags span.off{background:#eee;color:#888;text-decoration:line-through;font-weight:500}
+.item dl{margin:0;display:grid;grid-template-columns:84px 1fr;gap:6px 10px;font-size:15px}
+.item dt{color:var(--mut);font-weight:700}.item dd{margin:0}
+.tip{margin-top:10px;font-size:14px;background:#f4f6fa;border-radius:10px;padding:10px 12px}
+ol.how{margin:6px 0 0;padding-left:22px}ol.how li{margin:0 0 10px}ol.how b{display:block}
+.lead h2{font-size:21px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.f label.t{font-weight:700;font-size:14px;display:block}.f label.t em{color:var(--red);font-style:normal}
+.f input[type=text],.f input[type=tel],.f select{display:block;width:100%;margin-top:6px;font:16px "Noto Sans KR",sans-serif;padding:11px 13px;border:1.5px solid #d6cdb8;border-radius:10px;background:#fffdf8;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,130,58,.2)}
+.cons{margin:16px 0;display:grid;gap:10px}
+.ck{display:flex;gap:10px;align-items:flex-start;background:#f7f3ea;border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.55;cursor:pointer}
+.ck input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.disc{font-size:13px;color:var(--mut);line-height:1.6}
+details.fc{background:#fff;border:1px dashed #cdb98d;border-radius:14px;padding:14px 18px}
+details.fc summary{cursor:pointer;font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row input{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border:1.5px solid #d6cdb8;border-radius:10px}
+.row button{border:0;border-radius:10px;padding:10px 16px;background:var(--navy);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.out{word-break:break-all;background:#f4f6fa;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head><body>
+<div class="bar"><div>
+<a class="h" href="/">쉼과동행 <span style="color:#E6CB84;font-weight:500">by HELAGROUP</span></a>
+<a href="/fincheck/">재정검진</a><a href="/claim/" style="color:#E6CB84">보험금 청구 도우미</a><a href="/policyfund/">정책자금</a><a href="/sapa/">중대재해</a><a href="/iso/">ISO인증</a><a href="/#contact" style="color:#E6CB84;font-weight:700">문의</a>
+</div></div>
+
+<header class="hero"><div class="in">
+<div class="eyebrow">금융동행연구소 · 금융동행 FQ클래스</div>
+<h1>병원 다녀오셨나요?<br>놓친 보험금, 1분이면 확인됩니다</h1>
+<p>최근 3년 안에 있었던 일을 고르기만 하면, 확인해 볼 보험금과 준비할 서류, 청구 기한과 방법을 바로 알려 드립니다.</p>
+<div class="chips"><span>회원가입 없음</span><span>무료</span><span>고른 내용은 저장·전송되지 않아요</span></div>
+</div></header>
+
+<main>
+<form id="q" novalidate>
+<section class="card">
+<div class="qn"><b>1</b><h2>최근 3년 안에 해당하는 일을 모두 골라 주세요</h2></div>
+<p class="hint">본인과 가족 모두 해당됩니다. 작은 진료도 빠짐없이 골라 보세요.</p>
+<div class="opts" id="sit"></div>
+</section>
+
+<section class="card">
+<div class="qn"><b>2</b><h2>그중 가장 오래된 일은 언제쯤인가요?</h2></div>
+<p class="hint">보험금은 사고나 진료가 있었던 날부터 3년이 지나면 청구하기 어렵습니다.</p>
+<div class="seg" id="when">
+<label><input type="radio" name="when" value="1">1년 이내</label>
+<label><input type="radio" name="when" value="2">1~2년 전</label>
+<label><input type="radio" name="when" value="3">2~3년 전</label>
+<label><input type="radio" name="when" value="4">3년이 넘었어요</label>
+</div>
+</section>
+
+<section class="card">
+<div class="qn"><b>3</b><h2>가입한 보험을 아는 대로 알려 주세요</h2></div>
+<p class="hint">잘 몰라도 괜찮습니다. 결과에서 가입 보험을 한 번에 찾는 방법도 알려 드려요.</p>
+<div class="sub">실손의료보험(실비)</div>
+<div class="seg">
+<label><input type="radio" name="sil" value="y">있어요</label>
+<label><input type="radio" name="sil" value="n">없어요</label>
+<label><input type="radio" name="sil" value="u" checked>잘 모르겠어요</label>
+</div>
+<div class="sub">그 밖의 보험 (여러 개 고를 수 있어요)</div>
+<div class="seg" id="ins">
+<label><input type="checkbox" name="ins" value="health">건강·종합보험</label>
+<label><input type="checkbox" name="ins" value="cancer">암보험</label>
+<label><input type="checkbox" name="ins" value="kid">어린이보험</label>
+<label><input type="checkbox" name="ins" value="driver">운전자보험</label>
+<label><input type="checkbox" name="ins" value="dental">치아보험</label>
+<label><input type="checkbox" name="ins" value="life">종신·정기보험</label>
+<label><input type="checkbox" name="ins" value="unk">잘 모르겠어요</label>
+</div>
+</section>
+<button class="go" id="qb">결과 보기</button>
+<p class="msg" id="qm" role="status"></p>
+</form>
+
+<div id="res" hidden></div>
+
+<section class="card lead" id="lead" hidden>
+<h2>청구 서류 준비, 무료로 도와드릴게요</h2>
+<p style="margin:0 0 14px;color:var(--mut)">금융동행연구소와 함께하는 전문 상담사(FC)가 연락드려 어떤 서류를 어디서 떼면 되는지, 가입한 보험에서 무엇을 청구할 수 있는지 안내해 드립니다. 상담은 무료이고, 원하지 않으면 상품 권유를 하지 않습니다.</p>
+<form class="f" id="lf" novalidate>
+<div class="grid">
+<label class="t">이름 <em>*</em><input type="text" name="name" maxlength="50" autocomplete="name"></label>
+<label class="t">연락처 <em>*</em><input type="tel" name="phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+<label class="t">연락 받기 좋은 시간<select name="time"><option>아무 때나</option><option>오전 (9~12시)</option><option>오후 (12~18시)</option><option>저녁 (18~21시)</option></select></label>
+<label class="t">사는 지역<input type="text" name="area" maxlength="50" placeholder="예) 서울 강남구 (선택)"></label>
+</div>
+<div class="sub">도움 받고 싶은 내용</div>
+<div class="seg">
+<label><input type="checkbox" name="help" value="보험금 청구 서류 안내" checked>보험금 청구 서류 안내</label>
+<label><input type="checkbox" name="help" value="가입한 보험 찾기">가입한 보험 찾기</label>
+<label><input type="checkbox" name="help" value="보장 점검">내 보장 점검</label>
+</div>
+<input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div class="cons">
+<label class="ck"><input type="checkbox" name="agree"><span><b>[필수] 개인정보 수집·이용 동의</b><br>수집 항목: 이름, 연락처, 연락 희망 시간, 지역, 도움 받을 내용 / 목적: 보험금 청구 안내 상담 연락 / 보유 기간: 상담 종료 후 1년 또는 삭제 요청 시까지. 동의하지 않을 수 있으며, 이 경우 상담 요청을 할 수 없습니다.</span></label>
+<label class="ck"><input type="checkbox" name="third"><span><b>[필수] 개인정보 제3자 제공 동의</b><br>제공받는 자: 헬라그룹 금융동행연구소와 제휴한 보험설계사(담당 FC) / 항목: 이름, 연락처, 연락 희망 시간, 지역, 도움 받을 내용 / 목적: 상담 연락과 청구 서류 안내 / 보유 기간: 상담 종료 후 1년 또는 삭제 요청 시까지.</span></label>
+<label class="ck"><input type="checkbox" name="mkt"><span><b>[선택] 보장 점검·보험 상품 안내 수신 동의</b><br>상담 중이나 이후에 보장 점검 결과와 보험 상품 안내를 전화·문자로 받습니다. 동의하지 않아도 청구 안내 상담은 받을 수 있습니다.</span></label>
+</div>
+<button class="go gold" id="lb">무료 상담 요청하기</button>
+<p class="msg" id="lm" role="status"></p>
+<p class="note">위에서 고른 진료 내용과 보험 정보는 보내지 않습니다. 이름과 연락처, 위의 선택 항목만 전달됩니다.</p>
+</form>
+<div id="ldone" hidden><h2>요청이 접수되었습니다</h2><p>담당 상담사가 영업일 기준 1~2일 안에 남겨 주신 시간에 연락드립니다. 그동안 위의 준비 서류를 미리 챙겨 두시면 상담이 빨라집니다.</p></div>
+</section>
+
+<section class="card disc">
+<b>꼭 알아 두세요</b><br>
+이 도구는 일반적인 보험금 청구 안내입니다. 실제로 받을 수 있는지와 금액은 가입한 보험의 약관과 보험회사 심사에 따라 달라집니다. 헬라그룹과 상담사는 보험금 청구 서류 준비를 안내할 뿐, 손해사정이나 청구 대리를 하지 않습니다. 보험금 청구권은 보험사고가 생긴 날부터 3년 동안 행사하지 않으면 소멸합니다(상법 제662조).
+</section>
+
+<details class="fc">
+<summary>FC이신가요? 내 전용 공유 링크 만들기</summary>
+<p style="margin:10px 0 0;font-size:14px;color:var(--mut)">이름이나 사번을 넣으면 나만의 링크가 만들어집니다. 이 링크로 들어온 고객의 상담 요청은 운영자가 확인해 링크 주인 FC에게 배정합니다. 카카오톡, 문자, 블로그에 그대로 붙여 넣으세요.</p>
+<div class="row"><input id="fcin" maxlength="30" placeholder="예) 홍길동 또는 사번"><button type="button" id="fcmk">링크 만들기</button></div>
+<div class="out" id="fcout" hidden></div>
+<div class="row" id="fcact" hidden><button type="button" id="fccp">링크 복사</button><button type="button" id="fcmsg" style="background:var(--gold)">안내 문구와 함께 복사</button></div>
+</details>
+</main>
+
+<script>
+const EP="https://script.google.com/macros/s/AKfycbyVYTD_XOmYFutbuaNI2NqiY_hA9LLVps0_oqyM7WSS4UZjopdYjapZnwjD6gdy95TT/exec";
+// 상황별 안내. s:실손 관련 여부, k:관련 정액 보험 종류
+const SIT=[
+ {id:'clinic',t:'병원·의원 통원 진료',d:'감기, 물리치료, 도수치료, 한방 치료, MRI 검사 등',
+  pay:[['실손 통원 의료비','s']],
+  doc:'진료비 영수증, 진료비 세부산정내역서(비급여가 있을 때), 처방전 또는 질병명이 적힌 서류',
+  tip:'몇만 원짜리 진료도 3년 치를 모으면 꽤 큰 금액이 됩니다. 영수증을 잃어버렸다면 병원 원무과에서 다시 받을 수 있어요.'},
+ {id:'pharm',t:'약국에서 처방약 구입',d:'병원 처방전으로 약을 산 경우',
+  pay:[['실손 약제비','s']],
+  doc:'약제비 영수증(약국 발급), 처방전',
+  tip:'통원 진료와 같은 날 약을 샀다면 함께 청구하세요. 참여 약국이라면 실손24 앱으로 서류 없이 청구할 수 있습니다.'},
+ {id:'scope',t:'내시경 중 용종 제거·조직검사',d:'건강검진 위·대장 내시경에서 용종을 뗀 경우 등',
+  pay:[['수술비 특약','health'],['실손 의료비','s']],
+  doc:'수술확인서 또는 수술명이 적힌 진료확인서, 조직검사 결과지, 진료비 영수증·세부산정내역서',
+  tip:'가장 많이 놓치는 보험금입니다. 용종 제거는 약관에서 수술로 보는 경우가 많아 수술비 특약이 있으면 따로 받을 수 있어요. 검진 비용 자체는 실손에서 빠집니다.'},
+ {id:'surg',t:'수술',d:'백내장, 디스크, 맹장, 치핵, 제왕절개 등',
+  pay:[['수술비 특약','health'],['실손 의료비','s']],
+  doc:'수술확인서, 진단서(질병명·코드), 진료비 영수증·세부산정내역서',
+  tip:'수술비 특약은 수술 종류(1~5종 등)에 따라 금액이 정해져 있어요. 같은 수술도 여러 보험에서 각각 받을 수 있습니다.'},
+ {id:'admit',t:'입원',d:'하루라도 입원했다면 해당',
+  pay:[['입원일당','health'],['실손 입원 의료비','s']],
+  doc:'입퇴원확인서, 진단서, 진료비 영수증·세부산정내역서',
+  tip:'입원일당은 보험마다 따로 나오는 정액 보험금이라 여러 보험에 가입했다면 각각 청구할 수 있습니다.'},
+ {id:'frac',t:'골절·깁스·화상',d:'발가락·갈비뼈 금 간 것, 손목 깁스 등',
+  pay:[['골절 진단비','health'],['깁스 치료비','health'],['화상 진단비','health'],['실손 의료비','s']],
+  doc:'진단서(골절·화상 진단명과 코드), 영상 판독지(요청 시), 진료비 영수증',
+  tip:'금이 간 것도 골절입니다. 운전자보험이나 어린이보험에 골절·깁스 특약이 들어 있는 경우가 많아요.'},
+ {id:'major',t:'암·뇌혈관·심장 질환 진단',d:'갑상선암·제자리암 같은 유사암 포함',
+  pay:[['진단비','health'],['수술비·입원비','health'],['실손 의료비','s']],
+  doc:'진단서(질병코드), 조직검사 결과지(암), 영상 검사 결과지(뇌·심장)',
+  tip:'진단비는 한 번에 큰 금액이 나오는 보험금입니다. 유사암이나 경계성 종양도 보험에 따라 진단비가 있으니 꼭 확인하세요.'},
+ {id:'dent',t:'치과 치료',d:'충치 치료(레진 등), 크라운, 임플란트, 발치',
+  pay:[['치아보험·치아 특약','dental'],['실손 의료비(일부 급여 진료만)','s']],
+  doc:'치과 치료확인서(치아 번호·치료명), 진료비 영수증, 필요하면 X-ray 사진',
+  tip:'실손은 치과 치료 대부분을 보장하지 않지만, 치아보험이나 종합보험의 치아 특약이 있다면 받을 수 있어요.'},
+ {id:'acc',t:'교통사고·넘어짐 등 다친 일',d:'자동차 사고, 운동 중 부상, 계단에서 넘어짐 등',
+  pay:[['상해 입원·수술·골절 보험금','health'],['운전자보험(부상치료비 등)','driver'],['실손 의료비','s']],
+  doc:'진단서, 진료비 영수증, 교통사고라면 교통사고 사실확인원 또는 자동차보험 접수번호',
+  tip:'상대방 자동차보험으로 치료했어도 내가 가입한 정액 보험(입원일당·골절 진단비 등)은 따로 받을 수 있습니다. 실손은 자동차보험에서 낸 치료비와 겹치는 부분은 빠져요.'},
+ {id:'fam',t:'자녀·부모님 등 가족의 진료',d:'아이 장염·수족구 입원, 부모님 수술 등',
+  pay:[['어린이보험','kid'],['가족 실손 의료비','s']],
+  doc:'진료 받은 가족 이름으로 된 영수증·진단서, 미성년 자녀는 가족관계증명서와 청구하는 부모 신분증',
+  tip:'보험금은 진료 받은 사람(피보험자)별로 청구합니다. 부모님 보험도 자녀가 대신 서류를 챙겨 드릴 수 있어요.'},
+ {id:'inh',t:'돌아가신 가족의 보험이 있을지 몰라요',d:'사망보험금이나 남은 보험금이 있는지 모르는 경우',
+  pay:[['사망보험금·미청구 보험금','life']],
+  doc:'사망진단서, 가족관계증명서, 기본증명서, 상속인 신분증',
+  tip:'정부24의 「안심상속 원스톱 서비스」로 고인의 보험 가입 내역을 한 번에 조회할 수 있습니다. 사망보험금도 3년이 지나면 청구하기 어려우니 서둘러 확인하세요.'},
+ {id:'unk',t:'내가 무슨 보험에 들었는지 잘 몰라요',d:'오래전에 가입했거나 여러 개라 헷갈리는 경우',
+  pay:[['휴면·숨은 보험금','any']],
+  doc:'본인 인증(휴대폰·공동인증서)만 있으면 됩니다',
+  tip:'「내보험찾아줌」에서 가입한 모든 보험과 아직 찾아가지 않은 보험금(중도·만기·휴면 보험금)을 한 번에 조회할 수 있어요.'}
+];
+const NAMES={health:'건강·종합보험',cancer:'암보험',kid:'어린이보험',driver:'운전자보험',dental:'치아보험',life:'종신·정기보험'};
+const $=s=>document.querySelector(s);
+$('#sit').innerHTML=SIT.map(x=>`<label class="opt"><input type="checkbox" name="sit" value="${x.id}"><span><b>${x.t}</b><small>${x.d}</small></span></label>`).join('');
+// FC 링크 코드: ?fc= 값을 기억(30일)
+const P=new URLSearchParams(location.search);
+try{const f=(P.get('fc')||'').trim().slice(0,40);if(f)localStorage.setItem('hela_fc',JSON.stringify({v:f,t:Date.now()}))}catch(e){}
+function fcCode(){try{const o=JSON.parse(localStorage.getItem('hela_fc')||'null');if(o&&Date.now()-o.t<2592e6)return o.v}catch(e){}return ''}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('#q').addEventListener('submit',e=>{e.preventDefault();
+ const F=new FormData($('#q')),sel=F.getAll('sit'),when=F.get('when'),sil=F.get('sil'),ins=F.getAll('ins');
+ if(!sel.length){$('#qm').textContent='1번에서 해당하는 일을 하나 이상 골라 주세요.';return}
+ $('#qm').textContent='';
+ const known=ins.filter(v=>v!=='unk'),unsure=!known.length||ins.includes('unk');
+ const items=SIT.filter(x=>sel.includes(x.id));
+ let h=`<section class="card sum"><div class="big">${items.length}가지</div><h2 style="margin-top:8px">확인해 볼 만한 보험금이 있어요</h2><p>고르신 일을 바탕으로 청구할 수 있을지 모르는 보험금과 준비 서류를 정리했습니다.</p>`;
+ if(when==='4')h+=`<div class="alert red"><b>3년이 지난 진료는 청구가 어려울 수 있어요.</b> 보험금 청구권은 3년이 지나면 소멸합니다. 3년이 안 된 진료부터 먼저 챙기시고, 지난 건은 상담사와 함께 예외가 있는지 확인해 보세요.</div>`;
+ else if(when==='3')h+=`<div class="alert gold"><b>청구 기한이 얼마 남지 않았어요.</b> 2~3년 전 진료는 3년이 되기 전에 청구해야 합니다. 이 진료부터 먼저 서류를 준비하세요.</div>`;
+ else if(when)h+=`<div class="alert ok"><b>아직 청구 기한(3년) 안이에요.</b> 지금 서류를 준비하면 충분히 청구할 수 있습니다.</div>`;
+ if(sil==='n')h+=`<div class="alert gold">실손보험이 없다고 하셨어요. 실손 항목은 빼고 보시되, 다른 보험의 정액 보험금(수술비·입원일당·진단비 등)은 꼭 확인하세요.</div>`;
+ h+='</section>';
+ items.forEach(x=>{
+  const tags=x.pay.map(([n,k])=>{const off=(k==='s'&&sil==='n')||(k!=='s'&&k!=='any'&&!unsure&&!known.includes(k)&&!(k==='health'&&known.some(v=>['cancer','kid','driver','life'].includes(v))));
+   return `<span class="${off?'off':''}" title="${off?'가입하지 않았다고 고르신 보험':''}">${n}</span>`}).join('');
+  h+=`<section class="card item"><h3>${x.t}</h3><div class="tags">${tags}</div><dl><dt>준비 서류</dt><dd>${x.doc}</dd></dl><div class="tip">💡 ${x.tip}</div></section>`;
+ });
+ h+=`<section class="card"><h2 style="font-size:20px">이렇게 청구하세요</h2><ol class="how">
+<li><b>가입한 보험부터 한 번에 확인</b>「내보험찾아줌」(<a href="https://cont.insure.or.kr" target="_blank" rel="noopener">cont.insure.or.kr</a>)에서 본인 인증만 하면 모든 보험사의 가입 내역과 숨은 보험금을 볼 수 있어요.</li>
+<li><b>실손보험은 「실손24」 앱으로</b>참여 병원·약국에서 진료받았다면 영수증 없이 앱에서 바로 청구할 수 있습니다. 앱 스토어에서 「실손24」를 검색하세요.</li>
+<li><b>그 밖의 보험금은 보험사 앱·홈페이지로</b>수술비·입원일당·진단비는 준비 서류를 사진으로 찍어 보험사 앱이나 홈페이지에서 청구하면 됩니다. 금액이 크면 원본을 요구하기도 해요.</li>
+</ol></section>`;
+ $('#res').innerHTML=h;$('#res').hidden=false;$('#lead').hidden=false;
+ $('#res').scrollIntoView({behavior:'smooth'});
+});
+
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();
+ const f=$('#lf'),m=$('#lm'),b=$('#lb'),F=new FormData(f);
+ const d={kind:'claim',name:(F.get('name')||'').trim(),phone:(F.get('phone')||'').trim(),time:F.get('time'),area:(F.get('area')||'').trim(),
+  help:F.getAll('help'),agree:f.agree.checked,third:f.third.checked,mkt:f.mkt.checked,hp:F.get('hp')||'',fc:fcCode(),
+  src:[P.get('utm_source'),P.get('utm_medium'),P.get('utm_campaign')].filter(Boolean).join('/')||(document.referrer?new URL(document.referrer).hostname:'')};
+ if(!d.name||d.phone.replace(/\D/g,'').length<9){m.textContent='이름과 연락처를 정확히 적어 주세요.';return}
+ if(!d.agree||!d.third){m.textContent='필수 동의 두 가지에 체크해 주세요.';return}
+ b.disabled=true;m.textContent='보내는 중입니다…';
+ try{const r=await fetch(EP,{method:'POST',body:JSON.stringify(d)});const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'fail');
+  f.hidden=true;$('#ldone').hidden=false;
+ }catch(err){b.disabled=false;m.innerHTML='보내지 못했습니다. 잠시 후 다시 시도하시거나 <a href="mailto:info@helagroup.co.kr?subject=%EB%B3%B4%ED%97%98%EA%B8%88%20%EC%B2%AD%EA%B5%AC%20%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD">info@helagroup.co.kr</a> 로 이름과 연락처를 보내 주세요.'}
+});
+
+// FC 전용 링크
+let link='';
+$('#fcmk').onclick=()=>{const v=$('#fcin').value.trim().slice(0,30);if(!v)return;
+ link='https://helagroup.co.kr/claim/?fc='+encodeURIComponent(v);$('#fcout').textContent=link;$('#fcout').hidden=false;$('#fcact').hidden=false};
+const copy=(t,btn)=>{const done=()=>{const o=btn.textContent;btn.textContent='복사했어요';setTimeout(()=>btn.textContent=o,1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>prompt('복사해 주세요',t));else prompt('복사해 주세요',t)};
+$('#fccp').onclick=e=>copy(link,e.target);
+$('#fcmsg').onclick=e=>copy('최근 3년 안에 병원·약국·치과 다녀오셨나요? 놓친 보험금이 있는지 1분이면 확인할 수 있어요. 회원가입 없이 무료입니다.\n👉 '+link,e.target);
+</script>
+</body></html>
