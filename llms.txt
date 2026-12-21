@@ -28,7 +28,7 @@
 
 ## Optional
 - [헬라그룹 인사이트 (주간 칼럼)](https://helagroup.co.kr/insight/)
-- [자료실](https://helagroup.co.kr/resources/): 교육·컨설팅 자료 모음
-- [모임 갤러리](https://helagroup.co.kr/gallery/): 교육·모임 현장 사진
+- [자료실](https://helagroup.co.kr/resources/): 교육·세미나 자료와 양식 내려받기
+- [모임 갤러리](https://helagroup.co.kr/gallery/): 교육·세미나·모임 현장 사진
 - [회사 홈페이지](https://helagroup.co.kr/)
 - [개인정보처리방침](https://helagroup.co.kr/privacy/)
